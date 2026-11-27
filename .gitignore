@@ -1,0 +1,15 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+dev
+docs
+/.quarto/
+
+# Quarto render output
+libs/
+*_files/
+*.html
+
+**/*.quarto_ipynb
+AGENTS.md

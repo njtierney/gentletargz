@@ -1,0 +1,49 @@
+project:
+  type: book
+  output-dir: docs
+  # The code lives in its own repository, github.com/njtierney/citywalk. The
+  # book shows it without running it, so it renders without citywalk.
+
+# Applied to every chapter. linkate collects each chapter's links and lists them
+# at the end. overview-box.lua is the LaTeX half of the chapter overview box and
+# is a no-op in HTML, where chapter-overview.scss does the work.
+filters:
+  - linkate
+  - overview-box.lua
+
+book:
+  title: "gentletargz"
+  subtitle: "A gentle introduction to {targets}, in three hours"
+  author: "Nicholas Tierney"
+  site-url: https://gentle-targz.njtierney.com
+  repo-url: https://github.com/njtierney/gentletargz
+  repo-branch: main
+  repo-actions: [edit, issue]
+  date: "2026-11-30"
+  page-footer: "Copyright 2026, Nicholas Tierney"
+  page-navigation: true
+  search: true
+  chapters:
+    - "index.qmd"
+    - "setup.qmd"
+    # - "script-to-pipeline.qmd"
+    # - "working-in-a-pipeline.qmd"
+    # - "menu.qmd"
+    # - "resources.qmd"
+
+# Only `##` and above get a number.
+number-depth: 2
+
+format:
+  html:
+    theme:
+      - cosmo
+      - measured/_measured-palette.scss    # Dark2 colours
+      - measured/_measured-structure.scss  # code blocks, callout shape
+      - measured/_measured-house.scss      # what each callout type means
+      - measured/measured-legible.scss     # Atkinson Hyperlegible + Fira Code
+      - book-grid.scss                     # book column is narrower than a website
+      - chapter-overview.scss              # the box each chapter opens with
+    code-copy: true
+    code-line-numbers: true
+    toc: true
