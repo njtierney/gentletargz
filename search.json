@@ -1,0 +1,102 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "gentletargz",
+    "section": "",
+    "text": "Welcome\nThanks for reading this book!\nThis is a three-hour workshop on {targets}.\nThe goal of gentletargz is as follows:",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "index.html#why-gentletargz",
+    "href": "index.html#why-gentletargz",
+    "title": "gentletargz",
+    "section": "Why gentletargz",
+    "text": "Why gentletargz\nThis course is a compressed version of another course I have delivered, “Introduction to targets and geotargets”.\nThe joke is that this is a compressed version of a talk on a gentle introduction to targets. tar.gz is a program for doing file compression, hence, targz.",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "index.html#abstract",
+    "href": "index.html#abstract",
+    "title": "gentletargz",
+    "section": "Abstract",
+    "text": "Abstract\nData analysis is an iterative process. Data cleaning, exploratory data analysis (EDA), and model fitting are rarely run without a hitch from start to finish. Each step takes time, and often requires revisiting earlier steps to correct for newly discovered problems. For example, in performing EDA, you can unearth a text issue that requires revisiting data cleaning. When you are finally done with the analysis, you will need to reproduce it to check it all works as expected.\nTo reproduce the analysis, there is a temptation to run the code again from the top, which may take a long time. You can save time by saving model outputs, but if you make a change to an earlier data cleaning step, you’ll need to update everything that depends on that. You can write code to manage these dependencies, but this is a hard problem. Fortunately, “pipeline tools” are an existing approach to manage these dependencies. They take care of the details of watching which files and relevant code changes, and only run the necessary parts. The {targets} R package is one popular pipeline approach, providing extensive documentation and user support. However, it presents a different coding practice that might not be familiar.\nIn this interactive workshop, I will gently introduce the ideas behind {targets}, and will live code a data analysis using {targets} from scratch, warts and all. I encourage questions throughout the live coding workshop, so you can understand the process and see how this could benefit your own work.",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "index.html#plan",
+    "href": "index.html#plan",
+    "title": "gentletargz",
+    "section": "Plan",
+    "text": "Plan\nThe course has two sections, as follows:\nScript to pipeline (90 minutes).\n\nStart with a script someone (me) sent you\nTurn it into functions\nTurn the functions into a pipeline\n\nWorking in a pipeline (90 minutes)\n\nChange code and understand how targets saves/caches content\nEnjoy this magic\nWrite a report that updates when data updates\nBreak the pipeline on purpose, to learn how to get unstuck\n\nExtensions\nThe end of the course will also have an opportunity to discuss some additional content, if there is time:\n\nbranching\nspatial data with {geotargets}\nor your own analysis",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "index.html#the-data",
+    "href": "index.html#the-data",
+    "title": "gentletargz",
+    "section": "The data",
+    "text": "The data\nWe will be exploring some public data from the City of Melbourne - pedestrian counts.\nWe will be exploring a simple question: When, and where is the city most busy?",
+    "crumbs": [
+      "Welcome"
+    ]
+  },
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "Setup",
+    "section": "",
+    "text": "What to install\nHere are the course set up instructions - if you are able to do this before the course, that would be wonderful! But don’t worry too much if you can’t.\nThere are essentially three parts:",
+    "crumbs": [
+      "Setup"
+    ]
+  },
+  {
+    "objectID": "setup.html#what-to-install",
+    "href": "setup.html#what-to-install",
+    "title": "Setup",
+    "section": "",
+    "text": "R, and an editor\nYou need R 4.1.0 or later, from https://cran.r-project.org/. Check what you have with:\nR.version.string\nYou also need an editor. I recommend either\n\nRStudio or\nPositron.\n\nBoth come with Quarto, which renders the report at the end of the pipeline. If you use something else, install Quarto as well.\n\n\nThe R packages\nThis takes a few minutes:\ninstall.packages(c(\n  \"conflicted\",\n  \"fs\",         \n  \"janitor\",    \n  \"quarto\",     \n  \"tarchetypes\",\n  \"targets\",\n  \"tidyverse\",  \n  \"usethis\",    \n  \"visdat\",     \n  \"visNetwork\"  \n))\n\n\n\n\n\n\nImportantRestart R after a big install\n\n\n\nIf you install a package already in use in that session, R can get a bit stuck.\nOnce the installation is done, I recommend you restart R.\nIn RStudio, that’s Ctrl + Shift + F10 on Windows, or Cmd + Shift + 0 on a Mac.",
+    "crumbs": [
+      "Setup"
+    ]
+  },
+  {
+    "objectID": "setup.html#download-the-code",
+    "href": "setup.html#download-the-code",
+    "title": "Setup",
+    "section": "Download the code",
+    "text": "Download the code\n\n…here’s one I prepared earlier\n\nWe will be working with a given set of code that I\nusethis::use_course(\"njtierney/citywalk\")\nIt asks where to put the folder, downloads it, and opens it as a project. It’s a small download.\ncitywalk is where we start: a script, the data, and a couple of functions. Its README says what everything is.",
+    "crumbs": [
+      "Setup"
+    ]
+  },
+  {
+    "objectID": "setup.html#check-it-worked",
+    "href": "setup.html#check-it-worked",
+    "title": "Setup",
+    "section": "Check it worked",
+    "text": "Check it worked\nOpen the citywalk project, then run:\npkgs &lt;- c(\n  \"conflicted\", \"fs\", \"janitor\", \"quarto\", \"tarchetypes\", \"targets\",\n  \"tidyverse\", \"usethis\", \"visdat\", \"visNetwork\"\n)\n\nsapply(pkgs, requireNamespace, quietly = TRUE)\n\nquarto::quarto_version()\nEvery package should say TRUE, and the last line should print a version number.\nThen open explore.R and run it from start to finish.\nYou should get two plots and a small table.\nIf something won’t install, that’s OK!\nInstallation problems are faster to fix with two people - I’m happy to help you on the course day.",
+    "crumbs": [
+      "Setup"
+    ]
+  },
+  {
+    "objectID": "setup.html#how-we-will-work",
+    "href": "setup.html#how-we-will-work",
+    "title": "Setup",
+    "section": "How we will work",
+    "text": "How we will work\nDuring the course, I will be presenting content and live-coding. We will take it in turns - my turn, then your turn.\nDon’t worry too much about typing along with me - although you are welcome to.\nEach exercise will start from a checkpoint, which is a copy of the code at that point in the workshop.\nIf you fall behind, or your code is in a state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:\nusethis::use_course(\n  \"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip\"\n)\nThese checkpoints will be provided at the relevant part in the book.\n\nThe boxes\n\n✏️ Your Turn: something for you to do.\n🔎 Going deeper: An (optional) extra detail.\n⚠️ Watch out: a common trip point.\n🚨: something that might be more annoying than tripping.\n\n\n\nWhere everything lives\n\nThis book: https://gentle-targz.njtierney.com\nThe code: https://github.com/njtierney/citywalk\nThe long course version: https://gentle-targets.njtierney.com\n\nIf you find a mistake, I’d love to know about it!\nYou can open an issue on github - each page has a link to do this.",
+    "crumbs": [
+      "Setup"
+    ]
+  }
+]
