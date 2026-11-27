@@ -1,0 +1,25 @@
+Package: gentletargz
+Title: Book About a Three-Hour Introduction to targets
+Version: 0.0.0.9000
+Authors@R:
+    person("Nicholas", "Tierney", , "nicholas.tierney@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "https://orcid.org/0000-0003-1460-8722"))
+Description: Course materials for a three-hour workshop on targets, first run at WOMBAT 2026.
+License: CC BY-NC 4.0
+Encoding: UTF-8
+Language: en-GB
+Imports:
+    conflicted,
+    fs,
+    janitor,
+    knitr,
+    quarto,
+    rmarkdown,
+    tarchetypes,
+    targets,
+    tidyverse,
+    usethis,
+    visdat,
+    visNetwork
+URL: https://github.com/njtierney/gentletargz
+BugReports: https://github.com/njtierney/gentletargz/issues
