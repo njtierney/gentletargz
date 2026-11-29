@@ -286,7 +286,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>This course starts with a bit of a scenario - you are asked:</p>
 <blockquote class="blockquote">
-<p>When are Melbourne city pedestrians most busy?</p>
+<p>When is Melbourne city most busy?</p>
 </blockquote>
 <p>And you are sent a directory containing:</p>
 <ul>
@@ -294,10 +294,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>An analysis script</li>
 </ul>
 <p>The City of Melbourne has sensors around the city that count the people walking past, every hour.</p>
-<p>Even cooler, they publish this data for the public! This is in the <a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/">Pedestrian Counting System</a>, and the sensor names in <a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/">Pedestrian Counting System - Sensor Locations</a>. Both are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-<p>We use 9 sensors in the city centre, from September to November 2026.</p>
+<p>They publish this data for the public! This is in the <a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/">Pedestrian Counting System</a>, and the sensor names in <a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/">Pedestrian Counting System - Sensor Locations</a>.</p>
+<p>We will use 9 sensors in the city centre, from September to November 2026.</p>
 <p>Then, more data arrives, and you run it again, but you’re no longer sure which of your outputs are current. So you run it all again.</p>
-<p>In this chapter we look at where we’re going, then at the script and the data we start from.</p>
+<p>In this chapter we will take a look at the bigger picture of where we are headed with this, then we will look at the script and the data we start from.</p>
 <section id="overview" class="level2 unnumbered overview">
 <h2 class="unnumbered anchored" data-anchor-id="overview">Overview</h2>
 <p><strong>Duration</strong> 25 minutes</p>
@@ -328,8 +328,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="visNetwork html-widget html-fill-item" id="htmlwidget-449c0211703e92a791f9" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-449c0211703e92a791f9">{"x":{"nodes":{"name":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"type":["function","stem","stem","function","stem","stem","stem","stem","stem","stem","function","function","stem","stem","stem","function","function"],"description":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"status":["uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate"],"seconds":[null,0.029,0.033,null,0.025,0.018,0.046,0.013,0,0.316,null,null,7.636,0.015,0,null,null],"bytes":[null,213710,207993,null,88447,3380,39461,2578,1438497,256577,null,null,1590192,7750,18907,null,null],"branches":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"label":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"id":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"level":[1,5,5,1,3,4,5,4,1,2,1,1,6,2,1,1,1],"shape":["triangle","dot","dot","triangle","dot","dot","dot","dot","dot","dot","triangle","triangle","dot","dot","dot","triangle","triangle"]},"edges":{"from":["pedestrian_counts_daily","plot_daily_counts_box","pedestrian_counts_hourly","plot_mean_hourly_counts","pedestrian_counts_raw","sensors","tidy_counts","daily_counts","pedestrian_counts","write_csv_path","pedestrian_counts_daily","mean_hourly_counts","pedestrian_counts","pedestrian_counts_paths","gg_hourly","gg_daily_box","sensors_path"],"to":["gg_daily_box","gg_daily_box","gg_hourly","gg_hourly","pedestrian_counts","pedestrian_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_hourly","pedestrian_counts_raw","report","report","sensors"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"arrows":["to","to","to","to","to","to","to","to","to","to","to","to","to","to","to","to","to"]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","physics":false},"manipulation":{"enabled":false},"edges":{"smooth":{"type":"cubicBezier","forceDirection":"horizontal"}},"physics":{"stabilization":false},"interaction":{"zoomSpeed":1},"layout":{"hierarchical":{"enabled":true,"levelSeparation":200,"direction":"LR"}}},"groups":null,"width":null,"height":null,"idselection":{"enabled":false,"style":"width: 150px; height: 26px","useLabels":true,"main":"Select by id"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":false,"degree":{"from":1,"to":1},"algorithm":"hierarchical","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":true,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.2,"useGroups":false,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"nodes":{"label":["Up to date","Function","Regular\ntarget"],"color":["#354823","#899DA4","#899DA4"],"shape":["dot","triangle","dot"]},"nodesToDataframe":true},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
+<div class="visNetwork html-widget html-fill-item" id="htmlwidget-98dffd6f7aae4331973b" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-98dffd6f7aae4331973b">{"x":{"nodes":{"name":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"type":["function","stem","stem","function","stem","stem","stem","stem","stem","stem","function","function","stem","stem","stem","function","function"],"description":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"status":["uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate"],"seconds":[null,0.021,0.021,null,0.017,0.01,0.029,0.01,0.001,0.16,null,null,5.084,0.008,0,null,null],"bytes":[null,213710,207993,null,88447,3380,39461,2578,1438497,256577,null,null,1590192,7750,18907,null,null],"branches":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"label":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"id":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"level":[1,5,5,1,3,4,5,4,1,2,1,1,6,2,1,1,1],"shape":["triangle","dot","dot","triangle","dot","dot","dot","dot","dot","dot","triangle","triangle","dot","dot","dot","triangle","triangle"]},"edges":{"from":["pedestrian_counts_daily","plot_daily_counts_box","pedestrian_counts_hourly","plot_mean_hourly_counts","pedestrian_counts_raw","sensors","tidy_counts","daily_counts","pedestrian_counts","write_csv_path","pedestrian_counts_daily","mean_hourly_counts","pedestrian_counts","pedestrian_counts_paths","gg_hourly","gg_daily_box","sensors_path"],"to":["gg_daily_box","gg_daily_box","gg_hourly","gg_hourly","pedestrian_counts","pedestrian_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_hourly","pedestrian_counts_raw","report","report","sensors"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"arrows":["to","to","to","to","to","to","to","to","to","to","to","to","to","to","to","to","to"]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","physics":false},"manipulation":{"enabled":false},"edges":{"smooth":{"type":"cubicBezier","forceDirection":"horizontal"}},"physics":{"stabilization":false},"interaction":{"zoomSpeed":1},"layout":{"hierarchical":{"enabled":true,"levelSeparation":200,"direction":"LR"}}},"groups":null,"width":null,"height":null,"idselection":{"enabled":false,"style":"width: 150px; height: 26px","useLabels":true,"main":"Select by id"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":false,"degree":{"from":1,"to":1},"algorithm":"hierarchical","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":true,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.2,"useGroups":false,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"nodes":{"label":["Up to date","Function","Regular\ntarget"],"color":["#354823","#899DA4","#899DA4"],"shape":["dot","triangle","dot"]},"nodesToDataframe":true},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <ul>
@@ -366,7 +366,7 @@ Figure&nbsp;1.1: The number of people counted each day at each sensor, September
 </div>
 </div>
 <p>Town Hall (West) is the busiest.</p>
-<p>7 of the 9 sensors are busier at weekends. Building 80 RMIT and Spencer St-Collins St (North) are the other way round, with weekdays 1.8 and 1.7 times as busy.</p>
+<p>More sensors are busier at weekends, with Building 80 RMIT and Spencer St-Collins St (North) being busier on weekdays.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -386,7 +386,7 @@ Figure&nbsp;1.2: The average number of people counted in each hour of the day, o
 </div>
 </div>
 <p>So <strong>when</strong> is the city busiest? It depends <strong>where</strong>.</p>
-<p>Spencer St, by Southern Cross station, has commuters, so this follows two sharp peaks on weekdays, at 8am, then at 5pm.</p>
+<p>Spencer St, by Southern Cross station, has commuters, so this follows two sharp peaks on weekdays.</p>
 <p>Bourke Street Mall peaks in the middle of the afternoon on weekends.</p>
 </section>
 <section id="sec-gz-project" class="level2" data-number="1.2">
@@ -395,20 +395,38 @@ Figure&nbsp;1.2: The average number of people counted in each hour of the day, o
 <div class="our-turn">
 <p><strong>Our Turn:</strong> download <code>citywalk</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(<span class="st">"njtierney/citywalk"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Or, with git
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If you’d rather use git, clone it instead, then open <code>citywalk.Rproj</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">git</span> clone https://github.com/njtierney/citywalk.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then each chapter’s catch-up box also shows how to switch to its checkpoint with git.</p>
+</div>
+</div>
+</div>
 </div>
 <p>It asks where to put the folder, then downloads the project, unzips it, and opens it in RStudio. It’s a small download. This is what’s in it:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">dir_tree</span>()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="co">#&gt; .</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="co">#&gt; ├── README.md</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a><span class="co">#&gt; ├── citywalk.Rproj</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a><span class="co">#&gt; ├── data-raw</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a><span class="co">#&gt; │   ├── download-counts.R</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a><span class="co">#&gt; │   ├── pedestrian-counts-2026-09.csv</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a><span class="co">#&gt; │   ├── pedestrian-counts-2026-10.csv</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a><span class="co">#&gt; │   ├── pedestrian-counts-2026-11.csv</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a><span class="co">#&gt; │   └── sensor-locations.csv</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a><span class="co">#&gt; └── explore.R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="fu">dir_tree</span>()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co">#&gt; .</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="co">#&gt; ├── README.md</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a><span class="co">#&gt; ├── citywalk.Rproj</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="co">#&gt; ├── data-raw</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a><span class="co">#&gt; │   ├── download-counts.R</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a><span class="co">#&gt; │   ├── pedestrian-counts-2026-09.csv</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a><span class="co">#&gt; │   ├── pedestrian-counts-2026-10.csv</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a><span class="co">#&gt; │   ├── pedestrian-counts-2026-11.csv</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a><span class="co">#&gt; │   └── sensor-locations.csv</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a><span class="co">#&gt; └── explore.R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li><code>explore.R</code>: the analysis script.</li>
@@ -435,153 +453,153 @@ Figure&nbsp;1.2: The average number of people counted in each hour of the day, o
 <div class="code-with-filename-file">
 <pre><strong>explore.R</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># When is the city busiest? A first look at pedestrian counts, September 2026.</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="co"># ---- packages ----</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a><span class="fu">library</span>(fs)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="fu">library</span>(janitor)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a><span class="fu">library</span>(scales)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a><span class="fu">library</span>(visdat)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a><span class="co"># ---- read ----</span></span>
-<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a>  <span class="fu">clean_names</span>()</span>
-<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a></span>
-<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a>sensors <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/sensor-locations.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a>  <span class="fu">clean_names</span>()</span>
-<span id="cb6-16"><a href="#cb6-16" aria-label="16"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-label="17"></a><span class="co"># ---- look ----</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-label="18"></a><span class="fu">glimpse</span>(pedestrian_counts_raw)</span>
-<span id="cb6-19"><a href="#cb6-19" aria-label="19"></a><span class="fu">vis_dat</span>(pedestrian_counts_raw)</span>
-<span id="cb6-20"><a href="#cb6-20" aria-label="20"></a></span>
-<span id="cb6-21"><a href="#cb6-21" aria-label="21"></a><span class="co"># Each sensor should have 24 hours in a day</span></span>
-<span id="cb6-22"><a href="#cb6-22" aria-label="22"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-label="23"></a>  <span class="fu">count</span>(location_id)</span>
-<span id="cb6-24"><a href="#cb6-24" aria-label="24"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-label="25"></a>  <span class="fu">count</span>(location_id, sensing_date, <span class="at">name =</span> <span class="st">"hours"</span>)</span>
-<span id="cb6-26"><a href="#cb6-26" aria-label="26"></a></span>
-<span id="cb6-27"><a href="#cb6-27" aria-label="27"></a><span class="co"># validate all are 24 by counting again</span></span>
-<span id="cb6-28"><a href="#cb6-28" aria-label="28"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-label="29"></a>  <span class="fu">count</span>(location_id, sensing_date, <span class="at">name =</span> <span class="st">"hours"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-30"><a href="#cb6-30" aria-label="30"></a>  <span class="fu">count</span>(hours)</span>
-<span id="cb6-31"><a href="#cb6-31" aria-label="31"></a></span>
-<span id="cb6-32"><a href="#cb6-32" aria-label="32"></a><span class="co"># ---- tidy ----</span></span>
-<span id="cb6-33"><a href="#cb6-33" aria-label="33"></a>sensor_names <span class="ot">&lt;-</span> sensors <span class="sc">|&gt;</span></span>
-<span id="cb6-34"><a href="#cb6-34" aria-label="34"></a>  <span class="fu">select</span>(location_id, sensor_description) <span class="sc">|&gt;</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-label="35"></a>  <span class="fu">rename</span>(<span class="at">sensor =</span> sensor_description)</span>
-<span id="cb6-36"><a href="#cb6-36" aria-label="36"></a></span>
-<span id="cb6-37"><a href="#cb6-37" aria-label="37"></a><span class="co"># join the location ID back to name</span></span>
-<span id="cb6-38"><a href="#cb6-38" aria-label="38"></a>sensor_names</span>
-<span id="cb6-39"><a href="#cb6-39" aria-label="39"></a></span>
-<span id="cb6-40"><a href="#cb6-40" aria-label="40"></a>pedestrian_counts <span class="ot">&lt;-</span> pedestrian_counts_raw <span class="sc">|&gt;</span></span>
-<span id="cb6-41"><a href="#cb6-41" aria-label="41"></a>  <span class="fu">rename</span>(</span>
-<span id="cb6-42"><a href="#cb6-42" aria-label="42"></a>    <span class="at">date =</span> sensing_date,</span>
-<span id="cb6-43"><a href="#cb6-43" aria-label="43"></a>    <span class="at">hour =</span> hourday,</span>
-<span id="cb6-44"><a href="#cb6-44" aria-label="44"></a>    <span class="at">count =</span> pedestriancount</span>
-<span id="cb6-45"><a href="#cb6-45" aria-label="45"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb6-46"><a href="#cb6-46" aria-label="46"></a>  <span class="fu">left_join</span>(sensor_names, <span class="at">by =</span> <span class="st">"location_id"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-47"><a href="#cb6-47" aria-label="47"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb6-48"><a href="#cb6-48" aria-label="48"></a>    <span class="co"># With the week starting on Monday, days 6 and 7 are Saturday and Sunday</span></span>
-<span id="cb6-49"><a href="#cb6-49" aria-label="49"></a>    <span class="at">day_type =</span> <span class="fu">if_else</span>(</span>
-<span id="cb6-50"><a href="#cb6-50" aria-label="50"></a>      <span class="fu">wday</span>(date, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">7</span>),</span>
-<span id="cb6-51"><a href="#cb6-51" aria-label="51"></a>      <span class="st">"weekend"</span>,</span>
-<span id="cb6-52"><a href="#cb6-52" aria-label="52"></a>      <span class="st">"weekday"</span></span>
-<span id="cb6-53"><a href="#cb6-53" aria-label="53"></a>    )</span>
-<span id="cb6-54"><a href="#cb6-54" aria-label="54"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb6-55"><a href="#cb6-55" aria-label="55"></a>  <span class="fu">select</span>(sensor, date, day_type, hour, count)</span>
-<span id="cb6-56"><a href="#cb6-56" aria-label="56"></a></span>
-<span id="cb6-57"><a href="#cb6-57" aria-label="57"></a>pedestrian_counts</span>
-<span id="cb6-58"><a href="#cb6-58" aria-label="58"></a></span>
-<span id="cb6-59"><a href="#cb6-59" aria-label="59"></a><span class="co"># ---- daily ----</span></span>
-<span id="cb6-60"><a href="#cb6-60" aria-label="60"></a>pedestrian_counts_daily <span class="ot">&lt;-</span> pedestrian_counts <span class="sc">|&gt;</span></span>
-<span id="cb6-61"><a href="#cb6-61" aria-label="61"></a>  <span class="fu">group_by</span>(sensor, date, day_type) <span class="sc">|&gt;</span></span>
-<span id="cb6-62"><a href="#cb6-62" aria-label="62"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">sum</span>(count)) <span class="sc">|&gt;</span></span>
-<span id="cb6-63"><a href="#cb6-63" aria-label="63"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb6-64"><a href="#cb6-64" aria-label="64"></a></span>
-<span id="cb6-65"><a href="#cb6-65" aria-label="65"></a><span class="fu">ggplot</span>(pedestrian_counts_daily, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> count, <span class="at">colour =</span> day_type)) <span class="sc">+</span></span>
-<span id="cb6-66"><a href="#cb6-66" aria-label="66"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb6-67"><a href="#cb6-67" aria-label="67"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(sensor)) <span class="sc">+</span></span>
-<span id="cb6-68"><a href="#cb6-68" aria-label="68"></a>  <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb6-69"><a href="#cb6-69" aria-label="69"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
-<span id="cb6-70"><a href="#cb6-70" aria-label="70"></a>  )</span>
-<span id="cb6-71"><a href="#cb6-71" aria-label="71"></a></span>
-<span id="cb6-72"><a href="#cb6-72" aria-label="72"></a><span class="co"># ---- hourly ----</span></span>
-<span id="cb6-73"><a href="#cb6-73" aria-label="73"></a>pedestrian_counts_hourly <span class="ot">&lt;-</span> pedestrian_counts <span class="sc">|&gt;</span></span>
-<span id="cb6-74"><a href="#cb6-74" aria-label="74"></a>  <span class="fu">group_by</span>(sensor, day_type, hour) <span class="sc">|&gt;</span></span>
-<span id="cb6-75"><a href="#cb6-75" aria-label="75"></a>  <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
-<span id="cb6-76"><a href="#cb6-76" aria-label="76"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb6-77"><a href="#cb6-77" aria-label="77"></a></span>
-<span id="cb6-78"><a href="#cb6-78" aria-label="78"></a><span class="fu">ggplot</span>(</span>
-<span id="cb6-79"><a href="#cb6-79" aria-label="79"></a>  pedestrian_counts_hourly,</span>
-<span id="cb6-80"><a href="#cb6-80" aria-label="80"></a>  <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> mean_count, <span class="at">colour =</span> day_type)</span>
-<span id="cb6-81"><a href="#cb6-81" aria-label="81"></a>) <span class="sc">+</span></span>
-<span id="cb6-82"><a href="#cb6-82" aria-label="82"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb6-83"><a href="#cb6-83" aria-label="83"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(sensor)) <span class="sc">+</span></span>
-<span id="cb6-84"><a href="#cb6-84" aria-label="84"></a>  <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb6-85"><a href="#cb6-85" aria-label="85"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
-<span id="cb6-86"><a href="#cb6-86" aria-label="86"></a>  )</span>
-<span id="cb6-87"><a href="#cb6-87" aria-label="87"></a></span>
-<span id="cb6-88"><a href="#cb6-88" aria-label="88"></a><span class="co"># ---- weekdays and weekends ----</span></span>
-<span id="cb6-89"><a href="#cb6-89" aria-label="89"></a>pedestrian_counts_daily_week_end <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
-<span id="cb6-90"><a href="#cb6-90" aria-label="90"></a>  <span class="fu">group_by</span>(sensor, day_type) <span class="sc">|&gt;</span></span>
-<span id="cb6-91"><a href="#cb6-91" aria-label="91"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb6-92"><a href="#cb6-92" aria-label="92"></a>    <span class="at">mean_count =</span> <span class="fu">mean</span>(count),</span>
-<span id="cb6-93"><a href="#cb6-93" aria-label="93"></a>    <span class="at">total_count =</span> <span class="fu">sum</span>(count)</span>
-<span id="cb6-94"><a href="#cb6-94" aria-label="94"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb6-95"><a href="#cb6-95" aria-label="95"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb6-96"><a href="#cb6-96" aria-label="96"></a></span>
-<span id="cb6-97"><a href="#cb6-97" aria-label="97"></a><span class="co"># relevel the order of sensors by total count</span></span>
-<span id="cb6-98"><a href="#cb6-98" aria-label="98"></a>sensor_order <span class="ot">&lt;-</span> pedestrian_counts_daily_week_end <span class="sc">|&gt;</span></span>
-<span id="cb6-99"><a href="#cb6-99" aria-label="99"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb6-100"><a href="#cb6-100" aria-label="100"></a>    <span class="at">sensor =</span> <span class="fu">fct_infreq</span>(sensor, <span class="at">w =</span> mean_count)</span>
-<span id="cb6-101"><a href="#cb6-101" aria-label="101"></a>  )</span>
-<span id="cb6-102"><a href="#cb6-102" aria-label="102"></a></span>
-<span id="cb6-103"><a href="#cb6-103" aria-label="103"></a>pedestrian_counts_daily_ordered <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
-<span id="cb6-104"><a href="#cb6-104" aria-label="104"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb6-105"><a href="#cb6-105" aria-label="105"></a>    <span class="at">sensor =</span> <span class="fu">factor</span>(sensor, <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">levels</span>(sensor_order<span class="sc">$</span>sensor)))</span>
-<span id="cb6-106"><a href="#cb6-106" aria-label="106"></a>  )</span>
-<span id="cb6-107"><a href="#cb6-107" aria-label="107"></a></span>
-<span id="cb6-108"><a href="#cb6-108" aria-label="108"></a><span class="fu">ggplot</span>(pedestrian_counts_daily, <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> sensor, <span class="at">fill =</span> day_type)) <span class="sc">+</span></span>
-<span id="cb6-109"><a href="#cb6-109" aria-label="109"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb6-110"><a href="#cb6-110" aria-label="110"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb6-111"><a href="#cb6-111" aria-label="111"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
-<span id="cb6-112"><a href="#cb6-112" aria-label="112"></a>  )</span>
-<span id="cb6-113"><a href="#cb6-113" aria-label="113"></a></span>
-<span id="cb6-114"><a href="#cb6-114" aria-label="114"></a><span class="fu">ggplot</span>(</span>
-<span id="cb6-115"><a href="#cb6-115" aria-label="115"></a>  pedestrian_counts_daily_ordered,</span>
-<span id="cb6-116"><a href="#cb6-116" aria-label="116"></a>  <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> sensor, <span class="at">fill =</span> day_type)</span>
-<span id="cb6-117"><a href="#cb6-117" aria-label="117"></a>) <span class="sc">+</span></span>
-<span id="cb6-118"><a href="#cb6-118" aria-label="118"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb6-119"><a href="#cb6-119" aria-label="119"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb6-120"><a href="#cb6-120" aria-label="120"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
-<span id="cb6-121"><a href="#cb6-121" aria-label="121"></a>  )</span>
-<span id="cb6-122"><a href="#cb6-122" aria-label="122"></a></span>
-<span id="cb6-123"><a href="#cb6-123" aria-label="123"></a><span class="fu">ggplot</span>(</span>
-<span id="cb6-124"><a href="#cb6-124" aria-label="124"></a>  pedestrian_counts_daily_week_end,</span>
-<span id="cb6-125"><a href="#cb6-125" aria-label="125"></a>  <span class="fu">aes</span>(</span>
-<span id="cb6-126"><a href="#cb6-126" aria-label="126"></a>    <span class="at">x =</span> total_count,</span>
-<span id="cb6-127"><a href="#cb6-127" aria-label="127"></a>    <span class="at">y =</span> <span class="fu">reorder</span>(sensor, total_count),</span>
-<span id="cb6-128"><a href="#cb6-128" aria-label="128"></a>    <span class="at">fill =</span> day_type</span>
-<span id="cb6-129"><a href="#cb6-129" aria-label="129"></a>  )</span>
-<span id="cb6-130"><a href="#cb6-130" aria-label="130"></a>) <span class="sc">+</span></span>
-<span id="cb6-131"><a href="#cb6-131" aria-label="131"></a>  <span class="fu">geom_col</span>(</span>
-<span id="cb6-132"><a href="#cb6-132" aria-label="132"></a>    <span class="at">position =</span> <span class="fu">position_dodge</span>()</span>
-<span id="cb6-133"><a href="#cb6-133" aria-label="133"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-134"><a href="#cb6-134" aria-label="134"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb6-135"><a href="#cb6-135" aria-label="135"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
-<span id="cb6-136"><a href="#cb6-136" aria-label="136"></a>  )</span>
-<span id="cb6-137"><a href="#cb6-137" aria-label="137"></a></span>
-<span id="cb6-138"><a href="#cb6-138" aria-label="138"></a><span class="co"># as a table</span></span>
-<span id="cb6-139"><a href="#cb6-139" aria-label="139"></a>pedestrian_counts_daily_week_end <span class="sc">|&gt;</span></span>
-<span id="cb6-140"><a href="#cb6-140" aria-label="140"></a>  <span class="fu">select</span>(<span class="sc">-</span>total_count) <span class="sc">|&gt;</span></span>
-<span id="cb6-141"><a href="#cb6-141" aria-label="141"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day_type, <span class="at">values_from =</span> mean_count) <span class="sc">|&gt;</span></span>
-<span id="cb6-142"><a href="#cb6-142" aria-label="142"></a>  <span class="fu">arrange</span>(<span class="sc">-</span>weekday)</span>
-<span id="cb6-143"><a href="#cb6-143" aria-label="143"></a></span>
-<span id="cb6-144"><a href="#cb6-144" aria-label="144"></a></span>
-<span id="cb6-145"><a href="#cb6-145" aria-label="145"></a><span class="co"># ---- save ----</span></span>
-<span id="cb6-146"><a href="#cb6-146" aria-label="146"></a><span class="fu">dir_create</span>(<span class="st">"output"</span>)</span>
-<span id="cb6-147"><a href="#cb6-147" aria-label="147"></a><span class="fu">write_csv</span>(pedestrian_counts_daily, <span class="st">"output/pedestrian-counts-daily.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="co"># When is the city busiest? A first look at pedestrian counts, September 2026.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="co"># ---- packages ----</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="fu">library</span>(fs)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a><span class="fu">library</span>(scales)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a><span class="fu">library</span>(visdat)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a><span class="co"># ---- read ----</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-label="11"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-label="12"></a>  <span class="fu">clean_names</span>()</span>
+<span id="cb7-13"><a href="#cb7-13" aria-label="13"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-label="14"></a>sensors <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/sensor-locations.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-label="15"></a>  <span class="fu">clean_names</span>()</span>
+<span id="cb7-16"><a href="#cb7-16" aria-label="16"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-label="17"></a><span class="co"># ---- look ----</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-label="18"></a><span class="fu">glimpse</span>(pedestrian_counts_raw)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-label="19"></a><span class="fu">vis_dat</span>(pedestrian_counts_raw)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-label="20"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-label="21"></a><span class="co"># Each sensor should have 24 hours in a day</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-label="22"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-label="23"></a>  <span class="fu">count</span>(location_id)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-label="24"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-label="25"></a>  <span class="fu">count</span>(location_id, sensing_date, <span class="at">name =</span> <span class="st">"hours"</span>)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-label="26"></a></span>
+<span id="cb7-27"><a href="#cb7-27" aria-label="27"></a><span class="co"># validate all are 24 by counting again</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-label="28"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-label="29"></a>  <span class="fu">count</span>(location_id, sensing_date, <span class="at">name =</span> <span class="st">"hours"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-label="30"></a>  <span class="fu">count</span>(hours)</span>
+<span id="cb7-31"><a href="#cb7-31" aria-label="31"></a></span>
+<span id="cb7-32"><a href="#cb7-32" aria-label="32"></a><span class="co"># ---- tidy ----</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-label="33"></a>sensor_names <span class="ot">&lt;-</span> sensors <span class="sc">|&gt;</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-label="34"></a>  <span class="fu">select</span>(location_id, sensor_description) <span class="sc">|&gt;</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-label="35"></a>  <span class="fu">rename</span>(<span class="at">sensor =</span> sensor_description)</span>
+<span id="cb7-36"><a href="#cb7-36" aria-label="36"></a></span>
+<span id="cb7-37"><a href="#cb7-37" aria-label="37"></a><span class="co"># join the location ID back to name</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-label="38"></a>sensor_names</span>
+<span id="cb7-39"><a href="#cb7-39" aria-label="39"></a></span>
+<span id="cb7-40"><a href="#cb7-40" aria-label="40"></a>pedestrian_counts <span class="ot">&lt;-</span> pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-label="41"></a>  <span class="fu">rename</span>(</span>
+<span id="cb7-42"><a href="#cb7-42" aria-label="42"></a>    <span class="at">date =</span> sensing_date,</span>
+<span id="cb7-43"><a href="#cb7-43" aria-label="43"></a>    <span class="at">hour =</span> hourday,</span>
+<span id="cb7-44"><a href="#cb7-44" aria-label="44"></a>    <span class="at">count =</span> pedestriancount</span>
+<span id="cb7-45"><a href="#cb7-45" aria-label="45"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-label="46"></a>  <span class="fu">left_join</span>(sensor_names, <span class="at">by =</span> <span class="st">"location_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-label="47"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-48"><a href="#cb7-48" aria-label="48"></a>    <span class="co"># With the week starting on Monday, days 6 and 7 are Saturday and Sunday</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-label="49"></a>    <span class="at">day_type =</span> <span class="fu">if_else</span>(</span>
+<span id="cb7-50"><a href="#cb7-50" aria-label="50"></a>      <span class="fu">wday</span>(date, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">7</span>),</span>
+<span id="cb7-51"><a href="#cb7-51" aria-label="51"></a>      <span class="st">"weekend"</span>,</span>
+<span id="cb7-52"><a href="#cb7-52" aria-label="52"></a>      <span class="st">"weekday"</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-label="53"></a>    )</span>
+<span id="cb7-54"><a href="#cb7-54" aria-label="54"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-label="55"></a>  <span class="fu">select</span>(sensor, date, day_type, hour, count)</span>
+<span id="cb7-56"><a href="#cb7-56" aria-label="56"></a></span>
+<span id="cb7-57"><a href="#cb7-57" aria-label="57"></a>pedestrian_counts</span>
+<span id="cb7-58"><a href="#cb7-58" aria-label="58"></a></span>
+<span id="cb7-59"><a href="#cb7-59" aria-label="59"></a><span class="co"># ---- daily ----</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-label="60"></a>pedestrian_counts_daily <span class="ot">&lt;-</span> pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb7-61"><a href="#cb7-61" aria-label="61"></a>  <span class="fu">group_by</span>(sensor, date, day_type) <span class="sc">|&gt;</span></span>
+<span id="cb7-62"><a href="#cb7-62" aria-label="62"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">sum</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb7-63"><a href="#cb7-63" aria-label="63"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb7-64"><a href="#cb7-64" aria-label="64"></a></span>
+<span id="cb7-65"><a href="#cb7-65" aria-label="65"></a><span class="fu">ggplot</span>(pedestrian_counts_daily, <span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> count, <span class="at">colour =</span> day_type)) <span class="sc">+</span></span>
+<span id="cb7-66"><a href="#cb7-66" aria-label="66"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb7-67"><a href="#cb7-67" aria-label="67"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(sensor)) <span class="sc">+</span></span>
+<span id="cb7-68"><a href="#cb7-68" aria-label="68"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb7-69"><a href="#cb7-69" aria-label="69"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb7-70"><a href="#cb7-70" aria-label="70"></a>  )</span>
+<span id="cb7-71"><a href="#cb7-71" aria-label="71"></a></span>
+<span id="cb7-72"><a href="#cb7-72" aria-label="72"></a><span class="co"># ---- hourly ----</span></span>
+<span id="cb7-73"><a href="#cb7-73" aria-label="73"></a>pedestrian_counts_hourly <span class="ot">&lt;-</span> pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb7-74"><a href="#cb7-74" aria-label="74"></a>  <span class="fu">group_by</span>(sensor, day_type, hour) <span class="sc">|&gt;</span></span>
+<span id="cb7-75"><a href="#cb7-75" aria-label="75"></a>  <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb7-76"><a href="#cb7-76" aria-label="76"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb7-77"><a href="#cb7-77" aria-label="77"></a></span>
+<span id="cb7-78"><a href="#cb7-78" aria-label="78"></a><span class="fu">ggplot</span>(</span>
+<span id="cb7-79"><a href="#cb7-79" aria-label="79"></a>  pedestrian_counts_hourly,</span>
+<span id="cb7-80"><a href="#cb7-80" aria-label="80"></a>  <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> mean_count, <span class="at">colour =</span> day_type)</span>
+<span id="cb7-81"><a href="#cb7-81" aria-label="81"></a>) <span class="sc">+</span></span>
+<span id="cb7-82"><a href="#cb7-82" aria-label="82"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb7-83"><a href="#cb7-83" aria-label="83"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(sensor)) <span class="sc">+</span></span>
+<span id="cb7-84"><a href="#cb7-84" aria-label="84"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb7-85"><a href="#cb7-85" aria-label="85"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb7-86"><a href="#cb7-86" aria-label="86"></a>  )</span>
+<span id="cb7-87"><a href="#cb7-87" aria-label="87"></a></span>
+<span id="cb7-88"><a href="#cb7-88" aria-label="88"></a><span class="co"># ---- weekdays and weekends ----</span></span>
+<span id="cb7-89"><a href="#cb7-89" aria-label="89"></a>pedestrian_counts_daily_week_end <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
+<span id="cb7-90"><a href="#cb7-90" aria-label="90"></a>  <span class="fu">group_by</span>(sensor, day_type) <span class="sc">|&gt;</span></span>
+<span id="cb7-91"><a href="#cb7-91" aria-label="91"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb7-92"><a href="#cb7-92" aria-label="92"></a>    <span class="at">mean_count =</span> <span class="fu">mean</span>(count),</span>
+<span id="cb7-93"><a href="#cb7-93" aria-label="93"></a>    <span class="at">total_count =</span> <span class="fu">sum</span>(count)</span>
+<span id="cb7-94"><a href="#cb7-94" aria-label="94"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-95"><a href="#cb7-95" aria-label="95"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb7-96"><a href="#cb7-96" aria-label="96"></a></span>
+<span id="cb7-97"><a href="#cb7-97" aria-label="97"></a><span class="co"># relevel the order of sensors by total count</span></span>
+<span id="cb7-98"><a href="#cb7-98" aria-label="98"></a>sensor_order <span class="ot">&lt;-</span> pedestrian_counts_daily_week_end <span class="sc">|&gt;</span></span>
+<span id="cb7-99"><a href="#cb7-99" aria-label="99"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-100"><a href="#cb7-100" aria-label="100"></a>    <span class="at">sensor =</span> <span class="fu">fct_infreq</span>(sensor, <span class="at">w =</span> mean_count)</span>
+<span id="cb7-101"><a href="#cb7-101" aria-label="101"></a>  )</span>
+<span id="cb7-102"><a href="#cb7-102" aria-label="102"></a></span>
+<span id="cb7-103"><a href="#cb7-103" aria-label="103"></a>pedestrian_counts_daily_ordered <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
+<span id="cb7-104"><a href="#cb7-104" aria-label="104"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-105"><a href="#cb7-105" aria-label="105"></a>    <span class="at">sensor =</span> <span class="fu">factor</span>(sensor, <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">levels</span>(sensor_order<span class="sc">$</span>sensor)))</span>
+<span id="cb7-106"><a href="#cb7-106" aria-label="106"></a>  )</span>
+<span id="cb7-107"><a href="#cb7-107" aria-label="107"></a></span>
+<span id="cb7-108"><a href="#cb7-108" aria-label="108"></a><span class="fu">ggplot</span>(pedestrian_counts_daily, <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> sensor, <span class="at">fill =</span> day_type)) <span class="sc">+</span></span>
+<span id="cb7-109"><a href="#cb7-109" aria-label="109"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb7-110"><a href="#cb7-110" aria-label="110"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb7-111"><a href="#cb7-111" aria-label="111"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb7-112"><a href="#cb7-112" aria-label="112"></a>  )</span>
+<span id="cb7-113"><a href="#cb7-113" aria-label="113"></a></span>
+<span id="cb7-114"><a href="#cb7-114" aria-label="114"></a><span class="fu">ggplot</span>(</span>
+<span id="cb7-115"><a href="#cb7-115" aria-label="115"></a>  pedestrian_counts_daily_ordered,</span>
+<span id="cb7-116"><a href="#cb7-116" aria-label="116"></a>  <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> sensor, <span class="at">fill =</span> day_type)</span>
+<span id="cb7-117"><a href="#cb7-117" aria-label="117"></a>) <span class="sc">+</span></span>
+<span id="cb7-118"><a href="#cb7-118" aria-label="118"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb7-119"><a href="#cb7-119" aria-label="119"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb7-120"><a href="#cb7-120" aria-label="120"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb7-121"><a href="#cb7-121" aria-label="121"></a>  )</span>
+<span id="cb7-122"><a href="#cb7-122" aria-label="122"></a></span>
+<span id="cb7-123"><a href="#cb7-123" aria-label="123"></a><span class="fu">ggplot</span>(</span>
+<span id="cb7-124"><a href="#cb7-124" aria-label="124"></a>  pedestrian_counts_daily_week_end,</span>
+<span id="cb7-125"><a href="#cb7-125" aria-label="125"></a>  <span class="fu">aes</span>(</span>
+<span id="cb7-126"><a href="#cb7-126" aria-label="126"></a>    <span class="at">x =</span> total_count,</span>
+<span id="cb7-127"><a href="#cb7-127" aria-label="127"></a>    <span class="at">y =</span> <span class="fu">reorder</span>(sensor, total_count),</span>
+<span id="cb7-128"><a href="#cb7-128" aria-label="128"></a>    <span class="at">fill =</span> day_type</span>
+<span id="cb7-129"><a href="#cb7-129" aria-label="129"></a>  )</span>
+<span id="cb7-130"><a href="#cb7-130" aria-label="130"></a>) <span class="sc">+</span></span>
+<span id="cb7-131"><a href="#cb7-131" aria-label="131"></a>  <span class="fu">geom_col</span>(</span>
+<span id="cb7-132"><a href="#cb7-132" aria-label="132"></a>    <span class="at">position =</span> <span class="fu">position_dodge</span>()</span>
+<span id="cb7-133"><a href="#cb7-133" aria-label="133"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-134"><a href="#cb7-134" aria-label="134"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb7-135"><a href="#cb7-135" aria-label="135"></a>    <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb7-136"><a href="#cb7-136" aria-label="136"></a>  )</span>
+<span id="cb7-137"><a href="#cb7-137" aria-label="137"></a></span>
+<span id="cb7-138"><a href="#cb7-138" aria-label="138"></a><span class="co"># as a table</span></span>
+<span id="cb7-139"><a href="#cb7-139" aria-label="139"></a>pedestrian_counts_daily_week_end <span class="sc">|&gt;</span></span>
+<span id="cb7-140"><a href="#cb7-140" aria-label="140"></a>  <span class="fu">select</span>(<span class="sc">-</span>total_count) <span class="sc">|&gt;</span></span>
+<span id="cb7-141"><a href="#cb7-141" aria-label="141"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> day_type, <span class="at">values_from =</span> mean_count) <span class="sc">|&gt;</span></span>
+<span id="cb7-142"><a href="#cb7-142" aria-label="142"></a>  <span class="fu">arrange</span>(<span class="sc">-</span>weekday)</span>
+<span id="cb7-143"><a href="#cb7-143" aria-label="143"></a></span>
+<span id="cb7-144"><a href="#cb7-144" aria-label="144"></a></span>
+<span id="cb7-145"><a href="#cb7-145" aria-label="145"></a><span class="co"># ---- save ----</span></span>
+<span id="cb7-146"><a href="#cb7-146" aria-label="146"></a><span class="fu">dir_create</span>(<span class="st">"output"</span>)</span>
+<span id="cb7-147"><a href="#cb7-147" aria-label="147"></a><span class="fu">write_csv</span>(pedestrian_counts_daily, <span class="st">"output/pedestrian-counts-daily.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -612,33 +630,33 @@ Figure&nbsp;1.2: The average number of people counted in each hour of the day, o
 <p>Let’s go through what you found.</p>
 <p><code>explore.R</code> starts with its packages:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">library</span>(fs)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="fu">library</span>(janitor)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="fu">library</span>(scales)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="fu">library</span>(visdat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="fu">library</span>(fs)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a><span class="fu">library</span>(scales)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="fu">library</span>(visdat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Then it reads September:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">clean_names</span>()</span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>pedestrian_counts_raw</span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="co">#&gt; # A tibble: 6,480 × 9</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a><span class="co">#&gt;              id location_id sensing_date hourday direction_1 direction_2</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="co">#&gt;           &lt;dbl&gt;       &lt;dbl&gt; &lt;date&gt;         &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="co">#&gt;  1  51220260930           5 2026-09-30        12         992        1063</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a><span class="co">#&gt;  2  66120260930          66 2026-09-30         1          48          23</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a><span class="co">#&gt;  3   4820260930           4 2026-09-30         8         640         294</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a><span class="co">#&gt;  4  51820260930           5 2026-09-30        18         814        1136</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a><span class="co">#&gt;  5  24320260930          24 2026-09-30         3          10           7</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a><span class="co">#&gt;  6 592020260930          59 2026-09-30        20         438         515</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a><span class="co">#&gt;  7  11820260930           1 2026-09-30        18         970         634</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a><span class="co">#&gt;  8 351720260930          35 2026-09-30        17        2009        1439</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a><span class="co">#&gt;  9 662220260930          66 2026-09-30        22         591         366</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a><span class="co">#&gt; 10   4220260930           4 2026-09-30         2           8          28</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a><span class="co">#&gt; # ℹ 6,470 more rows</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a><span class="co">#&gt; # ℹ 3 more variables: pedestriancount &lt;dbl&gt;, sensor_name &lt;chr&gt;, location &lt;chr&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>  <span class="fu">clean_names</span>()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>pedestrian_counts_raw</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="co">#&gt; # A tibble: 6,480 × 9</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a><span class="co">#&gt;              id location_id sensing_date hourday direction_1 direction_2</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a><span class="co">#&gt;           &lt;dbl&gt;       &lt;dbl&gt; &lt;date&gt;         &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a><span class="co">#&gt;  1  51220260930           5 2026-09-30        12         992        1063</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a><span class="co">#&gt;  2  66120260930          66 2026-09-30         1          48          23</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a><span class="co">#&gt;  3   4820260930           4 2026-09-30         8         640         294</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a><span class="co">#&gt;  4  51820260930           5 2026-09-30        18         814        1136</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a><span class="co">#&gt;  5  24320260930          24 2026-09-30         3          10           7</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a><span class="co">#&gt;  6 592020260930          59 2026-09-30        20         438         515</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a><span class="co">#&gt;  7  11820260930           1 2026-09-30        18         970         634</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a><span class="co">#&gt;  8 351720260930          35 2026-09-30        17        2009        1439</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a><span class="co">#&gt;  9 662220260930          66 2026-09-30        22         591         366</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a><span class="co">#&gt; 10   4220260930           4 2026-09-30         2           8          28</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a><span class="co">#&gt; # ℹ 6,470 more rows</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-label="19"></a><span class="co">#&gt; # ℹ 3 more variables: pedestriancount &lt;dbl&gt;, sensor_name &lt;chr&gt;, location &lt;chr&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>One row is one sensor, for one hour, on one day. The columns we use are:</p>
 <ul>
@@ -650,7 +668,7 @@ Figure&nbsp;1.2: The average number of people counted in each hour of the day, o
 <p>That’s 6,480 rows: 9 sensors, for 30 days, with 24 hours in each.</p>
 <p>We can explore the data with <code>vis_dat()</code>, which shows us the general data information, and no missing values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="fu">vis_dat</span>(pedestrian_counts_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="fu">vis_dat</span>(pedestrian_counts_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-gz-vis-dat" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A vis_dat() plot of pedestrian_counts_raw. Each column is a solid block of one colour for its type, with no grey for missing values.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -667,13 +685,13 @@ Figure&nbsp;1.3: The September counts, one column per variable, coloured by type
 <p>However, there might be implicitly missing data, where say we could be missing rows between the hours of 0900 and 1100.</p>
 <p>In <code>explore.R</code>, it counts the hours each sensor has on each day, and then counts those again:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>  <span class="fu">count</span>(location_id, sensing_date, <span class="at">name =</span> <span class="st">"hours"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="fu">count</span>(hours)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a><span class="co">#&gt; # A tibble: 1 × 2</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a><span class="co">#&gt;   hours     n</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt;</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a><span class="co">#&gt; 1    24   270</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a>pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>  <span class="fu">count</span>(location_id, sensing_date, <span class="at">name =</span> <span class="st">"hours"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>  <span class="fu">count</span>(hours)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a><span class="co">#&gt; # A tibble: 1 × 2</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a><span class="co">#&gt;   hours     n</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a><span class="co">#&gt;   &lt;int&gt; &lt;int&gt;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a><span class="co">#&gt; 1    24   270</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>9 sensors, 30 days, and all 24 hours in every one.</p>
 </section>
@@ -685,11 +703,11 @@ Figure&nbsp;1.3: The September counts, one column per variable, coloured by type
 </div>
 <p>We can actually use <code>read_csv()</code> to read several files at once, and then bind the rows together, so we can do:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">c</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>  <span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>  <span class="st">"data-raw/pedestrian-counts-2026-10.csv"</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>)) <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>  <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">c</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a>  <span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>  <span class="st">"data-raw/pedestrian-counts-2026-10.csv"</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-label="4"></a>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-label="5"></a>  <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Then you run it again, probably from the top.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -714,6 +732,7 @@ Figure&nbsp;1.3: The September counts, one column per variable, coloured by type
 <p>Now, you might not have run into any errors, and the files might look fine. But can you tell which of them are current?</p>
 <p>It’s cheap to run this script again, sure. But it could be an expensive decision for you if you’re wrong, and it can be a bit of an unknown mental load to carry.</p>
 <p>We’re working with small data here, to make things a bit easier to run. But imagine now then, what would happen if this analysis took a few minutes, or a few hours to run?</p>
+<p>And what about if you come back to this analysis in a day, a week, a month, a year? How do you know it is current?</p>
 <p>We’re going to talk about how we use pipelines to track what depends on what, and also avoid rerunning expensive operations.</p>
 </section>
 <section id="summary" class="level2 unnumbered">
@@ -723,7 +742,7 @@ Figure&nbsp;1.3: The September counts, one column per variable, coloured by type
 <li><strong><code>citywalk</code> starts as a script and the data:</strong> <code>explore.R</code>, and the monthly counts in <code>data-raw/</code>.</li>
 <li><strong>One row is one sensor, for one hour, on one day.</strong> A missing hour is a missing row, not an <code>NA</code>, so count the hours.</li>
 <li><strong><code>read_csv()</code> reads several files at once,</strong> so adding October is a small change to the script.</li>
-<li><strong>A script can’t tell you which outputs are current.</strong> When more data arrives, you work out what to run again yourself, or run it all again.</li>
+<li><strong>A script can not (usually) tell you which outputs are current.</strong> When more data arrives, you work out what to run again yourself, or run it all again.</li>
 </ol>
 
 
@@ -733,7 +752,6 @@ Figure&nbsp;1.3: The September counts, one column per variable, coloured by type
 <ul>
 <li><a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/">Pedestrian Counting System</a></li>
 <li><a href="https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/">Pedestrian Counting System - Sensor Locations</a></li>
-<li><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
 <li><a href="./setup.html">Setup</a></li>
 <li><a href="https://github.com/njtierney/citywalk">github.com/njtierney/citywalk</a></li>
 </ul>

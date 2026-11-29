@@ -293,10 +293,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="installing-r-and-an-editor">Installing R and an editor</h2>
 <p>You need R 4.4.0 or later, from <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>. You also need an editor. I recommend either</p>
 <ul>
-<li><a href="https://posit.co/download/rstudio-desktop/">RStudio</a> or</li>
+<li><a href="https://docs.posit.co/ide/user/download.html">RStudio</a> or</li>
 <li><a href="https://positron.posit.co/">Positron</a></li>
 </ul>
-<p>Both come with <a href="https://quarto.org">Quarto</a>, which renders the report at the end of the pipeline. If you use something else, install Quarto as well.</p>
+<p>Both come with <a href="https://quarto.org">Quarto</a>, which renders the report at the end of the pipeline. If you are using an editor that isn’t RStudio or Positron, make sure Quarto is installed.</p>
 <p>I still mostly use RStudio, and so the course is mostly designed around that, but Positron is a great code editor and there aren’t any downsides.</p>
 <p>You are also welcome to use any other code editor you like!</p>
 <p>And if you’re not sure what a code editor is, download <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>.</p>
@@ -361,21 +361,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="how-we-will-work" class="level2">
 <h2 class="anchored" data-anchor-id="how-we-will-work">How we will work</h2>
-<p>During the course, I will be presenting content and live-coding. We will take it in turns: my turn, our turn, then your turn.</p>
-<p>In an Our Turn, I type and you type along with me, so your project keeps up with mine. If you fall behind, copy the code from the book.</p>
+<p>During the course, I will be presenting content and live-coding. We will take it in turns:</p>
+<ul>
+<li>my turn</li>
+<li>our turn</li>
+<li>your turn</li>
+</ul>
+<p>In an <strong>Our Turn</strong>, I type and you type along with me, so your project keeps up with mine. If you fall behind, copy the code from the book - which I will be posting throughout the book.</p>
 <p>Each exercise will start from a <strong>checkpoint</strong>, which is a copy of the code at that point in the workshop.</p>
-<p>If you fall behind, or your code is in a state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:</p>
+<p>If you fall behind, or your code is in a (perhaps unstable) state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>  <span class="st">"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip"</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or if you are proficient in git, and cloned <code>citywalk</code> in <a href="the-data-and-the-script.html#sec-gz-project" class="quarto-xref"><span>The citywalk project</span></a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">git</span> stash <span class="at">--include-untracked</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="fu">git</span> switch checkpoint-2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>git stash</code> puts your changes away first. Without it, the switch fails if you’ve changed any of the files.</p>
 <p>These checkpoints will be provided at the relevant part in the book.</p>
 <section id="introductions" class="level3">
 <h3 class="anchored" data-anchor-id="introductions">Introductions</h3>
-<p>But first, I’d like you to have some time to do some introductions with the people around you. If you’re here in person, that is.</p>
+<p>First, I’d like you to have some time to do some introductions with the people around you.</p>
 <blockquote class="blockquote">
 <p>The people around you are often the most helpful in your course</p>
 </blockquote>
-<p>So if you’re comfortable with this, take a moment to turn to the people adjacent to you, and:</p>
+<p>Take a moment to turn to the people adjacent to you, and:</p>
 <ul>
 <li>introduce yourself</li>
 <li>where you’ve come from</li>
@@ -384,21 +393,86 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>For example:</p>
 <blockquote class="blockquote">
-<p>My name is Nick Tierney I have come from nipaluna, Lutruwita (Hobart, Tasmania) I am a statistical consultant and research software engineer I hiked from Mexico to Canada in 2023</p>
+<p>My name is Nick Tierney</p>
+<p>I have come from nipaluna, Lutruwita (Hobart, Tasmania)</p>
+<p>I am a statistical consultant and research software engineer</p>
+<p>I hiked from Mexico to Canada in 2023</p>
 </blockquote>
-<p>Your turn!</p>
+<p>Your turn:</p>
+<ul>
+<li>introduce yourself</li>
+<li>where you’ve come from</li>
+<li>what you do for work, and</li>
+<li>one factoid about you</li>
+</ul>
 </section>
 <section id="callouts" class="level3">
 <h3 class="anchored" data-anchor-id="callouts">Callouts</h3>
-<ul>
-<li><strong>✏️ Your Turn</strong>: something for you to do.</li>
-<li><strong>⏩ Catch up</strong>: the checkpoint a chapter starts from.</li>
-<li><strong>👥 Our Turn</strong>: I type, and you type along with me.</li>
-<li><strong>🎬 Demo</strong>: I show you something live, and you watch.</li>
-<li><strong>🔎 Going deeper</strong>: An (optional) extra detail.</li>
-<li><strong>⚠️ Watch out</strong>: a common trip point.</li>
-<li><strong>🚨</strong>: something that might be more annoying than tripping.</li>
-</ul>
+<p>You’ll see these boxes throughout the book.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Your Turn
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Something for you to do.</p>
+</div>
+</div>
+<div class="catch-up">
+<p><strong>Catch up:</strong> the checkpoint a chapter starts from.</p>
+</div>
+<div class="our-turn">
+<p><strong>Our Turn:</strong> I type, and you type along with me.</p>
+</div>
+<div class="demo">
+<p><strong>Demo:</strong> I show you something live, and you watch.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Going deeper: an (optional) extra detail
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>These start closed. Click the title to open one, like this.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Watch out
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A common trip point.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>This will bite you
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Something that might be more annoying than tripping.</p>
+</div>
+</div>
 </section>
 <section id="key-course-links" class="level3">
 <h3 class="anchored" data-anchor-id="key-course-links">Key course links</h3>
@@ -419,9 +493,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="unnumbered anchored" data-anchor-id="">Links</h2>
 <ul>
 <li><a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a></li>
-<li><a href="https://posit.co/download/rstudio-desktop/">RStudio</a></li>
+<li><a href="https://docs.posit.co/ide/user/download.html">RStudio</a></li>
 <li><a href="https://positron.posit.co/">Positron</a></li>
 <li><a href="https://quarto.org">Quarto</a></li>
+<li><a href="https://posit.co/download/rstudio-desktop/">RStudio</a></li>
 <li><a href="https://gentle-targz.njtierney.com" class="uri">https://gentle-targz.njtierney.com</a></li>
 <li><a href="https://github.com/njtierney/citywalk" class="uri">https://github.com/njtierney/citywalk</a></li>
 </ul>

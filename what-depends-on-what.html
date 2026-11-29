@@ -307,6 +307,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>  <span class="st">"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Or, with git
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If you cloned <code>citywalk</code>, put your changes away, then switch to the checkpoint:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">git</span> stash <span class="at">--include-untracked</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="fu">git</span> switch checkpoint-2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Your changes stay in the stash, and <code>git stash list</code> shows them.</p>
+</div>
+</div>
+</div>
 </div>
 <section id="sec-gz-visnetwork" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="sec-gz-visnetwork"><span class="header-section-number">4.1</span> Seeing the pipeline</h2>
@@ -319,12 +338,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">tar_visnetwork</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="fu">tar_visnetwork</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="visNetwork html-widget html-fill-item" id="htmlwidget-f9fc0ddd5aa469376321" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-f9fc0ddd5aa469376321">{"x":{"nodes":{"name":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","sensors","sensors_path","tidy_counts"],"type":["function","stem","stem","function","stem","stem","stem","stem","stem","function","function","stem","stem","function"],"description":[null,null,null,null,null,null,null,null,null,null,null,null,null,null],"status":["uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate"],"seconds":[null,0.016,0.042,null,0.025,0.008999999999999999,0.015,0,0.132,null,null,0.016,0,null],"bytes":[null,208529,206104,null,64679,2533,2328,1031208,188173,null,null,7750,18907,null],"branches":[null,null,null,null,null,null,null,null,null,null,null,null,null,null],"label":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","sensors","sensors_path","tidy_counts"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"id":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","sensors","sensors_path","tidy_counts"],"level":[1,5,5,1,3,4,4,1,2,1,1,2,1,1],"shape":["triangle","dot","dot","triangle","dot","dot","dot","dot","dot","triangle","triangle","dot","dot","triangle"]},"edges":{"from":["pedestrian_counts_daily","plot_daily_counts_box","pedestrian_counts_hourly","plot_mean_hourly_counts","pedestrian_counts_raw","sensors","tidy_counts","daily_counts","pedestrian_counts","mean_hourly_counts","pedestrian_counts","pedestrian_counts_paths","sensors_path"],"to":["gg_daily_box","gg_daily_box","gg_hourly","gg_hourly","pedestrian_counts","pedestrian_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_hourly","pedestrian_counts_raw","sensors"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"arrows":["to","to","to","to","to","to","to","to","to","to","to","to","to"]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","physics":false},"manipulation":{"enabled":false},"edges":{"smooth":{"type":"cubicBezier","forceDirection":"horizontal"}},"physics":{"stabilization":false},"interaction":{"zoomSpeed":1},"layout":{"hierarchical":{"enabled":true,"levelSeparation":210,"direction":"LR"}}},"groups":null,"width":null,"height":null,"idselection":{"enabled":false,"style":"width: 150px; height: 26px","useLabels":true,"main":"Select by id"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":false,"degree":{"from":1,"to":1},"algorithm":"hierarchical","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":true,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.2,"useGroups":false,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"nodes":{"label":["Up to date","Function","Regular\ntarget"],"color":["#354823","#899DA4","#899DA4"],"shape":["dot","triangle","dot"]},"nodesToDataframe":true},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
+<div class="visNetwork html-widget html-fill-item" id="htmlwidget-ad1b193cbdf774d528e2" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-ad1b193cbdf774d528e2">{"x":{"nodes":{"name":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","sensors","sensors_path","tidy_counts"],"type":["function","stem","stem","function","stem","stem","stem","stem","stem","function","function","stem","stem","function"],"description":[null,null,null,null,null,null,null,null,null,null,null,null,null,null],"status":["uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate"],"seconds":[null,0.011,0.022,null,0.015,0.005,0.008999999999999999,0,0.079,null,null,0.008,0,null],"bytes":[null,208529,206105,null,64679,2533,2328,1031208,188173,null,null,7750,18907,null],"branches":[null,null,null,null,null,null,null,null,null,null,null,null,null,null],"label":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","sensors","sensors_path","tidy_counts"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"id":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","sensors","sensors_path","tidy_counts"],"level":[1,5,5,1,3,4,4,1,2,1,1,2,1,1],"shape":["triangle","dot","dot","triangle","dot","dot","dot","dot","dot","triangle","triangle","dot","dot","triangle"]},"edges":{"from":["pedestrian_counts_daily","plot_daily_counts_box","pedestrian_counts_hourly","plot_mean_hourly_counts","pedestrian_counts_raw","sensors","tidy_counts","daily_counts","pedestrian_counts","mean_hourly_counts","pedestrian_counts","pedestrian_counts_paths","sensors_path"],"to":["gg_daily_box","gg_daily_box","gg_hourly","gg_hourly","pedestrian_counts","pedestrian_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily","pedestrian_counts_hourly","pedestrian_counts_hourly","pedestrian_counts_raw","sensors"],"color":["#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823"],"arrows":["to","to","to","to","to","to","to","to","to","to","to","to","to"]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","physics":false},"manipulation":{"enabled":false},"edges":{"smooth":{"type":"cubicBezier","forceDirection":"horizontal"}},"physics":{"stabilization":false},"interaction":{"zoomSpeed":1},"layout":{"hierarchical":{"enabled":true,"levelSeparation":210,"direction":"LR"}}},"groups":null,"width":null,"height":null,"idselection":{"enabled":false,"style":"width: 150px; height: 26px","useLabels":true,"main":"Select by id"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":false,"degree":{"from":1,"to":1},"algorithm":"hierarchical","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":true,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.2,"useGroups":false,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"nodes":{"label":["Up to date","Function","Regular\ntarget"],"color":["#354823","#899DA4","#899DA4"],"shape":["dot","triangle","dot"]},"nodesToDataframe":true},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>This draws your pipeline: every target, every function, and an arrow for each thing that depends on something else. Right after <code>tar_make()</code>, everything is up to date.</p>
@@ -335,20 +354,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>R/functions.R</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># The average count in each hour of the day, at each sensor, on weekdays and</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="co"># on weekends</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts) {</span>
-<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>  <span class="co"># the mean, not the median</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>    <span class="fu">group_by</span>(sensor, day_type, hour) <span class="sc">|&gt;</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>    <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>    <span class="fu">ungroup</span>()</span>
-<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># The average count in each hour of the day, at each sensor, on weekdays and</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="co"># on weekends</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts) {</span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>  <span class="co"># the mean, not the median</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>    <span class="fu">group_by</span>(sensor, day_type, hour) <span class="sc">|&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>    <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-label="9"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">tar_outdated</span>()</span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="co">#&gt; character(0)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">tar_outdated</span>()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="co">#&gt; character(0)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Nothing is stale.</p>
 <p>{targets} is clever and won’t mark a function as changing if you only add comments.</p>
@@ -361,12 +380,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>_targets.R</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>pedestrian_counts_paths <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="st">"data-raw/pedestrian-counts-2026-10.csv"</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="st">"data-raw/pedestrian-counts-2026-11.csv"</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>  <span class="fu">tar_file</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a>pedestrian_counts_paths <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>  <span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>  <span class="st">"data-raw/pedestrian-counts-2026-10.csv"</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>  <span class="st">"data-raw/pedestrian-counts-2026-11.csv"</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>  <span class="fu">tar_file</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -389,7 +408,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Run <code>tar_make()</code>, then look at the boxplot with <code>tar_read(gg_daily_box)</code>. What’s new?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -398,20 +417,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Only open this if you have actually had a go.</p>
 <p>7 of the 9 targets go stale. Only <code>sensors_path</code> and <code>sensors</code> don’t, because they don’t depend on the counts:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="fu">tar_outdated</span>()</span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co">#&gt; [1] "pedestrian_counts_raw"    "pedestrian_counts"       </span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="co">#&gt; [3] "pedestrian_counts_paths"  "pedestrian_counts_hourly"</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a><span class="co">#&gt; [5] "gg_daily_box"             "pedestrian_counts_daily" </span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="co">#&gt; [7] "gg_hourly"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">tar_outdated</span>()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="co">#&gt; [1] "pedestrian_counts_raw"    "pedestrian_counts"       </span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="co">#&gt; [3] "pedestrian_counts_paths"  "pedestrian_counts_hourly"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="co">#&gt; [5] "gg_daily_box"             "pedestrian_counts_daily" </span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="co">#&gt; [7] "gg_hourly"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The further up the graph you change something, the more runs again below it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">tar_read</span>(gg_daily_box)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="fu">tar_read</span>(gg_daily_box)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-gz-last-day" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots of daily pedestrian counts at nine sensors, September to November 2026, one box for weekdays and one for weekends. Every sensor has a weekday outlier near zero, far to the left of its box.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -427,16 +446,16 @@ Figure&nbsp;4.1: The spread of daily counts at each sensor, with November.
 </div>
 <p>Every sensor has a new weekday, near zero. That’s the last day. Here’s Town Hall:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="fu">tar_read</span>(pedestrian_counts_daily) <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">filter</span>(sensor <span class="sc">==</span> <span class="st">"Town Hall (West)"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">slice_tail</span>(<span class="at">n =</span> <span class="dv">4</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="co">#&gt; # A tibble: 4 × 4</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="co">#&gt;   sensor           date       day_type count</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a><span class="co">#&gt;   &lt;chr&gt;            &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt;</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a><span class="co">#&gt; 1 Town Hall (West) 2026-11-22 weekend  31346</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a><span class="co">#&gt; 2 Town Hall (West) 2026-11-23 weekday  36276</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a><span class="co">#&gt; 3 Town Hall (West) 2026-11-24 weekday  34115</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a><span class="co">#&gt; 4 Town Hall (West) 2026-11-25 weekday    298</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="fu">tar_read</span>(pedestrian_counts_daily) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>  <span class="fu">filter</span>(sensor <span class="sc">==</span> <span class="st">"Town Hall (West)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>  <span class="fu">slice_tail</span>(<span class="at">n =</span> <span class="dv">4</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a><span class="co">#&gt; # A tibble: 4 × 4</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="co">#&gt;   sensor           date       day_type count</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a><span class="co">#&gt;   &lt;chr&gt;            &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a><span class="co">#&gt; 1 Town Hall (West) 2026-11-22 weekend  31346</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a><span class="co">#&gt; 2 Town Hall (West) 2026-11-23 weekday  36276</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a><span class="co">#&gt; 3 Town Hall (West) 2026-11-24 weekday  34115</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a><span class="co">#&gt; 4 Town Hall (West) 2026-11-25 weekday    298</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Nobody left the city. The data was downloaded while the last day was still happening, so that day is only a few hours long.</p>
 </div>
@@ -452,19 +471,19 @@ Figure&nbsp;4.1: The spread of daily counts at each sensor, with November.
 </div>
 <p>Which days are short? Count the hours in each day, the way <code>explore.R</code> did:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="fu">tar_read</span>(pedestrian_counts) <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>  <span class="fu">count</span>(sensor, date, <span class="at">name =</span> <span class="st">"hours"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>  <span class="fu">filter</span>(hours <span class="sc">&lt;</span> <span class="dv">24</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>  <span class="fu">count</span>(date, hours)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="co">#&gt; # A tibble: 6 × 3</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a><span class="co">#&gt;   date       hours     n</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a><span class="co">#&gt;   &lt;date&gt;     &lt;int&gt; &lt;int&gt;</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a><span class="co">#&gt; 1 2026-10-01    23     1</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a><span class="co">#&gt; 2 2026-10-04    23     9</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a><span class="co">#&gt; 3 2026-10-30    23     1</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a><span class="co">#&gt; 4 2026-11-15    19     1</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a><span class="co">#&gt; 5 2026-11-16    16     1</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a><span class="co">#&gt; 6 2026-11-25     4     9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="fu">tar_read</span>(pedestrian_counts) <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>  <span class="fu">count</span>(sensor, date, <span class="at">name =</span> <span class="st">"hours"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>  <span class="fu">filter</span>(hours <span class="sc">&lt;</span> <span class="dv">24</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>  <span class="fu">count</span>(date, hours)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a><span class="co">#&gt; # A tibble: 6 × 3</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a><span class="co">#&gt;   date       hours     n</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a><span class="co">#&gt;   &lt;date&gt;     &lt;int&gt; &lt;int&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a><span class="co">#&gt; 1 2026-10-01    23     1</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a><span class="co">#&gt; 2 2026-10-04    23     9</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a><span class="co">#&gt; 3 2026-10-30    23     1</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a><span class="co">#&gt; 4 2026-11-15    19     1</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a><span class="co">#&gt; 5 2026-11-16    16     1</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-label="13"></a><span class="co">#&gt; 6 2026-11-25     4     9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Every sensor is short on 25 November, the last day. And Melbourne Central is short on 15 November and 16 November, when the sensor was out for part of the day.</p>
 <p>A fun one: on 4 October, every sensor has 23 hours. Daylight saving started that day, so there was no 2am. That’s a real day, and it stays in. So do the 2 other days that are one hour short, at one sensor each.</p>
@@ -481,24 +500,24 @@ Figure&nbsp;4.1: The spread of daily counts at each sensor, with November.
 <div class="code-with-filename-file">
 <pre><strong>R/functions.R</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># The total count at each sensor on each day. A day with hours missing is</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="co"># dropped: a day has 24 hours, or 23 on the day the clocks go forward.</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a>daily_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts, <span class="at">min_hours =</span> <span class="dv">23</span>) {</span>
-<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>    <span class="fu">group_by</span>(sensor, date, day_type) <span class="sc">|&gt;</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>    <span class="fu">summarise</span>(</span>
-<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>      <span class="at">count =</span> <span class="fu">sum</span>(count),</span>
-<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a>      <span class="at">hours =</span> <span class="fu">n</span>()</span>
-<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a>    <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a>    <span class="fu">filter</span>(hours <span class="sc">&gt;=</span> min_hours)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="co"># The total count at each sensor on each day. A day with hours missing is</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a><span class="co"># dropped: a day has 24 hours, or 23 on the day the clocks go forward.</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a>daily_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts, <span class="at">min_hours =</span> <span class="dv">23</span>) {</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a>    <span class="fu">group_by</span>(sensor, date, day_type) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a>    <span class="fu">summarise</span>(</span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a>      <span class="at">count =</span> <span class="fu">sum</span>(count),</span>
+<span id="cb11-8"><a href="#cb11-8" aria-label="8"></a>      <span class="at">hours =</span> <span class="fu">n</span>()</span>
+<span id="cb11-9"><a href="#cb11-9" aria-label="9"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-label="10"></a>    <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-label="11"></a>    <span class="fu">filter</span>(hours <span class="sc">&gt;=</span> min_hours)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-label="12"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <p>Check what’s stale:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="fu">tar_outdated</span>()</span>
-<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a><span class="co">#&gt; [1] "gg_daily_box"            "pedestrian_counts_daily"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="fu">tar_outdated</span>()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a><span class="co">#&gt; [1] "gg_daily_box"            "pedestrian_counts_daily"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>pedestrian_counts_hourly</code> isn’t stale, because it comes from <code>pedestrian_counts</code>, not <code>pedestrian_counts_daily</code>. Find it in the graph, and you can see why.</p>
 <p>With the script, I’d have had to work out what to run again myself.</p>
