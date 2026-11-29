@@ -11,15 +11,18 @@ Language: en-GB
 Imports:
     conflicted,
     fs,
+    here,
     janitor,
     knitr,
     quarto,
     rmarkdown,
+    rsvg,
     tarchetypes,
     targets,
     tidyverse,
     usethis,
     visdat,
-    visNetwork
+    visNetwork,
+    withr
 URL: https://github.com/njtierney/gentletargz
 BugReports: https://github.com/njtierney/gentletargz/issues

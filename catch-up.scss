@@ -1,0 +1,23 @@
+/*-- scss:rules --*/
+// ── Catch up ─────────────────────────────────────────────────
+// Each chapter opens with where to download the project from, if you're
+// behind. It isn't a Quarto callout: the five callout types each have one
+// job, and Quarto strips other classes off a callout. So it borrows the
+// callout's shape, with Dark2's sixth colour.
+main .catch-up {
+  --cl: #a6761d;
+  --ct: #7f5a14;
+  border: 1px solid color-mix(in srgb, var(--cl) 30%, var(--bs-body-bg, white));
+  border-left: 5px solid var(--cl);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--cl) 6%, var(--bs-body-bg, white));
+  padding: 0.9rem;
+  margin: 1.6rem 0;
+}
+main .catch-up > p:first-child::before { content: "⏩  "; }
+main .catch-up > p:first-child strong:first-child { color: var(--ct); }
+main .catch-up > :last-child { margin-bottom: 0; }
+
+@media (prefers-color-scheme: dark) {
+  main .catch-up { --ct: #d9a441; }
+}

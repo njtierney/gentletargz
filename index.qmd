@@ -1,32 +1,32 @@
 # Welcome {.unnumbered}
 
-Thanks for reading this book!
+This is "A gentle introduction to {targets}" (aka `gentletargz`),  a three-hour workshop on [{targets}](https://books.ropensci.org/targets/). 
 
-This is a three-hour workshop on [{targets}](https://books.ropensci.org/targets/). 
+In brief, the {targets} R package helps you run R code efficiently, and avoid repeating yourself. If you've had the moment where you think:
 
-The goal of gentletargz is as follows:
+> I'm not sure if this code has been run yet...I'll just run it from the top again, to be sure.
 
-1. Convince you {targets} is worth learning, and that you can use it
-2. For you to be able to start using {targets} after 45 minutes
+Then targets might just be the thing to help you. Using {targets} helps you avoid repeat performing computations, and in doing so, gives you a framework to think about writing your analyses in R.
+
+Using targets has transformed the way I think about data analysis, and programming. I want this course to help you on your journey, and to do so in a way that isn't too overwhelming. 
+
+My goals in this course, `gentletargz`, are:
+
+1. Convince you {targets} is worth learning, and you can use it
+2. For you to be able to start using {targets} after about 45 minutes
 3. For you to feel more confident writing functions
 
-## Why `gentletargz`
+## Why the name `gentletargz`?
 
-This course is a compressed version of another course I have delivered, ["Introduction to targets and geotargets"](https://gentle-targets.njtierney.com/).
+This course is a compressed (and gentler) introduction to targets, based upon a longer course I wrote, ["Introduction to targets and geotargets"](https://gentle-targets.njtierney.com/).
 
-The joke is that this is a compressed version of a talk on a gentle introduction to targets. tar.gz is a program for doing file compression, hence, `targz`.
+The name, `gentletargz` is a play on words - a _compressed_ version of the above course - and [tar](https://en.wikipedia.org/wiki/Tar_(computing)) is a program for doing file compression, which write as a `.tar.gz` file. So, gentle + `targz` = `gentletargz`.
 
-## Abstract
+![](https://imgs.xkcd.com/comics/tar.png)
 
-Data analysis is an iterative process. Data cleaning, exploratory data analysis (EDA), and model fitting are rarely run without a hitch from start to finish. Each step takes time, and often requires revisiting earlier steps to correct for newly discovered problems. For example, in performing EDA, you can unearth a text issue that requires revisiting data cleaning. When you are finally done with the analysis, you will need to reproduce it to check it all works as expected.
+## Outline
 
-To reproduce the analysis, there is a temptation to run the code again from the top, which may take a long time. You can save time by saving model outputs, but if you make a change to an earlier data cleaning step, you’ll need to update everything that depends on that. You can write code to manage these dependencies, but this is a hard problem. Fortunately, "pipeline tools" are an existing approach to manage these dependencies. They take care of the details of watching which files and relevant code changes, and only run the necessary parts. The {targets} R package is one popular pipeline approach, providing extensive documentation and user support. However, it presents a different coding practice that might not be familiar.
-
-In this interactive workshop, I will gently introduce the ideas behind {targets}, and will live code a data analysis using {targets} from scratch, warts and all. I encourage questions throughout the live coding workshop, so you can understand the process and see how this could benefit your own work.
-
-## Plan
-
-The course has two sections, as follows:
+The course has two parts:
 
 **Script to pipeline** (90 minutes). 
 
@@ -41,16 +41,16 @@ The course has two sections, as follows:
 * Write a report that updates when data updates
 * Break the pipeline on purpose, to learn how to get unstuck
 
-**Extensions**
+The course also has some **extensions**, if there is time, to cover these ideas:
 
-The end of the course will also have an opportunity to discuss some additional content, if there is time:
-
-* branching
+* branching targets
 * spatial data with {geotargets}
-* or your own analysis
+* working on your own analysis
 
-## The data
+## Data
 
-We will be exploring some public data from the City of Melbourne - [pedestrian counts](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/).
+To introduce you to targets, we will do a data analysis of public data from the City of Melbourne - [pedestrian counts](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/).
 
-We will be exploring a simple question: When, and where is the city most busy?
+We will be exploring the question: When, and where is the city most busy?
+
+We will do that from an analysis repository I wrote, called, `citywalk`, which I discuss more in @sec-gz-project.

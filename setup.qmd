@@ -1,39 +1,40 @@
 # Setup {#sec-gz-setup .unnumbered}
 
-Here are the course set up instructions - if you are able to do this before the course, that would be wonderful! But don't worry too much if you can't.
+To get using targets, you'll need to make sure you have specific software installed.
 
-There are essentially three parts: 
+There are essentially two parts:
 
-1. Install R and some packages
-2. Download the code
-3. Check it worked.
+1. Install R, an editor, and packages
+2. Check it installed right
 
-## What to install
+We download the code together at the start of the workshop, in @sec-gz-project.
 
-### R, and an editor
+## Installing R and an editor
 
-You need R 4.1.0 or later, from <https://cran.r-project.org/>. Check what you have with:
-
-```r
-R.version.string
-```
-
+You need R 4.4.0 or later, from <https://cran.r-project.org/>. 
 You also need an editor. I recommend either
 
 * [RStudio](https://posit.co/download/rstudio-desktop/) or
-* [Positron](https://positron.posit.co/).
+* [Positron](https://positron.posit.co/)
 
 Both come with [Quarto](https://quarto.org), which renders the report at the end of the pipeline. If you use something else, install Quarto as well.
 
-### The R packages
+I still mostly use RStudio, and so the course is mostly designed around that, but Positron is a great code editor and there aren't any downsides.
 
-This takes a few minutes:
+You are also welcome to use any other code editor you like! 
+
+And if you're not sure what a code editor is, download [RStudio](https://posit.co/download/rstudio-desktop/).
+
+### R packages
+
+Install the following R packages, which might take a few minutes:
 
 ```r
 install.packages(c(
   "conflicted",
-  "fs",         
-  "janitor",    
+  "fs",
+  "here",
+  "janitor",
   "quarto",     
   "tarchetypes",
   "targets",
@@ -50,32 +51,30 @@ If you install a package already in use in that session, R can get a bit stuck.
 
 Once the installation is done, I recommend you restart R. 
 
-In RStudio, that's `Ctrl + Shift + F10` on Windows, or `Cmd + Shift + 0` on a Mac.
+In RStudio:
+
+* Windows: `Ctrl + Shift + F10`
+* Mac: `Cmd + Shift + 0`
 
 :::
 
-## Download the code
-
-> ...here's one I prepared earlier
-
-We will be working with a given set of code that I 
-
-```r
-usethis::use_course("njtierney/citywalk")
-```
-
-It asks where to put the folder, downloads it, and opens it as a project. It's a small download.
-
-`citywalk` is where we start: a script, the data, and a couple of functions. Its README says what everything is.
-
 ## Check it worked
 
-Open the `citywalk` project, then run:
+Restart R, then run:
 
 ```r
 pkgs <- c(
-  "conflicted", "fs", "janitor", "quarto", "tarchetypes", "targets",
-  "tidyverse", "usethis", "visdat", "visNetwork"
+  "conflicted", 
+  "fs", 
+  "here", 
+  "janitor", 
+  "quarto", 
+  "tarchetypes",
+  "targets", 
+  "tidyverse", 
+  "usethis", 
+  "visdat", 
+  "visNetwork"
 )
 
 sapply(pkgs, requireNamespace, quietly = TRUE)
@@ -83,21 +82,13 @@ sapply(pkgs, requireNamespace, quietly = TRUE)
 quarto::quarto_version()
 ```
 
-Every package should say `TRUE`, and the last line should print a version number.
-
-Then open `explore.R` and run it from start to finish.
-
-You should get two plots and a small table.
-
-If something won't install, that's OK! 
-
-Installation problems are faster to fix with two people - I'm happy to help you on the course day.
+This should return all `TRUE`, and a version number.
 
 ## How we will work
 
-During the course, I will be presenting content and live-coding. We will take it in turns - my turn, then your turn.
+During the course, I will be presenting content and live-coding. We will take it in turns: my turn, our turn, then your turn.
 
-Don't worry too much about typing along with me - although you are welcome to.
+In an Our Turn, I type and you type along with me, so your project keeps up with mine. If you fall behind, copy the code from the book.
 
 Each exercise will start from a **checkpoint**, which is a copy of the code at that point in the workshop.
 
@@ -111,19 +102,46 @@ usethis::use_course(
 
 These checkpoints will be provided at the relevant part in the book.
 
-### The boxes
+### Introductions
+
+But first, I'd like you to have some time to do some introductions with the people around you. If you're here in person, that is. 
+
+> The people around you are often the most helpful in your course
+
+So if you're comfortable with this, take a moment to turn to the people adjacent to you, and:
+
+* introduce yourself
+* where you've come from
+* what you do for work, and 
+* one factoid about you
+
+For example:
+
+> My name is Nick Tierney
+> I have come from nipaluna, Lutruwita (Hobart, Tasmania)
+> I am a statistical consultant and research software engineer
+> I hiked from Mexico to Canada in 2023
+
+Your turn!
+
+### Callouts
 
 - **✏️ Your Turn**: something for you to do.
+- **⏩ Catch up**: the checkpoint a chapter starts from.
+- **👥 Our Turn**: I type, and you type along with me.
+- **🎬 Demo**: I show you something live, and you watch.
 - **🔎 Going deeper**: An (optional) extra detail.
 - **⚠️ Watch out**: a common trip point.
 - **🚨**: something that might be more annoying than tripping.
 
-### Where everything lives
+### Key course links
 
 - **This book**: <https://gentle-targz.njtierney.com>
 - **The code**: <https://github.com/njtierney/citywalk>
-- **The long course version**: <https://gentle-targets.njtierney.com>
+
+
+## Feedback
 
 If you find a mistake, I'd love to know about it!
 
-You can open an issue on github - each page has a link to do this.
+You can open an issue on github, each page has a link to do this, on the right toolbar there is a link: "Edit this page" or "Report an issue".

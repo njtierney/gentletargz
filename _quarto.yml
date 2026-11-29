@@ -2,7 +2,7 @@ project:
   type: book
   output-dir: docs
   # The code lives in its own repository, github.com/njtierney/citywalk. The
-  # book shows it without running it, so it renders without citywalk.
+  # chapters run it in copies of its branches: see _citywalk.R.
 
 # Applied to every chapter. linkate collects each chapter's links and lists them
 # at the end. overview-box.lua is the LaTeX half of the chapter overview box and
@@ -13,7 +13,7 @@ filters:
 
 book:
   title: "gentletargz"
-  subtitle: "A gentle introduction to {targets}, in three hours"
+  subtitle: "A gentle introduction to {targets}"
   author: "Nicholas Tierney"
   site-url: https://gentle-targz.njtierney.com
   repo-url: https://github.com/njtierney/gentletargz
@@ -26,10 +26,20 @@ book:
   chapters:
     - "index.qmd"
     - "setup.qmd"
-    # - "script-to-pipeline.qmd"
-    # - "working-in-a-pipeline.qmd"
-    # - "menu.qmd"
-    # - "resources.qmd"
+    # One chapter per citywalk checkpoint: each starts where the last ended
+    - part: "Script to pipeline"
+      chapters:
+        - "the-data-and-the-script.qmd"
+        - "analysis-as-functions.qmd"
+        - "writing-the-pipeline.qmd"
+    - part: "Working in a pipeline"
+      chapters:
+        - "what-depends-on-what.qmd"
+        - "a-report.qmd"
+        - "debugging.qmd"
+    - "templates.qmd"
+    - "extensions.qmd"
+    - "resources.qmd"
 
 # Only `##` and above get a number.
 number-depth: 2
@@ -44,6 +54,8 @@ format:
       - measured/measured-legible.scss     # Atkinson Hyperlegible + Fira Code
       - book-grid.scss                     # book column is narrower than a website
       - chapter-overview.scss              # the box each chapter opens with
+      - catch-up.scss                      # where to download from, if behind
+      - demo.scss                          # where Nick shows something live
     code-copy: true
     code-line-numbers: true
     toc: true

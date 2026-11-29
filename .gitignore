@@ -3,7 +3,7 @@
 .RData
 .Ruserdata
 dev
-docs
+/docs
 /.quarto/
 
 # Quarto render output

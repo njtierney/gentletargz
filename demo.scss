@@ -1,0 +1,32 @@
+/*-- scss:rules --*/
+// ── Demo and Our Turn ────────────────────────────────────────
+// Where Nick does something live, and says what he does, so the book prompts
+// him and tells a reader what happened in the room. A demo is for watching:
+// Dark2's last colour. An Our Turn is for typing along: Dark2's yellow. Like
+// the catch-up box, both borrow the callout's shape.
+main .demo,
+main .our-turn {
+  --cl: #666666;
+  --ct: #444444;
+  border: 1px solid color-mix(in srgb, var(--cl) 30%, var(--bs-body-bg, white));
+  border-left: 5px solid var(--cl);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--cl) 6%, var(--bs-body-bg, white));
+  padding: 0.9rem;
+  margin: 1.6rem 0;
+}
+main .our-turn {
+  --cl: #e6ab02;
+  --ct: #8a6a00;
+}
+main .demo > p:first-child::before { content: "🎬  "; }
+main .our-turn > p:first-child::before { content: "👥  "; }
+main .demo > p:first-child strong:first-child,
+main .our-turn > p:first-child strong:first-child { color: var(--ct); }
+main .demo > :last-child,
+main .our-turn > :last-child { margin-bottom: 0; }
+
+@media (prefers-color-scheme: dark) {
+  main .demo { --ct: #bbbbbb; }
+  main .our-turn { --ct: #f0c75e; }
+}
