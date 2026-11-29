@@ -71,6 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./the-data-and-the-script.html" rel="next">
 <link href="./index.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -82,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-71a60ff55797e2fd871d36d5225d17bf.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ea53cc0b2405a4876d9c16364d07e4fa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2ea0c0fabb081984a2bbb4cb0d3ba4b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -163,6 +164,76 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Setup</span></a>
   </div>
 </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Script to pipeline</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./the-data-and-the-script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The data and the script</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-as-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing the analysis as functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./writing-the-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Writing the pipeline</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Working in a pipeline</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-depends-on-what.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">What depends on what</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">A report from the pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./debugging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Debugging a failed target</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Templates</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./extensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Extensions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -173,18 +244,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#what-to-install" id="toc-what-to-install" class="nav-link active" data-scroll-target="#what-to-install">What to install</a>
+  <li><a href="#installing-r-and-an-editor" id="toc-installing-r-and-an-editor" class="nav-link active" data-scroll-target="#installing-r-and-an-editor">Installing R and an editor</a>
   <ul class="collapse">
-  <li><a href="#r-and-an-editor" id="toc-r-and-an-editor" class="nav-link" data-scroll-target="#r-and-an-editor">R, and an editor</a></li>
-  <li><a href="#the-r-packages" id="toc-the-r-packages" class="nav-link" data-scroll-target="#the-r-packages">The R packages</a></li>
+  <li><a href="#r-packages" id="toc-r-packages" class="nav-link" data-scroll-target="#r-packages">R packages</a></li>
   </ul></li>
-  <li><a href="#download-the-code" id="toc-download-the-code" class="nav-link" data-scroll-target="#download-the-code">Download the code</a></li>
   <li><a href="#check-it-worked" id="toc-check-it-worked" class="nav-link" data-scroll-target="#check-it-worked">Check it worked</a></li>
   <li><a href="#how-we-will-work" id="toc-how-we-will-work" class="nav-link" data-scroll-target="#how-we-will-work">How we will work</a>
   <ul class="collapse">
-  <li><a href="#the-boxes" id="toc-the-boxes" class="nav-link" data-scroll-target="#the-boxes">The boxes</a></li>
-  <li><a href="#where-everything-lives" id="toc-where-everything-lives" class="nav-link" data-scroll-target="#where-everything-lives">Where everything lives</a></li>
+  <li><a href="#introductions" id="toc-introductions" class="nav-link" data-scroll-target="#introductions">Introductions</a></li>
+  <li><a href="#callouts" id="toc-callouts" class="nav-link" data-scroll-target="#callouts">Callouts</a></li>
+  <li><a href="#key-course-links" id="toc-key-course-links" class="nav-link" data-scroll-target="#key-course-links">Key course links</a></li>
   </ul></li>
+  <li><a href="#feedback" id="toc-feedback" class="nav-link" data-scroll-target="#feedback">Feedback</a></li>
   <li>Links</li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/njtierney/gentletargz/edit/main/setup.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/njtierney/gentletargz/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -211,41 +282,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Here are the course set up instructions - if you are able to do this before the course, that would be wonderful! But don’t worry too much if you can’t.</p>
-<p>There are essentially three parts:</p>
+<p>To get using targets, you’ll need to make sure you have specific software installed.</p>
+<p>There are essentially two parts:</p>
 <ol type="1">
-<li>Install R and some packages</li>
-<li>Download the code</li>
-<li>Check it worked.</li>
+<li>Install R, an editor, and packages</li>
+<li>Check it installed right</li>
 </ol>
-<section id="what-to-install" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-install">What to install</h2>
-<section id="r-and-an-editor" class="level3">
-<h3 class="anchored" data-anchor-id="r-and-an-editor">R, and an editor</h3>
-<p>You need R 4.1.0 or later, from <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>. Check what you have with:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>R.version.string</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You also need an editor. I recommend either</p>
+<p>We download the code together at the start of the workshop, in <a href="the-data-and-the-script.html#sec-gz-project" class="quarto-xref"><span>The citywalk project</span></a>.</p>
+<section id="installing-r-and-an-editor" class="level2">
+<h2 class="anchored" data-anchor-id="installing-r-and-an-editor">Installing R and an editor</h2>
+<p>You need R 4.4.0 or later, from <a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>. You also need an editor. I recommend either</p>
 <ul>
 <li><a href="https://posit.co/download/rstudio-desktop/">RStudio</a> or</li>
-<li><a href="https://positron.posit.co/">Positron</a>.</li>
+<li><a href="https://positron.posit.co/">Positron</a></li>
 </ul>
 <p>Both come with <a href="https://quarto.org">Quarto</a>, which renders the report at the end of the pipeline. If you use something else, install Quarto as well.</p>
-</section>
-<section id="the-r-packages" class="level3">
-<h3 class="anchored" data-anchor-id="the-r-packages">The R packages</h3>
-<p>This takes a few minutes:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="st">"conflicted"</span>,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="st">"fs"</span>,         </span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="st">"janitor"</span>,    </span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>  <span class="st">"quarto"</span>,     </span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>  <span class="st">"tarchetypes"</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>  <span class="st">"targets"</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>  <span class="st">"tidyverse"</span>,  </span>
-<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>  <span class="st">"usethis"</span>,    </span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>  <span class="st">"visdat"</span>,     </span>
-<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>  <span class="st">"visNetwork"</span>  </span>
-<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>I still mostly use RStudio, and so the course is mostly designed around that, but Positron is a great code editor and there aren’t any downsides.</p>
+<p>You are also welcome to use any other code editor you like!</p>
+<p>And if you’re not sure what a code editor is, download <a href="https://posit.co/download/rstudio-desktop/">RStudio</a>.</p>
+<section id="r-packages" class="level3">
+<h3 class="anchored" data-anchor-id="r-packages">R packages</h3>
+<p>Install the following R packages, which might take a few minutes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>  <span class="st">"conflicted"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>  <span class="st">"fs"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>  <span class="st">"here"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>  <span class="st">"janitor"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  <span class="st">"quarto"</span>,     </span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>  <span class="st">"tarchetypes"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>  <span class="st">"targets"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>  <span class="st">"tidyverse"</span>,  </span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>  <span class="st">"usethis"</span>,    </span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>  <span class="st">"visdat"</span>,     </span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>  <span class="st">"visNetwork"</span>  </span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -258,69 +328,92 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>If you install a package already in use in that session, R can get a bit stuck.</p>
 <p>Once the installation is done, I recommend you restart R.</p>
-<p>In RStudio, that’s <code>Ctrl + Shift + F10</code> on Windows, or <code>Cmd + Shift + 0</code> on a Mac.</p>
+<p>In RStudio:</p>
+<ul>
+<li>Windows: <code>Ctrl + Shift + F10</code></li>
+<li>Mac: <code>Cmd + Shift + 0</code></li>
+</ul>
 </div>
 </div>
 </section>
-</section>
-<section id="download-the-code" class="level2">
-<h2 class="anchored" data-anchor-id="download-the-code">Download the code</h2>
-<blockquote class="blockquote">
-<p>…here’s one I prepared earlier</p>
-</blockquote>
-<p>We will be working with a given set of code that I</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(<span class="st">"njtierney/citywalk"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>It asks where to put the folder, downloads it, and opens it as a project. It’s a small download.</p>
-<p><code>citywalk</code> is where we start: a script, the data, and a couple of functions. Its README says what everything is.</p>
 </section>
 <section id="check-it-worked" class="level2">
 <h2 class="anchored" data-anchor-id="check-it-worked">Check it worked</h2>
-<p>Open the <code>citywalk</code> project, then run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>pkgs <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>  <span class="st">"conflicted"</span>, <span class="st">"fs"</span>, <span class="st">"janitor"</span>, <span class="st">"quarto"</span>, <span class="st">"tarchetypes"</span>, <span class="st">"targets"</span>,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>  <span class="st">"tidyverse"</span>, <span class="st">"usethis"</span>, <span class="st">"visdat"</span>, <span class="st">"visNetwork"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a><span class="fu">sapply</span>(pkgs, requireNamespace, <span class="at">quietly =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a>quarto<span class="sc">::</span><span class="fu">quarto_version</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Every package should say <code>TRUE</code>, and the last line should print a version number.</p>
-<p>Then open <code>explore.R</code> and run it from start to finish.</p>
-<p>You should get two plots and a small table.</p>
-<p>If something won’t install, that’s OK!</p>
-<p>Installation problems are faster to fix with two people - I’m happy to help you on the course day.</p>
+<p>Restart R, then run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>pkgs <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  <span class="st">"conflicted"</span>, </span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  <span class="st">"fs"</span>, </span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  <span class="st">"here"</span>, </span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>  <span class="st">"janitor"</span>, </span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>  <span class="st">"quarto"</span>, </span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>  <span class="st">"tarchetypes"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>  <span class="st">"targets"</span>, </span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>  <span class="st">"tidyverse"</span>, </span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>  <span class="st">"usethis"</span>, </span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>  <span class="st">"visdat"</span>, </span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>  <span class="st">"visNetwork"</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a><span class="fu">sapply</span>(pkgs, requireNamespace, <span class="at">quietly =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-label="16"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-label="17"></a>quarto<span class="sc">::</span><span class="fu">quarto_version</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This should return all <code>TRUE</code>, and a version number.</p>
 </section>
 <section id="how-we-will-work" class="level2">
 <h2 class="anchored" data-anchor-id="how-we-will-work">How we will work</h2>
-<p>During the course, I will be presenting content and live-coding. We will take it in turns - my turn, then your turn.</p>
-<p>Don’t worry too much about typing along with me - although you are welcome to.</p>
+<p>During the course, I will be presenting content and live-coding. We will take it in turns: my turn, our turn, then your turn.</p>
+<p>In an Our Turn, I type and you type along with me, so your project keeps up with mine. If you fall behind, copy the code from the book.</p>
 <p>Each exercise will start from a <strong>checkpoint</strong>, which is a copy of the code at that point in the workshop.</p>
 <p>If you fall behind, or your code is in a state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="st">"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip"</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>  <span class="st">"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>These checkpoints will be provided at the relevant part in the book.</p>
-<section id="the-boxes" class="level3">
-<h3 class="anchored" data-anchor-id="the-boxes">The boxes</h3>
+<section id="introductions" class="level3">
+<h3 class="anchored" data-anchor-id="introductions">Introductions</h3>
+<p>But first, I’d like you to have some time to do some introductions with the people around you. If you’re here in person, that is.</p>
+<blockquote class="blockquote">
+<p>The people around you are often the most helpful in your course</p>
+</blockquote>
+<p>So if you’re comfortable with this, take a moment to turn to the people adjacent to you, and:</p>
+<ul>
+<li>introduce yourself</li>
+<li>where you’ve come from</li>
+<li>what you do for work, and</li>
+<li>one factoid about you</li>
+</ul>
+<p>For example:</p>
+<blockquote class="blockquote">
+<p>My name is Nick Tierney I have come from nipaluna, Lutruwita (Hobart, Tasmania) I am a statistical consultant and research software engineer I hiked from Mexico to Canada in 2023</p>
+</blockquote>
+<p>Your turn!</p>
+</section>
+<section id="callouts" class="level3">
+<h3 class="anchored" data-anchor-id="callouts">Callouts</h3>
 <ul>
 <li><strong>✏️ Your Turn</strong>: something for you to do.</li>
+<li><strong>⏩ Catch up</strong>: the checkpoint a chapter starts from.</li>
+<li><strong>👥 Our Turn</strong>: I type, and you type along with me.</li>
+<li><strong>🎬 Demo</strong>: I show you something live, and you watch.</li>
 <li><strong>🔎 Going deeper</strong>: An (optional) extra detail.</li>
 <li><strong>⚠️ Watch out</strong>: a common trip point.</li>
 <li><strong>🚨</strong>: something that might be more annoying than tripping.</li>
 </ul>
 </section>
-<section id="where-everything-lives" class="level3">
-<h3 class="anchored" data-anchor-id="where-everything-lives">Where everything lives</h3>
+<section id="key-course-links" class="level3">
+<h3 class="anchored" data-anchor-id="key-course-links">Key course links</h3>
 <ul>
 <li><strong>This book</strong>: <a href="https://gentle-targz.njtierney.com" class="uri">https://gentle-targz.njtierney.com</a></li>
 <li><strong>The code</strong>: <a href="https://github.com/njtierney/citywalk" class="uri">https://github.com/njtierney/citywalk</a></li>
-<li><strong>The long course version</strong>: <a href="https://gentle-targets.njtierney.com" class="uri">https://gentle-targets.njtierney.com</a></li>
 </ul>
-<p>If you find a mistake, I’d love to know about it!</p>
-<p>You can open an issue on github - each page has a link to do this.</p>
-
-
 </section>
+</section>
+<section id="feedback" class="level2">
+<h2 class="anchored" data-anchor-id="feedback">Feedback</h2>
+<p>If you find a mistake, I’d love to know about it!</p>
+<p>You can open an issue on github, each page has a link to do this, on the right toolbar there is a link: “Edit this page” or “Report an issue”.</p>
+
+
 </section>
 <section class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="">Links</h2>
@@ -331,7 +424,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="https://quarto.org">Quarto</a></li>
 <li><a href="https://gentle-targz.njtierney.com" class="uri">https://gentle-targz.njtierney.com</a></li>
 <li><a href="https://github.com/njtierney/citywalk" class="uri">https://github.com/njtierney/citywalk</a></li>
-<li><a href="https://gentle-targets.njtierney.com" class="uri">https://gentle-targets.njtierney.com</a></li>
 </ul>
 </section>
 
@@ -819,6 +911,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="./the-data-and-the-script.html" class="pagination-link" aria-label="The data and the script">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The data and the script</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

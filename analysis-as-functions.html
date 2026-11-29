@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Writing the analysis as functions – gentletargz</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./writing-the-pipeline.html" rel="next">
+<link href="./the-data-and-the-script.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-71a60ff55797e2fd871d36d5225d17bf.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2ea0c0fabb081984a2bbb4cb0d3ba4b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./the-data-and-the-script.html">Script to pipeline</a></li><li class="breadcrumb-item"><a href="./analysis-as-functions.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing the analysis as functions</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">gentletargz</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/njtierney/gentletargz" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Setup</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Script to pipeline</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./the-data-and-the-script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The data and the script</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-as-functions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing the analysis as functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./writing-the-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Writing the pipeline</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Working in a pipeline</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-depends-on-what.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">What depends on what</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">A report from the pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./debugging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Debugging a failed target</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Templates</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./extensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Extensions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#sec-gz-final-functions" id="toc-sec-gz-final-functions" class="nav-link" data-scroll-target="#sec-gz-final-functions"><span class="header-section-number">2.1</span> Expressing your analysis with functions</a></li>
+  <li><a href="#sec-gz-what-function" id="toc-sec-gz-what-function" class="nav-link" data-scroll-target="#sec-gz-what-function"><span class="header-section-number">2.2</span> Anatomy of a function</a></li>
+  <li><a href="#sec-gz-each-part" id="toc-sec-gz-each-part" class="nav-link" data-scroll-target="#sec-gz-each-part"><span class="header-section-number">2.3</span> One function for each part of the script</a></li>
+  <li><a href="#sec-gz-hourly-functions" id="toc-sec-gz-hourly-functions" class="nav-link" data-scroll-target="#sec-gz-hourly-functions"><span class="header-section-number">2.4</span> Writing the hourly functions</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li>Links</li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/njtierney/gentletargz/edit/main/analysis-as-functions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/njtierney/gentletargz/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./the-data-and-the-script.html">Script to pipeline</a></li><li class="breadcrumb-item"><a href="./analysis-as-functions.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing the analysis as functions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-gz-functions" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing the analysis as functions</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In this chapter we transform our analysis into functions, and discuss the benefits of functions.</p>
+<section id="overview" class="level2 unnumbered overview">
+<h2 class="unnumbered anchored" data-anchor-id="overview">Overview</h2>
+<p><strong>Duration</strong> 25 minutes</p>
+<p><strong>Questions</strong></p>
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+<ul>
+<li>What does my analysis look like, written as functions?</li>
+<li>What even <strong>is</strong> a function?</li>
+<li>How do I write my own functions?</li>
+<li>How do I turn my script into a function?</li>
+</ul>
+<p><strong>Objectives</strong></p>
+<p>By the end of this chapter, you can:</p>
+<ul>
+<li>Explain the benefits of writing out your analysis as functions.</li>
+<li>Name the key parts of a function: name, arguments, body, return.</li>
+<li>Convert existing scripts into functions</li>
+</ul>
+<p><strong>What you need</strong></p>
+<ul>
+<li>The <code>citywalk</code> project, from <a href="the-data-and-the-script.html" class="quarto-xref"><span>Chapter 1</span></a></li>
+</ul>
+</section>
+<div class="catch-up">
+<p><strong>Catch up:</strong> start from the <code>citywalk</code> you downloaded in <a href="the-data-and-the-script.html#sec-gz-project" class="quarto-xref"><span>Section 1.2</span></a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(<span class="st">"njtierney/citywalk"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="sec-gz-final-functions" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-gz-final-functions"><span class="header-section-number">2.1</span> Expressing your analysis with functions</h2>
+<p>Sometimes I think it’s useful to start with the finished product - like on a cooking show. Here is where we are aiming to be with <code>analysis.R</code>:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># When is the city busiest?</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="co"># Analysis is a list of named steps, each being a function, from R/</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a><span class="fu">source</span>(<span class="st">"packages.R"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a><span class="co"># source all R functions in R/</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a><span class="fu">lapply</span>(<span class="fu">dir_ls</span>(<span class="st">"R"</span>), source)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">c</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>  <span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>  <span class="st">"data-raw/pedestrian-counts-2026-10.csv"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>  <span class="fu">clean_names</span>()</span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>sensors <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/sensor-locations.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">clean_names</span>()</span>
+<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a>pedestrian_counts <span class="ot">&lt;-</span> <span class="fu">tidy_counts</span>(pedestrian_counts_raw, sensors)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-label="16"></a>pedestrian_counts_daily <span class="ot">&lt;-</span> <span class="fu">daily_counts</span>(pedestrian_counts)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-label="17"></a>pedestrian_counts_hourly <span class="ot">&lt;-</span> <span class="fu">mean_hourly_counts</span>(pedestrian_counts)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-label="18"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-label="19"></a>gg_daily_box <span class="ot">&lt;-</span> <span class="fu">plot_daily_counts_box</span>(pedestrian_counts_daily)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-label="20"></a>gg_hourly <span class="ot">&lt;-</span> <span class="fu">plot_mean_hourly_counts</span>(pedestrian_counts_hourly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>We read the data, tidy it, count it by day and hour, and make two plots.</p>
+<p>The functions tell us what they are doing - and this is what I find so good about them. They express your intentions! It’s like art! Kind of.</p>
+<p>This is what the functions look like - they are in a single R script <code>R/functions.R</code>:</p>
+<div class="cell">
+<div class="code-with-filename">
+<details class="code-fold">
+<summary>R/functions.R, in full</summary>
+<div class="code-with-filename-file">
+<pre><strong>R/functions.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># One row per sensor per hour, named for the place the sensor is, and marked</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="co"># as a weekday or a weekend</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>tidy_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts_raw, sensors) {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>  sensor_names <span class="ot">&lt;-</span> sensors <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>    <span class="fu">select</span>(location_id, sensor_description) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>    <span class="fu">rename</span>(<span class="at">sensor =</span> sensor_description)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>  pedestrian_counts <span class="ot">&lt;-</span> pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>    <span class="fu">rename</span>(</span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>      <span class="at">date =</span> sensing_date,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>      <span class="at">hour =</span> hourday,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>      <span class="at">count =</span> pedestriancount</span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a>    <span class="fu">left_join</span>(sensor_names, <span class="at">by =</span> <span class="st">"location_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a>      <span class="co"># With the week starting on Monday, days 6 and 7 are Saturday and Sunday</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a>      <span class="at">day_type =</span> <span class="fu">if_else</span>(</span>
+<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a>        <span class="fu">wday</span>(date, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">7</span>),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a>        <span class="st">"weekend"</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a>        <span class="st">"weekday"</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-label="21"></a>      )</span>
+<span id="cb3-22"><a href="#cb3-22" aria-label="22"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-label="23"></a>    <span class="fu">select</span>(sensor, date, day_type, hour, count)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-label="24"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-label="25"></a>  pedestrian_counts</span>
+<span id="cb3-26"><a href="#cb3-26" aria-label="26"></a>}</span>
+<span id="cb3-27"><a href="#cb3-27" aria-label="27"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-label="28"></a><span class="co"># The total count at each sensor on each day</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-label="29"></a>daily_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts) {</span>
+<span id="cb3-30"><a href="#cb3-30" aria-label="30"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-label="31"></a>    <span class="fu">group_by</span>(sensor, date, day_type) <span class="sc">|&gt;</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-label="32"></a>    <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">sum</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-label="33"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb3-34"><a href="#cb3-34" aria-label="34"></a>}</span>
+<span id="cb3-35"><a href="#cb3-35" aria-label="35"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-label="36"></a><span class="co"># The average count in each hour of the day, at each sensor, on weekdays and</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-label="37"></a><span class="co"># on weekends</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-label="38"></a>mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts) {</span>
+<span id="cb3-39"><a href="#cb3-39" aria-label="39"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-label="40"></a>    <span class="fu">group_by</span>(sensor, day_type, hour) <span class="sc">|&gt;</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-label="41"></a>    <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-label="42"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb3-43"><a href="#cb3-43" aria-label="43"></a>}</span>
+<span id="cb3-44"><a href="#cb3-44" aria-label="44"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-label="45"></a><span class="co"># The spread of daily counts at each sensor, busiest sensor at the top</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-label="46"></a>plot_daily_counts_box <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts_daily) {</span>
+<span id="cb3-47"><a href="#cb3-47" aria-label="47"></a>  <span class="co"># relevel the order of sensors by mean count</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-label="48"></a>  sensor_order <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-label="49"></a>    <span class="fu">group_by</span>(sensor, day_type) <span class="sc">|&gt;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-label="50"></a>    <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-label="51"></a>    <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-label="52"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb3-53"><a href="#cb3-53" aria-label="53"></a>      <span class="at">sensor =</span> <span class="fu">fct_infreq</span>(sensor, <span class="at">w =</span> mean_count)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-label="54"></a>    )</span>
+<span id="cb3-55"><a href="#cb3-55" aria-label="55"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-label="56"></a>  pedestrian_counts_daily_ordered <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-label="57"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb3-58"><a href="#cb3-58" aria-label="58"></a>      <span class="at">sensor =</span> <span class="fu">factor</span>(sensor, <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">levels</span>(sensor_order<span class="sc">$</span>sensor)))</span>
+<span id="cb3-59"><a href="#cb3-59" aria-label="59"></a>    )</span>
+<span id="cb3-60"><a href="#cb3-60" aria-label="60"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-label="61"></a>  <span class="fu">ggplot</span>(</span>
+<span id="cb3-62"><a href="#cb3-62" aria-label="62"></a>    pedestrian_counts_daily_ordered,</span>
+<span id="cb3-63"><a href="#cb3-63" aria-label="63"></a>    <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> sensor, <span class="at">fill =</span> day_type)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-label="64"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-label="65"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-label="66"></a>    <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb3-67"><a href="#cb3-67" aria-label="67"></a>      <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb3-68"><a href="#cb3-68" aria-label="68"></a>    )</span>
+<span id="cb3-69"><a href="#cb3-69" aria-label="69"></a>}</span>
+<span id="cb3-70"><a href="#cb3-70" aria-label="70"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-label="71"></a><span class="co"># The average count in each hour of the day at each sensor</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-label="72"></a>plot_mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts_hourly) {</span>
+<span id="cb3-73"><a href="#cb3-73" aria-label="73"></a>  <span class="fu">ggplot</span>(</span>
+<span id="cb3-74"><a href="#cb3-74" aria-label="74"></a>    pedestrian_counts_hourly,</span>
+<span id="cb3-75"><a href="#cb3-75" aria-label="75"></a>    <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> mean_count, <span class="at">colour =</span> day_type)</span>
+<span id="cb3-76"><a href="#cb3-76" aria-label="76"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-label="77"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-label="78"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(sensor)) <span class="sc">+</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-label="79"></a>    <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb3-80"><a href="#cb3-80" aria-label="80"></a>      <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb3-81"><a href="#cb3-81" aria-label="81"></a>    )</span>
+<span id="cb3-82"><a href="#cb3-82" aria-label="82"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<p>Also note that in this repo now, we have three new files:</p>
+<ol type="1">
+<li><code>packages.R</code>: all the <code>library()</code> lines.</li>
+<li><code>R/functions.R</code>: all the functions, one for each part of <code>explore.R</code>.</li>
+<li><code>analysis.R</code>: our analysis, written out as a list of named steps.</li>
+</ol>
+<p>You don’t need to call them <code>packages.R</code> or <code>functions.R</code> or <code>analysis.R</code> - I think these are decent names, but call them what you like!</p>
+<p>(Also worth noting that your <code>functions.R</code> script doesn’t need to be one single file…I have been known to write one file per function…!)</p>
+<p>OK, but why should we go to all the trouble of writing out functions like this?</p>
+<ul>
+<li><strong>It’s shorter.</strong> <code>analysis.R</code> is 20 lines. <code>explore.R</code> is 151.</li>
+<li><strong>It is expressive! It says what you mean.</strong> <code>daily_counts(pedestrian_counts)</code> tells you what that step is for.</li>
+<li><strong>You write it once, and use it again.</strong> When the data changes, or you want the same plot for one month, you use the same function again. There’s no code to copy.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Your Turn: what does analysis.R do?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In pairs, without opening <code>R/functions.R</code>:</p>
+<ol type="1">
+<li>What does each line of <code>analysis.R</code> do?</li>
+<li>Which section of <code>explore.R</code> did each one come from?</li>
+<li>What can’t you tell from <code>analysis.R</code>?</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Your Turn: you and functions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In pairs:</p>
+<ol type="1">
+<li>Have you written a function for your own work? What did it do?</li>
+<li>What made you write it? Or, if you haven’t, what’s stopped you?</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Going deeper: write the functions you wish you had
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Here we write the functions first, from <code>explore.R</code>, and then use them in <code>analysis.R</code>.</p>
+<p>You can also go the other way. Write <code>analysis.R</code> first, as the steps you wish you could run, using functions that don’t exist yet:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>pedestrian_counts <span class="ot">&lt;-</span> <span class="fu">tidy_counts</span>(pedestrian_counts_raw, sensors)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>pedestrian_counts_daily <span class="ot">&lt;-</span> <span class="fu">daily_counts</span>(pedestrian_counts)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>pedestrian_counts_hourly <span class="ot">&lt;-</span> <span class="fu">mean_hourly_counts</span>(pedestrian_counts)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>gg_daily_box <span class="ot">&lt;-</span> <span class="fu">plot_daily_counts_box</span>(pedestrian_counts_daily)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>gg_hourly <span class="ot">&lt;-</span> <span class="fu">plot_mean_hourly_counts</span>(pedestrian_counts_hourly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>Then write each function, until <code>analysis.R</code> runs. You name each step before you write it, so the name says what the step is for, and each function only has to do what its name says.</p>
+<p>I find this handy when I start an analysis from nothing, rather than from a script. We come back to it in <a href="extensions.html#sec-gz-own" class="quarto-xref"><span>Section 7.3</span></a>, where you sketch your own analysis this way. <a href="https://fun2debug.njtierney.com/outside-in-inside-out.html">Outside-in, inside-out</a>, in Introduction to Functions and Debugging, has more on writing functions both ways.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-gz-what-function" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-gz-what-function"><span class="header-section-number">2.2</span> Anatomy of a function</h2>
+<div class="our-turn">
+<p><strong>Our Turn:</strong> carry on in your <code>citywalk</code>, with October added in <a href="the-data-and-the-script.html#sec-gz-october" class="quarto-xref"><span>Section 1.4</span></a>:</p>
+<ul>
+<li>Make <code>packages.R</code> from the packages section of <code>explore.R</code></li>
+<li>Make <code>analysis.R</code> with the read section</li>
+<li>Make an empty <code>R/functions.R</code></li>
+<li>Run <code>analysis.R</code></li>
+</ul>
+</div>
+<p>OK, so it’s one thing to show you the finished product, but I’d like to build it from the start.</p>
+<p>First, <code>packages.R</code> is the packages section of <code>explore.R</code>. We’d already done the work of putting all the packages together. But it’s also worth remembering to put them in alphabetical order.</p>
+<p>We put {conflicted} last:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>packages.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">library</span>(fs)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="fu">library</span>(scales)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a><span class="co"># {conflicted} goes last so errors appear when two packages share a name</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a><span class="fu">library</span>(conflicted)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a><span class="fu">conflicts_prefer</span>(dplyr<span class="sc">::</span>filter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>Then in <code>analysis.R</code>, we load the packages, and the functions, and read the data, the same way <code>explore.R</code> did:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># When is the city busiest?</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co"># Analysis is a list of named steps, each being a function, from R/</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a><span class="fu">source</span>(<span class="st">"packages.R"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="co"># source all R functions in R/</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a><span class="fu">lapply</span>(<span class="fu">dir_ls</span>(<span class="st">"R"</span>), source)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>pedestrian_counts_raw <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="fu">c</span>(</span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>  <span class="st">"data-raw/pedestrian-counts-2026-09.csv"</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>  <span class="st">"data-raw/pedestrian-counts-2026-10.csv"</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a>  <span class="fu">clean_names</span>()</span>
+<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a>sensors <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data-raw/sensor-locations.csv"</span>) <span class="sc">|&gt;</span> <span class="fu">clean_names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p><code>R/functions.R</code> starts empty. Run <code>analysis.R</code>, and you have the data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">source</span>(<span class="st">"analysis.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="our-turn">
+<p><strong>Our Turn:</strong></p>
+<ul>
+<li>Write <code>tidy_counts()</code> in <code>R/functions.R</code>, from the tidy section of <code>explore.R</code></li>
+<li>As we go, I talk through each part: the name, the arguments, the body, and what it returns</li>
+<li>Use it in <code>analysis.R</code>, and run it</li>
+</ul>
+</div>
+<p>A function is code that encapsulates an idea. Our first one here is the tidy section of <code>explore.R</code>:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>explore.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>sensor_names <span class="ot">&lt;-</span> sensors <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>  <span class="fu">select</span>(location_id, sensor_description) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>  <span class="fu">rename</span>(<span class="at">sensor =</span> sensor_description)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a><span class="co"># join the location ID back to name</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>sensor_names</span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>pedestrian_counts <span class="ot">&lt;-</span> pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a>  <span class="fu">rename</span>(</span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a>    <span class="at">date =</span> sensing_date,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a>    <span class="at">hour =</span> hourday,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a>    <span class="at">count =</span> pedestriancount</span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a>  <span class="fu">left_join</span>(sensor_names, <span class="at">by =</span> <span class="st">"location_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a>    <span class="co"># With the week starting on Monday, days 6 and 7 are Saturday and Sunday</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a>    <span class="at">day_type =</span> <span class="fu">if_else</span>(</span>
+<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a>      <span class="fu">wday</span>(date, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">7</span>),</span>
+<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a>      <span class="st">"weekend"</span>,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a>      <span class="st">"weekday"</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a>    )</span>
+<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a>  <span class="fu">select</span>(sensor, date, day_type, hour, count)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-label="24"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-label="25"></a>pedestrian_counts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>As a function, in <code>R/functions.R</code>:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R/functions.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="co"># One row per sensor per hour, named for the place the sensor is, and marked</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="co"># as a weekday or a weekend</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a>tidy_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts_raw, sensors) {</span>
+<span id="cb9-4"><a href="#cb9-4" aria-label="4"></a>  sensor_names <span class="ot">&lt;-</span> sensors <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a>    <span class="fu">select</span>(location_id, sensor_description) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>    <span class="fu">rename</span>(<span class="at">sensor =</span> sensor_description)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-label="7"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-label="8"></a>  pedestrian_counts <span class="ot">&lt;-</span> pedestrian_counts_raw <span class="sc">|&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-label="9"></a>    <span class="fu">rename</span>(</span>
+<span id="cb9-10"><a href="#cb9-10" aria-label="10"></a>      <span class="at">date =</span> sensing_date,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-label="11"></a>      <span class="at">hour =</span> hourday,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-label="12"></a>      <span class="at">count =</span> pedestriancount</span>
+<span id="cb9-13"><a href="#cb9-13" aria-label="13"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-label="14"></a>    <span class="fu">left_join</span>(sensor_names, <span class="at">by =</span> <span class="st">"location_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-label="15"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb9-16"><a href="#cb9-16" aria-label="16"></a>      <span class="co"># With the week starting on Monday, days 6 and 7 are Saturday and Sunday</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-label="17"></a>      <span class="at">day_type =</span> <span class="fu">if_else</span>(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-label="18"></a>        <span class="fu">wday</span>(date, <span class="at">week_start =</span> <span class="dv">1</span>) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">7</span>),</span>
+<span id="cb9-19"><a href="#cb9-19" aria-label="19"></a>        <span class="st">"weekend"</span>,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-label="20"></a>        <span class="st">"weekday"</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-label="21"></a>      )</span>
+<span id="cb9-22"><a href="#cb9-22" aria-label="22"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-label="23"></a>    <span class="fu">select</span>(sensor, date, day_type, hour, count)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-label="24"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-label="25"></a>  pedestrian_counts</span>
+<span id="cb9-26"><a href="#cb9-26" aria-label="26"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<ul>
+<li><strong>The name,</strong> <code>tidy_counts</code>, is how you use it later, and says what it does. Functions are verbs, the things they make are nouns.</li>
+<li><strong><code>function()</code></strong> makes the function, and <code>tidy_counts &lt;-</code> gives it a name, the same way you’d name a variable.</li>
+<li><strong>The arguments,</strong> <code>pedestrian_counts_raw</code> and <code>sensors</code>, are what the function needs to run, and what can change each time you use it. I find it useful to give them the same names as the objects in <code>explore.R</code>, so the code runs as it is, but technically they can be anything. You’ll also see them called formals, parameters, or args.</li>
+<li><strong>The body</strong> is everything between the braces: the code that runs.</li>
+<li><strong>The return value</strong> is whatever the body does last. Here, that’s <code>pedestrian_counts</code>, on the last line.</li>
+</ul>
+<p>The <strong>signature</strong> is the name plus the arguments: <code>tidy_counts(pedestrian_counts_raw, sensors)</code>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-gz-anatomy" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The function tidy_counts, defined as function(pedestrian_counts_raw, sensors), with six parts labelled in colour: the name, the keyword function, the arguments, intermediate values called sensor_names and pedestrian_counts, the body, and the return value, which is the last line of the body, pedestrian_counts.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gz-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="analysis-as-functions_files/figure-html/fig-gz-anatomy-1.png" class="img-fluid figure-img" alt="The function tidy_counts, defined as function(pedestrian_counts_raw, sensors), with six parts labelled in colour: the name, the keyword function, the arguments, intermediate values called sensor_names and pedestrian_counts, the body, and the return value, which is the last line of the body, pedestrian_counts." width="1056">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gz-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: The parts of <code>tidy_counts()</code>, drawn out. Adapted from <a href="https://fun2debug.njtierney.com/anatomy-of-a-function.html">Anatomy of a function</a>, in Introduction to Functions and Debugging.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><code>sensor_names</code> and <code>pedestrian_counts</code> are intermediate values: names for part-way results. They only exist inside the function. <code>tidy_counts()</code> gives back <code>pedestrian_counts</code>, and <code>sensor_names</code> is gone, so it doesn’t clutter your environment.</p>
+<p>Use the function in <code>analysis.R</code>:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a>pedestrian_counts <span class="ot">&lt;-</span> <span class="fu">tidy_counts</span>(pedestrian_counts_raw, sensors)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>And run it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="fu">source</span>(<span class="st">"analysis.R"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>pedestrian_counts</span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a><span class="co">#&gt; # A tibble: 13,165 × 5</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a><span class="co">#&gt;    sensor                              date       day_type  hour count</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-label="5"></a><span class="co">#&gt;    &lt;chr&gt;                               &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-label="6"></a><span class="co">#&gt;  1 Princes Bridge                      2026-09-30 weekday     12  2055</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-label="7"></a><span class="co">#&gt;  2 QV2 Apartments, 300 Swanston Street 2026-09-30 weekday      1    71</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-label="8"></a><span class="co">#&gt;  3 Town Hall (West)                    2026-09-30 weekday      8   934</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-label="9"></a><span class="co">#&gt;  4 Princes Bridge                      2026-09-30 weekday     18  1950</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-label="10"></a><span class="co">#&gt;  5 Spencer St-Collins St (North)       2026-09-30 weekday      3    17</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-label="11"></a><span class="co">#&gt;  6 Building 80 RMIT                    2026-09-30 weekday     20   953</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-label="12"></a><span class="co">#&gt;  7 Bourke Street Mall (North)          2026-09-30 weekday     18  1604</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-label="13"></a><span class="co">#&gt;  8 Southbank Promenade                 2026-09-30 weekday     17  3448</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-label="14"></a><span class="co">#&gt;  9 QV2 Apartments, 300 Swanston Street 2026-09-30 weekday     22   957</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-label="15"></a><span class="co">#&gt; 10 Town Hall (West)                    2026-09-30 weekday      2    36</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-label="16"></a><span class="co">#&gt; # ℹ 13,155 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Going deeper: other words for arguments, and return()
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>args()</code> shows you a function’s signature:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a><span class="fu">args</span>(tidy_counts)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-label="2"></a><span class="co">#&gt; function (pedestrian_counts_raw, sensors) </span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-label="3"></a><span class="co">#&gt; NULL</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The <code>NULL</code> is not a mistake. <code>args()</code> gives you back a function with an empty body, and <code>NULL</code> is the body.</p>
+<p><code>formals()</code> is R’s own word for the arguments, and it hands them back with their defaults. <code>tidy_counts()</code> has no defaults, so they’re empty:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a><span class="fu">formals</span>(tidy_counts)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a><span class="co">#&gt; $pedestrian_counts_raw</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a><span class="co">#&gt; </span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-label="4"></a><span class="co">#&gt; </span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-label="5"></a><span class="co">#&gt; $sensors</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>R gives back whatever the body does last, so most functions never need <code>return()</code>. The style most R code follows, and the one I follow, is to only use <code>return()</code> to leave a function early.</p>
+</div>
+</div>
+</div>
+<p>There is <strong>a lot more</strong> to writing functions, so just know that we are dipping our toes in the water here.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Read more: writing functions
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><a href="https://r-best-practices.njtierney.com/writing-functions.html">Writing functions</a>, in R Best Practices</li>
+<li><a href="https://fun2debug.njtierney.com/dont-re-read-yourself.html">Don’t re-read yourself</a> and <a href="https://fun2debug.njtierney.com/anatomy-of-a-function.html">Anatomy of a function</a>, in Introduction to Functions and Debugging</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-gz-each-part" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-gz-each-part"><span class="header-section-number">2.3</span> One function for each part of the script</h2>
+<div class="our-turn">
+<p><strong>Our Turn:</strong></p>
+<ul>
+<li>Write <code>daily_counts()</code> from the daily section of <code>explore.R</code></li>
+<li>Add it to <code>analysis.R</code></li>
+<li>Run it</li>
+<li>The same for <code>plot_daily_counts_box()</code>, from the ordered boxplot in the weekdays and weekends section</li>
+</ul>
+</div>
+<p>The daily section becomes <code>daily_counts()</code>:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R/functions.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="co"># The total count at each sensor on each day</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>daily_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts) {</span>
+<span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-label="4"></a>    <span class="fu">group_by</span>(sensor, date, day_type) <span class="sc">|&gt;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-label="5"></a>    <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">sum</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-label="6"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb14-7"><a href="#cb14-7" aria-label="7"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>pedestrian_counts_daily <span class="ot">&lt;-</span> <span class="fu">daily_counts</span>(pedestrian_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a><span class="fu">source</span>(<span class="st">"analysis.R"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a>pedestrian_counts_daily</span>
+<span id="cb16-3"><a href="#cb16-3" aria-label="3"></a><span class="co">#&gt; # A tibble: 549 × 4</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-label="4"></a><span class="co">#&gt;    sensor                     date       day_type count</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-label="5"></a><span class="co">#&gt;    &lt;chr&gt;                      &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-label="6"></a><span class="co">#&gt;  1 Bourke Street Mall (North) 2026-09-01 weekday  18053</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-label="7"></a><span class="co">#&gt;  2 Bourke Street Mall (North) 2026-09-02 weekday  18537</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-label="8"></a><span class="co">#&gt;  3 Bourke Street Mall (North) 2026-09-03 weekday  20081</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-label="9"></a><span class="co">#&gt;  4 Bourke Street Mall (North) 2026-09-04 weekday  22633</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-label="10"></a><span class="co">#&gt;  5 Bourke Street Mall (North) 2026-09-05 weekend  25037</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-label="11"></a><span class="co">#&gt;  6 Bourke Street Mall (North) 2026-09-06 weekend  20658</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-label="12"></a><span class="co">#&gt;  7 Bourke Street Mall (North) 2026-09-07 weekday  16455</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-label="13"></a><span class="co">#&gt;  8 Bourke Street Mall (North) 2026-09-08 weekday  18852</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-label="14"></a><span class="co">#&gt;  9 Bourke Street Mall (North) 2026-09-09 weekday  18791</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-label="15"></a><span class="co">#&gt; 10 Bourke Street Mall (North) 2026-09-10 weekday  25276</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-label="16"></a><span class="co">#&gt; # ℹ 539 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A function for a pipeline takes data in and gives data back. It doesn’t read or write files.</p>
+<p>A function can return a plot as well.</p>
+<p>The ordered boxplot from the weekdays and weekends section becomes <code>plot_daily_counts_box()</code>.</p>
+<p>The code that orders the sensors comes along into the function, so the busiest sensor is at the top:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R/functions.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a><span class="co"># The spread of daily counts at each sensor, busiest sensor at the top</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a>plot_daily_counts_box <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts_daily) {</span>
+<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>  <span class="co"># relevel the order of sensors by mean count</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a>  sensor_order <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a>    <span class="fu">group_by</span>(sensor, day_type) <span class="sc">|&gt;</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-label="6"></a>    <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-label="7"></a>    <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-label="8"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb17-9"><a href="#cb17-9" aria-label="9"></a>      <span class="at">sensor =</span> <span class="fu">fct_infreq</span>(sensor, <span class="at">w =</span> mean_count)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-label="10"></a>    )</span>
+<span id="cb17-11"><a href="#cb17-11" aria-label="11"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-label="12"></a>  pedestrian_counts_daily_ordered <span class="ot">&lt;-</span> pedestrian_counts_daily <span class="sc">|&gt;</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-label="13"></a>    <span class="fu">mutate</span>(</span>
+<span id="cb17-14"><a href="#cb17-14" aria-label="14"></a>      <span class="at">sensor =</span> <span class="fu">factor</span>(sensor, <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">levels</span>(sensor_order<span class="sc">$</span>sensor)))</span>
+<span id="cb17-15"><a href="#cb17-15" aria-label="15"></a>    )</span>
+<span id="cb17-16"><a href="#cb17-16" aria-label="16"></a></span>
+<span id="cb17-17"><a href="#cb17-17" aria-label="17"></a>  <span class="fu">ggplot</span>(</span>
+<span id="cb17-18"><a href="#cb17-18" aria-label="18"></a>    pedestrian_counts_daily_ordered,</span>
+<span id="cb17-19"><a href="#cb17-19" aria-label="19"></a>    <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> sensor, <span class="at">fill =</span> day_type)</span>
+<span id="cb17-20"><a href="#cb17-20" aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-21"><a href="#cb17-21" aria-label="21"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb17-22"><a href="#cb17-22" aria-label="22"></a>    <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb17-23"><a href="#cb17-23" aria-label="23"></a>      <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb17-24"><a href="#cb17-24" aria-label="24"></a>    )</span>
+<span id="cb17-25"><a href="#cb17-25" aria-label="25"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>I like to have a bit of a naming convention with my functions, where I can. Plots are a good one here - I like to name my plotting functions start with <code>plot_</code>, and then the objects they create start with <code>gg_</code>. This way, a plot doesn’t have the same name as the function:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-label="1"></a>gg_daily_box <span class="ot">&lt;-</span> <span class="fu">plot_daily_counts_box</span>(pedestrian_counts_daily)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-label="1"></a><span class="fu">source</span>(<span class="st">"analysis.R"</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-label="2"></a>gg_daily_box</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-gz-daily-box-oct" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots of daily pedestrian counts in September and October 2026 at nine sensors, one box for weekdays and one for weekends, with the busiest sensor at the top.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gz-daily-box-oct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="analysis-as-functions_files/figure-html/fig-gz-daily-box-oct-1.png" class="img-fluid figure-img" alt="Boxplots of daily pedestrian counts in September and October 2026 at nine sensors, one box for weekdays and one for weekends, with the busiest sensor at the top." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gz-daily-box-oct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: The spread of daily counts at each sensor, September and October.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>A benefit of this in action - because it’s a function, we can use it again!</p>
+<p>Here’s October on its own, no copy paste!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a>pedestrian_counts_daily <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-label="2"></a>  <span class="fu">filter</span>(<span class="fu">month</span>(date) <span class="sc">==</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-label="3"></a>  <span class="fu">plot_daily_counts_box</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-gz-daily-box-october-only" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Boxplots of daily pedestrian counts in October 2026 at nine sensors, one box for weekdays and one for weekends.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gz-daily-box-october-only-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="analysis-as-functions_files/figure-html/fig-gz-daily-box-october-only-1.png" class="img-fluid figure-img" alt="Boxplots of daily pedestrian counts in October 2026 at nine sensors, one box for weekdays and one for weekends." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gz-daily-box-october-only-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: The same function, given only October.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-gz-hourly-functions" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-gz-hourly-functions"><span class="header-section-number">2.4</span> Writing the hourly functions</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Your Turn: the hourly functions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Carry on from your own project. If you’re behind, copy the functions above into <code>R/functions.R</code>, and the lines that use them into <code>analysis.R</code>.</p>
+<ol type="1">
+<li>In <code>R/functions.R</code>, write <code>mean_hourly_counts()</code>, from the hourly section of <code>explore.R</code>.</li>
+<li>Write <code>plot_mean_hourly_counts()</code>, from the hourly plot in the same section.</li>
+<li>Use them in <code>analysis.R</code>, to make <code>pedestrian_counts_hourly</code> and <code>gg_hourly</code>.</li>
+<li>Run <code>analysis.R</code>. <code>pedestrian_counts_hourly</code> should have 432 rows, and <code>gg_hourly</code> should be the hourly plot.</li>
+<li>In pairs: what was different about writing code as a function?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Starting code
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a>mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts) {</span>
+<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-label="3"></a>    <span class="fu">group_by</span>(___, ___, ___) <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-label="4"></a>    <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">___</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-label="5"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb21-6"><a href="#cb21-6" aria-label="6"></a>}</span>
+<span id="cb21-7"><a href="#cb21-7" aria-label="7"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-label="8"></a>plot_mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(___) {</span>
+<span id="cb21-9"><a href="#cb21-9" aria-label="9"></a>  <span class="fu">ggplot</span>(</span>
+<span id="cb21-10"><a href="#cb21-10" aria-label="10"></a>    ___,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> mean_count, <span class="at">colour =</span> day_type)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-label="12"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-label="13"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-label="14"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(sensor)) <span class="sc">+</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-label="15"></a>    <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb21-16"><a href="#cb21-16" aria-label="16"></a>      <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb21-17"><a href="#cb21-17" aria-label="17"></a>    )</span>
+<span id="cb21-18"><a href="#cb21-18" aria-label="18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Only open this if you have actually had a go.</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R/functions.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a><span class="co"># The average count in each hour of the day, at each sensor, on weekdays and</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-label="2"></a><span class="co"># on weekends</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-label="3"></a>mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts) {</span>
+<span id="cb22-4"><a href="#cb22-4" aria-label="4"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-label="5"></a>    <span class="fu">group_by</span>(sensor, day_type, hour) <span class="sc">|&gt;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-label="6"></a>    <span class="fu">summarise</span>(<span class="at">mean_count =</span> <span class="fu">mean</span>(count)) <span class="sc">|&gt;</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-label="7"></a>    <span class="fu">ungroup</span>()</span>
+<span id="cb22-8"><a href="#cb22-8" aria-label="8"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R/functions.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a><span class="co"># The average count in each hour of the day at each sensor</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-label="2"></a>plot_mean_hourly_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts_hourly) {</span>
+<span id="cb23-3"><a href="#cb23-3" aria-label="3"></a>  <span class="fu">ggplot</span>(</span>
+<span id="cb23-4"><a href="#cb23-4" aria-label="4"></a>    pedestrian_counts_hourly,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-label="5"></a>    <span class="fu">aes</span>(<span class="at">x =</span> hour, <span class="at">y =</span> mean_count, <span class="at">colour =</span> day_type)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-label="7"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-label="8"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(sensor)) <span class="sc">+</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-label="9"></a>    <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb23-10"><a href="#cb23-10" aria-label="10"></a>      <span class="at">labels =</span> <span class="fu">label_number</span>()</span>
+<span id="cb23-11"><a href="#cb23-11" aria-label="11"></a>    )</span>
+<span id="cb23-12"><a href="#cb23-12" aria-label="12"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p><code>mean_hourly_counts()</code> is the same shape as <code>daily_counts()</code>: group, summarise, ungroup.</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>analysis.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a>pedestrian_counts_hourly <span class="ot">&lt;-</span> <span class="fu">mean_hourly_counts</span>(pedestrian_counts)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a>gg_hourly <span class="ot">&lt;-</span> <span class="fu">plot_mean_hourly_counts</span>(pedestrian_counts_hourly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-label="1"></a><span class="fu">source</span>(<span class="st">"analysis.R"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-label="2"></a>pedestrian_counts_hourly</span>
+<span id="cb25-3"><a href="#cb25-3" aria-label="3"></a><span class="co">#&gt; # A tibble: 432 × 4</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-label="4"></a><span class="co">#&gt;    sensor                     day_type  hour mean_count</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-label="5"></a><span class="co">#&gt;    &lt;chr&gt;                      &lt;chr&gt;    &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-label="6"></a><span class="co">#&gt;  1 Bourke Street Mall (North) weekday      0      47.4 </span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-label="7"></a><span class="co">#&gt;  2 Bourke Street Mall (North) weekday      1      26.5 </span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-label="8"></a><span class="co">#&gt;  3 Bourke Street Mall (North) weekday      2      16.0 </span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-label="9"></a><span class="co">#&gt;  4 Bourke Street Mall (North) weekday      3      11.0 </span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-label="10"></a><span class="co">#&gt;  5 Bourke Street Mall (North) weekday      4       9.47</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-label="11"></a><span class="co">#&gt;  6 Bourke Street Mall (North) weekday      5      15.3 </span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-label="12"></a><span class="co">#&gt;  7 Bourke Street Mall (North) weekday      6      71.8 </span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-label="13"></a><span class="co">#&gt;  8 Bourke Street Mall (North) weekday      7     181.  </span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-label="14"></a><span class="co">#&gt;  9 Bourke Street Mall (North) weekday      8     443.  </span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-label="15"></a><span class="co">#&gt; 10 Bourke Street Mall (North) weekday      9     611.  </span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-label="16"></a><span class="co">#&gt; # ℹ 422 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-label="1"></a>gg_hourly</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-gz-hourly-oct" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Nine line plots of the mean pedestrian count by hour of the day, one per sensor, with one line for weekdays and one for weekends.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gz-hourly-oct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="analysis-as-functions_files/figure-html/fig-gz-hourly-oct-1.png" class="img-fluid figure-img" alt="Nine line plots of the mean pedestrian count by hour of the day, one per sensor, with one line for weekdays and one for weekends." width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gz-hourly-oct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: The average count in each hour of the day, September and October.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>This is the <code>checkpoint-1</code> branch.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="summary">Summary</h2>
+<ol type="1">
+<li><strong>An analysis written as functions is concise and descriptive.</strong> <code>analysis.R</code> is a list of named steps - we can see the details in <code>R/functions.R</code>.</li>
+<li><strong>Functions express your intentions.</strong> Arguments are its dependencies. The body is the code, it gives back the last thing it makes.</li>
+</ol>
+
+
+</section>
+<section class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="">Links</h2>
+<ul>
+<li><a href="https://fun2debug.njtierney.com/outside-in-inside-out.html">Outside-in, inside-out</a></li>
+<li><a href="https://fun2debug.njtierney.com/anatomy-of-a-function.html">Anatomy of a function</a></li>
+<li><a href="https://r-best-practices.njtierney.com/writing-functions.html">Writing functions</a></li>
+<li><a href="https://fun2debug.njtierney.com/dont-re-read-yourself.html">Don’t re-read yourself</a></li>
+</ul>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/gentle-targz\.njtierney\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./the-data-and-the-script.html" class="pagination-link" aria-label="The data and the script">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The data and the script</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./writing-the-pipeline.html" class="pagination-link" aria-label="Writing the pipeline">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Writing the pipeline</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2026, Nicholas Tierney</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/njtierney/gentletargz/edit/main/analysis-as-functions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/njtierney/gentletargz/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

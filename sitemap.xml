@@ -2,10 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gentle-targz.njtierney.com/index.html</loc>
-    <lastmod>2026-11-27T04:33:44.209Z</lastmod>
+    <lastmod>2026-11-29T13:15:51.250Z</lastmod>
   </url>
   <url>
     <loc>https://gentle-targz.njtierney.com/setup.html</loc>
-    <lastmod>2026-11-27T04:33:44.209Z</lastmod>
+    <lastmod>2026-11-29T13:15:51.251Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/the-data-and-the-script.html</loc>
+    <lastmod>2026-11-29T13:15:51.251Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/analysis-as-functions.html</loc>
+    <lastmod>2026-11-29T13:15:51.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/writing-the-pipeline.html</loc>
+    <lastmod>2026-11-29T13:15:51.251Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/what-depends-on-what.html</loc>
+    <lastmod>2026-11-29T13:15:51.251Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/a-report.html</loc>
+    <lastmod>2026-11-29T13:15:51.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/debugging.html</loc>
+    <lastmod>2026-11-29T13:15:51.249Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/templates.html</loc>
+    <lastmod>2026-11-29T13:15:51.251Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/extensions.html</loc>
+    <lastmod>2026-11-29T13:15:51.250Z</lastmod>
+  </url>
+  <url>
+    <loc>https://gentle-targz.njtierney.com/resources.html</loc>
+    <lastmod>2026-11-29T13:15:51.251Z</lastmod>
   </url>
 </urlset>

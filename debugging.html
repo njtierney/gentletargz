@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Debugging a failed target – gentletargz</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./templates.html" rel="next">
+<link href="./a-report.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-71a60ff55797e2fd871d36d5225d17bf.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2ea0c0fabb081984a2bbb4cb0d3ba4b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="site_libs/vis-9.1.0/vis-network.min.css" rel="stylesheet">
+<script src="site_libs/vis-9.1.0/vis-network.min.js"></script>
+<script src="site_libs/visNetwork-binding-2.1.4/visNetwork.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./what-depends-on-what.html">Working in a pipeline</a></li><li class="breadcrumb-item"><a href="./debugging.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Debugging a failed target</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">gentletargz</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/njtierney/gentletargz" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Setup</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Script to pipeline</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./the-data-and-the-script.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The data and the script</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./analysis-as-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing the analysis as functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./writing-the-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Writing the pipeline</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Working in a pipeline</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./what-depends-on-what.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">What depends on what</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./a-report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">A report from the pipeline</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./debugging.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Debugging a failed target</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./templates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Templates</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./extensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Extensions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#sec-gz-fails" id="toc-sec-gz-fails" class="nav-link" data-scroll-target="#sec-gz-fails"><span class="header-section-number">6.1</span> A target fails</a></li>
+  <li><a href="#sec-gz-run-it" id="toc-sec-gz-run-it" class="nav-link" data-scroll-target="#sec-gz-run-it"><span class="header-section-number">6.2</span> Running the code yourself</a></li>
+  <li><a href="#sec-gz-next" id="toc-sec-gz-next" class="nav-link" data-scroll-target="#sec-gz-next"><span class="header-section-number">6.3</span> Next steps</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li>Links</li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/njtierney/gentletargz/edit/main/debugging.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/njtierney/gentletargz/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./what-depends-on-what.html">Working in a pipeline</a></li><li class="breadcrumb-item"><a href="./debugging.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Debugging a failed target</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-gz-debugging" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Debugging a failed target</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Sooner or later, a target will fail. You need to know how to debug them - which is essentially the same way you debug functions: Load the dependencies, and run the code inside the function.</p>
+<section id="overview" class="level2 unnumbered overview">
+<h2 class="unnumbered anchored" data-anchor-id="overview">Overview</h2>
+<p><strong>Duration</strong> 25 minutes</p>
+<p><strong>Questions</strong></p>
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+<ul>
+<li>Which target failed, and why?</li>
+<li>How do I run a target’s code myself?</li>
+<li>Where do I go from here?</li>
+</ul>
+<p><strong>Objectives</strong></p>
+<p>By the end of this chapter, you can:</p>
+<ul>
+<li>find a failed target from the error and <code>tar_errored()</code></li>
+<li>load a target’s inputs, and step through its code with <code>debugonce()</code></li>
+</ul>
+<p><strong>What you need</strong></p>
+<ul>
+<li>Your <code>citywalk</code> pipeline from <a href="a-report.html" class="quarto-xref"><span>Chapter 5</span></a></li>
+</ul>
+</section>
+<div class="catch-up">
+<p><strong>Catch up:</strong> start from <strong>checkpoint-4</strong>, and run <code>tar_make()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>usethis<span class="sc">::</span><span class="fu">use_course</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>  <span class="st">"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-4.zip"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="sec-gz-fails" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-gz-fails"><span class="header-section-number">6.1</span> A target fails</h2>
+<div class="demo">
+<p><strong>Demo:</strong> break <code>daily_counts()</code>, run <code>tar_make()</code>, and find what went wrong. Watch for now: you do the same in the Your Turn at the end.</p>
+</div>
+<p>Somebody tidies up <code>daily_counts()</code>. A day only has one day type, they say, so why group by it? Group by sensor and date:</p>
+<div class="cell">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>R/functions.R</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># The total count at each sensor on each day. A day with hours missing is</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="co"># dropped: a day has 24 hours, or 23 on the day the clocks go forward.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>daily_counts <span class="ot">&lt;-</span> <span class="cf">function</span>(pedestrian_counts, <span class="at">min_hours =</span> <span class="dv">23</span>) {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>    <span class="fu">group_by</span>(sensor, date) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>    <span class="fu">summarise</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>      <span class="at">count =</span> <span class="fu">sum</span>(count),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a>      <span class="at">hours =</span> <span class="fu">n</span>()</span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>    <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>    <span class="fu">filter</span>(hours <span class="sc">&gt;=</span> min_hours)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<p>Run <code>tar_make()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="fu">tar_make</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="co">#&gt; + pedestrian_counts_daily dispatched</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="co">#&gt; ✔ pedestrian_counts_daily completed [31ms, 3.23 kB]</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="co">#&gt; + gg_daily_box dispatched</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="co">#&gt; ✖ gg_daily_box errored</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a><span class="co">#&gt; ✖ errored pipeline [251ms, 1 completed, 7 skipped]</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a><span class="co">#&gt; Error:</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a><span class="co">#&gt; ! Error in tar_make():</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="co">#&gt;   Must group by variables found in `.data`.</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a><span class="co">#&gt; ✖ Column `day_type` is not found.</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a><span class="co">#&gt;   See https://books.ropensci.org/targets/debugging.html</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Read the error first. It names the target that failed, and says why. <code>tar_errored()</code> lists the failed targets too:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">tar_errored</span>()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="co">#&gt; [1] "gg_daily_box"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>So <code>gg_daily_box</code> wanted a <code>day_type</code> column, and didn’t get one.</p>
+</section>
+<section id="sec-gz-run-it" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-gz-run-it"><span class="header-section-number">6.2</span> Running the code yourself</h2>
+<p><code>gg_daily_box</code> is <code>plot_daily_counts_box(pedestrian_counts_daily)</code>. So load what it was given, load your functions with <code>tar_source()</code>, and run it yourself:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="fu">tar_load</span>(pedestrian_counts_daily)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="fu">tar_source</span>()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="fu">plot_daily_counts_box</span>(pedestrian_counts_daily)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a><span class="co">#&gt; Error in `group_by()`:</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a><span class="co">#&gt; ! Must group by variables found in `.data`.</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a><span class="co">#&gt; ✖ Column `day_type` is not found.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The same error, and now it’s in your R session, where you can look around:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="fu">names</span>(pedestrian_counts_daily)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co">#&gt; [1] "sensor" "date"   "count"  "hours"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>day_type</code> is gone. <code>daily_counts()</code> makes <code>pedestrian_counts_daily</code>, so step through that one. <code>debugonce()</code> pauses a function the next time it runs:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">tar_load</span>(pedestrian_counts)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="fu">debugonce</span>(daily_counts)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="fu">daily_counts</span>(pedestrian_counts)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>You’re now inside <code>daily_counts()</code>, at a <code>Browse[1]&gt;</code> prompt, with <code>pedestrian_counts</code> there to look at.</p>
+<p>The body is one pipe, so <code>n</code> runs all of it at once. Instead, run the pipe a piece at a time. Highlight it up to <code>group_by()</code> and run it, then up to <code>summarise()</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a><span class="fu">tar_load</span>(pedestrian_counts)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>pedestrian_counts <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a>  <span class="fu">group_by</span>(sensor, date) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-label="5"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-label="6"></a>    <span class="at">count =</span> <span class="fu">sum</span>(count),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-label="7"></a>    <span class="at">hours =</span> <span class="fu">n</span>()</span>
+<span id="cb8-8"><a href="#cb8-8" aria-label="8"></a>  )</span>
+<span id="cb8-9"><a href="#cb8-9" aria-label="9"></a><span class="co">#&gt; # A tibble: 774 × 4</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-label="10"></a><span class="co">#&gt; # Groups:   sensor [9]</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-label="11"></a><span class="co">#&gt;    sensor                     date       count hours</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-label="12"></a><span class="co">#&gt;    &lt;chr&gt;                      &lt;date&gt;     &lt;dbl&gt; &lt;int&gt;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-label="13"></a><span class="co">#&gt;  1 Bourke Street Mall (North) 2026-09-01 18053    24</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-label="14"></a><span class="co">#&gt;  2 Bourke Street Mall (North) 2026-09-02 18537    24</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-label="15"></a><span class="co">#&gt;  3 Bourke Street Mall (North) 2026-09-03 20081    24</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-label="16"></a><span class="co">#&gt;  4 Bourke Street Mall (North) 2026-09-04 22633    24</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-label="17"></a><span class="co">#&gt;  5 Bourke Street Mall (North) 2026-09-05 25037    24</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-label="18"></a><span class="co">#&gt;  6 Bourke Street Mall (North) 2026-09-06 20658    24</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-label="19"></a><span class="co">#&gt;  7 Bourke Street Mall (North) 2026-09-07 16455    24</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-label="20"></a><span class="co">#&gt;  8 Bourke Street Mall (North) 2026-09-08 18852    24</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-label="21"></a><span class="co">#&gt;  9 Bourke Street Mall (North) 2026-09-09 18791    24</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-label="22"></a><span class="co">#&gt; 10 Bourke Street Mall (North) 2026-09-10 25276    24</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-label="23"></a><span class="co">#&gt; # ℹ 764 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>summarise()</code> keeps only columns you grouped by and the ones you make. This means <code>day_type</code> went into <code>daily_counts()</code>, and didn’t come out.</p>
+<p>Type <code>help</code> at the <code>Browse[1]&gt;</code> prompt to list what you can do. <code>n</code> runs the next line, <code>c</code> carries on to the end of the function, and <code>Q</code> leaves.</p>
+<p>This might be different from how you usually fix code. If you mostly read the code, or run the whole script again, stepping inside a function takes some getting used to. But it shows you what your code actually does, one line at a time, in a pipeline or not. And it gets easier with practice, which is what the Your Turn at the end of this chapter is for.</p>
+<p><code>browser()</code> does the same from inside your code. Put <code>browser()</code> on the first line of the function, save, and run the function. Take it out when you’re done.</p>
+<p>The targets manual has a chapter on <a href="https://books.ropensci.org/targets/debugging.html">debugging pipelines</a>, including how to pause the pipeline itself.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Going deeper: workspaces
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>When a target fails, {targets} saves a <strong>workspace</strong>: everything that target was given, at the moment it failed. <code>tar_workspace()</code> loads it, with your packages and functions:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="fu">tar_workspace</span>(gg_daily_box)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-label="2"></a><span class="fu">names</span>(pedestrian_counts_daily)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="co">#&gt; [1] "sensor" "date"   "count"  "hours"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>That’s <code>tar_load()</code> and <code>tar_source()</code> in one step. It’s handy when you can’t easily tell what a target was given.</p>
+<p>Workspaces stay until you clear them, with <code>tar_destroy(destroy = "workspaces")</code>.</p>
+</div>
+</div>
+</div>
+<p>Put <code>day_type</code> back in <code>group_by()</code>, and run <code>tar_make()</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Going deeper: more for when it breaks
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>tar_meta(fields = error, complete_only = TRUE)</code> lists the error for each failed target</li>
+<li><strong>When nothing runs at all,</strong> the error is in <code>_targets.R</code> itself, like the <code>+</code> error in <a href="writing-the-pipeline.html#sec-gz-rest" class="quarto-xref"><span>Section 3.3</span></a>. <code>tar_manifest()</code> gives you the same error without running anything</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Your Turn: find it, and fix it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Start from your own project, or from <strong>checkpoint-4</strong>. Run <code>tar_make()</code>, so everything is up to date.</p>
+<ol type="1">
+<li>In <code>R/functions.R</code>, take <code>day_type</code> out of <code>group_by()</code> in <code>daily_counts()</code>, and save.</li>
+<li>Run <code>tar_make()</code>. <strong>You should get an error.</strong></li>
+<li>Find the failed target with <code>tar_errored()</code>.</li>
+<li>Load what it was given with <code>tar_load()</code>, and your functions with <code>tar_source()</code>. Run its code yourself.</li>
+<li>Step through <code>daily_counts()</code> with <code>debugonce()</code>. Where does <code>day_type</code> go?</li>
+<li>Put <code>day_type</code> back, and run <code>tar_make()</code> again.</li>
+<li>Now break something else. In <code>plot_mean_hourly_counts()</code>, change <code>geom_line()</code> to <code>geom_lin()</code>, and save. Run <code>tar_make()</code>, then <code>tar_errored()</code>, <code>tar_outdated()</code> and <code>tar_visnetwork()</code>. What does each one tell you? Then fix it, and run <code>tar_make()</code>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answer to step 7
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Only open this if you have actually had a go.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="fu">tar_make</span>()</span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="co">#&gt; + gg_hourly dispatched</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a><span class="co">#&gt; ✖ gg_hourly errored</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a><span class="co">#&gt; ✖ errored pipeline [171ms, 0 completed, 7 skipped]</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a><span class="co">#&gt; Error:</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a><span class="co">#&gt; ! Error in tar_make():</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a><span class="co">#&gt;   could not find function "geom_lin"</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a><span class="co">#&gt;   See https://books.ropensci.org/targets/debugging.html</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="fu">tar_errored</span>()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a><span class="co">#&gt; [1] "gg_hourly"</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a><span class="fu">tar_outdated</span>()</span>
+<span id="cb11-4"><a href="#cb11-4" aria-label="4"></a><span class="co">#&gt; [1] "report"    "gg_hourly"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="visNetwork html-widget html-fill-item" id="htmlwidget-bf3ce71550543527f7ca" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-bf3ce71550543527f7ca">{"x":{"nodes":{"name":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"type":["function","stem","stem","function","stem","stem","stem","stem","stem","stem","function","function","stem","stem","stem","function","function"],"description":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"status":["uptodate","uptodate","errored","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","uptodate","outdated","uptodate","uptodate","uptodate","uptodate"],"seconds":[null,0.045,0.014,null,0.027,0.033,0.046,0.015,0.001,0.137,null,null,7.616,0.015,0,null,null],"bytes":[null,213713,207996,null,88447,3380,39461,2578,1438497,256577,null,null,1590196,7750,18907,null,null],"branches":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"label":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"color":["#354823","#354823","#C93312","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#78B7C5","#354823","#354823","#354823","#354823"],"id":["daily_counts","gg_daily_box","gg_hourly","mean_hourly_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_paths","pedestrian_counts_raw","plot_daily_counts_box","plot_mean_hourly_counts","report","sensors","sensors_path","tidy_counts","write_csv_path"],"level":[1,5,5,1,3,4,5,4,1,2,1,1,6,2,1,1,1],"shape":["triangle","dot","dot","triangle","dot","dot","dot","dot","dot","dot","triangle","triangle","dot","dot","dot","triangle","triangle"]},"edges":{"from":["pedestrian_counts_daily","plot_daily_counts_box","pedestrian_counts_hourly","plot_mean_hourly_counts","pedestrian_counts_raw","sensors","tidy_counts","daily_counts","pedestrian_counts","write_csv_path","pedestrian_counts_daily","mean_hourly_counts","pedestrian_counts","pedestrian_counts_paths","gg_hourly","gg_daily_box","sensors_path"],"to":["gg_daily_box","gg_daily_box","gg_hourly","gg_hourly","pedestrian_counts","pedestrian_counts","pedestrian_counts","pedestrian_counts_daily","pedestrian_counts_daily","pedestrian_counts_daily_csv","pedestrian_counts_daily_csv","pedestrian_counts_hourly","pedestrian_counts_hourly","pedestrian_counts_raw","report","report","sensors"],"color":["#354823","#354823","#C93312","#C93312","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#354823","#78B7C5","#78B7C5","#354823"],"arrows":["to","to","to","to","to","to","to","to","to","to","to","to","to","to","to","to","to"]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot","physics":false},"manipulation":{"enabled":false},"edges":{"smooth":{"type":"cubicBezier","forceDirection":"horizontal"}},"physics":{"stabilization":false},"interaction":{"zoomSpeed":1},"layout":{"hierarchical":{"enabled":true,"levelSeparation":200,"direction":"LR"}}},"groups":null,"width":null,"height":null,"idselection":{"enabled":false,"style":"width: 150px; height: 26px","useLabels":true,"main":"Select by id"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":{"text":"","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:20px;text-align:center;"},"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":false,"degree":{"from":1,"to":1},"algorithm":"hierarchical","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":true,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.2,"useGroups":false,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"nodes":{"label":["Up to date","Errored","Outdated","Function","Regular\ntarget"],"color":["#354823","#C93312","#78B7C5","#899DA4","#899DA4"],"shape":["dot","dot","dot","triangle","dot"]},"nodesToDataframe":true},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p><code>tar_make()</code> stops at <code>gg_hourly</code>, and the error says why: there’s no <code>geom_lin()</code>. <code>tar_errored()</code> names the target that failed.</p>
+<p><code>tar_outdated()</code> lists <code>gg_hourly</code>, and <code>report</code>, because the report loads <code>gg_hourly</code>. Both run next time. In the graph, <code>gg_hourly</code> is errored, and <code>report</code> is outdated. Everything else is still up to date, so <code>tar_make()</code> doesn’t run it again once you’ve fixed the typo.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-gz-next" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-gz-next"><span class="header-section-number">6.3</span> Next steps</h2>
+<p>With the time left, we’ll pick from the <a href="./extensions.html">extensions</a>: branching, spatial data with {geotargets}, or your own analysis.</p>
+<p>To start your own pipeline, the <a href="./templates.html">templates</a> page has <code>citywalk</code>’s files, ready to copy. <a href="https://github.com/njtierney/template-targets">template-targets</a> is another small one to start from.</p>
+</section>
+<section id="summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="summary">Summary</h2>
+<ol type="1">
+<li><strong>Read the error first.</strong> It names the target that failed.</li>
+<li><strong>Run the code yourself.</strong> Load what the target was given with <code>tar_load()</code>, and your functions with <code>tar_source()</code>.</li>
+<li><strong>Step inside a function</strong> with <code>debugonce()</code> or <code>browser()</code>.</li>
+</ol>
+
+
+</section>
+<section class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="">Links</h2>
+<ul>
+<li><a href="https://books.ropensci.org/targets/debugging.html">debugging pipelines</a></li>
+<li><a href="./extensions.html">extensions</a></li>
+<li><a href="./templates.html">templates</a></li>
+<li><a href="https://github.com/njtierney/template-targets">template-targets</a></li>
+</ul>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/gentle-targz\.njtierney\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./a-report.html" class="pagination-link" aria-label="A report from the pipeline">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">A report from the pipeline</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./templates.html" class="pagination-link" aria-label="Templates">
+        <span class="nav-page-text">Templates</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2026, Nicholas Tierney</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/njtierney/gentletargz/edit/main/debugging.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/njtierney/gentletargz/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

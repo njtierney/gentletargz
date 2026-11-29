@@ -4,47 +4,37 @@
     "href": "index.html",
     "title": "gentletargz",
     "section": "",
-    "text": "Welcome\nThanks for reading this book!\nThis is a three-hour workshop on {targets}.\nThe goal of gentletargz is as follows:",
+    "text": "Welcome\nThis is “A gentle introduction to {targets}” (aka gentletargz), a three-hour workshop on {targets}.\nIn brief, the {targets} R package helps you run R code efficiently, and avoid repeating yourself. If you’ve had the moment where you think:\nThen targets might just be the thing to help you. Using {targets} helps you avoid repeat performing computations, and in doing so, gives you a framework to think about writing your analyses in R.\nUsing targets has transformed the way I think about data analysis, and programming. I want this course to help you on your journey, and to do so in a way that isn’t too overwhelming.\nMy goals in this course, gentletargz, are:",
     "crumbs": [
       "Welcome"
     ]
   },
   {
-    "objectID": "index.html#why-gentletargz",
-    "href": "index.html#why-gentletargz",
+    "objectID": "index.html#why-the-name-gentletargz",
+    "href": "index.html#why-the-name-gentletargz",
     "title": "gentletargz",
-    "section": "Why gentletargz",
-    "text": "Why gentletargz\nThis course is a compressed version of another course I have delivered, “Introduction to targets and geotargets”.\nThe joke is that this is a compressed version of a talk on a gentle introduction to targets. tar.gz is a program for doing file compression, hence, targz.",
+    "section": "Why the name gentletargz?",
+    "text": "Why the name gentletargz?\nThis course is a compressed (and gentler) introduction to targets, based upon a longer course I wrote, “Introduction to targets and geotargets”.\nThe name, gentletargz is a play on words - a compressed version of the above course - and tar is a program for doing file compression, which write as a .tar.gz file. So, gentle + targz = gentletargz.",
     "crumbs": [
       "Welcome"
     ]
   },
   {
-    "objectID": "index.html#abstract",
-    "href": "index.html#abstract",
+    "objectID": "index.html#outline",
+    "href": "index.html#outline",
     "title": "gentletargz",
-    "section": "Abstract",
-    "text": "Abstract\nData analysis is an iterative process. Data cleaning, exploratory data analysis (EDA), and model fitting are rarely run without a hitch from start to finish. Each step takes time, and often requires revisiting earlier steps to correct for newly discovered problems. For example, in performing EDA, you can unearth a text issue that requires revisiting data cleaning. When you are finally done with the analysis, you will need to reproduce it to check it all works as expected.\nTo reproduce the analysis, there is a temptation to run the code again from the top, which may take a long time. You can save time by saving model outputs, but if you make a change to an earlier data cleaning step, you’ll need to update everything that depends on that. You can write code to manage these dependencies, but this is a hard problem. Fortunately, “pipeline tools” are an existing approach to manage these dependencies. They take care of the details of watching which files and relevant code changes, and only run the necessary parts. The {targets} R package is one popular pipeline approach, providing extensive documentation and user support. However, it presents a different coding practice that might not be familiar.\nIn this interactive workshop, I will gently introduce the ideas behind {targets}, and will live code a data analysis using {targets} from scratch, warts and all. I encourage questions throughout the live coding workshop, so you can understand the process and see how this could benefit your own work.",
+    "section": "Outline",
+    "text": "Outline\nThe course has two parts:\nScript to pipeline (90 minutes).\n\nStart with a script someone (me) sent you\nTurn it into functions\nTurn the functions into a pipeline\n\nWorking in a pipeline (90 minutes)\n\nChange code and understand how targets saves/caches content\nEnjoy this magic\nWrite a report that updates when data updates\nBreak the pipeline on purpose, to learn how to get unstuck\n\nThe course also has some extensions, if there is time, to cover these ideas:\n\nbranching targets\nspatial data with {geotargets}\nworking on your own analysis",
     "crumbs": [
       "Welcome"
     ]
   },
   {
-    "objectID": "index.html#plan",
-    "href": "index.html#plan",
+    "objectID": "index.html#data",
+    "href": "index.html#data",
     "title": "gentletargz",
-    "section": "Plan",
-    "text": "Plan\nThe course has two sections, as follows:\nScript to pipeline (90 minutes).\n\nStart with a script someone (me) sent you\nTurn it into functions\nTurn the functions into a pipeline\n\nWorking in a pipeline (90 minutes)\n\nChange code and understand how targets saves/caches content\nEnjoy this magic\nWrite a report that updates when data updates\nBreak the pipeline on purpose, to learn how to get unstuck\n\nExtensions\nThe end of the course will also have an opportunity to discuss some additional content, if there is time:\n\nbranching\nspatial data with {geotargets}\nor your own analysis",
-    "crumbs": [
-      "Welcome"
-    ]
-  },
-  {
-    "objectID": "index.html#the-data",
-    "href": "index.html#the-data",
-    "title": "gentletargz",
-    "section": "The data",
-    "text": "The data\nWe will be exploring some public data from the City of Melbourne - pedestrian counts.\nWe will be exploring a simple question: When, and where is the city most busy?",
+    "section": "Data",
+    "text": "Data\nTo introduce you to targets, we will do a data analysis of public data from the City of Melbourne - pedestrian counts.\nWe will be exploring the question: When, and where is the city most busy?\nWe will do that from an analysis repository I wrote, called, citywalk, which I discuss more in The citywalk project.",
     "crumbs": [
       "Welcome"
     ]
@@ -54,27 +44,17 @@
     "href": "setup.html",
     "title": "Setup",
     "section": "",
-    "text": "What to install\nHere are the course set up instructions - if you are able to do this before the course, that would be wonderful! But don’t worry too much if you can’t.\nThere are essentially three parts:",
+    "text": "Installing R and an editor\nTo get using targets, you’ll need to make sure you have specific software installed.\nThere are essentially two parts:\nWe download the code together at the start of the workshop, in The citywalk project.\nYou need R 4.4.0 or later, from https://cran.r-project.org/. You also need an editor. I recommend either\nBoth come with Quarto, which renders the report at the end of the pipeline. If you use something else, install Quarto as well.\nI still mostly use RStudio, and so the course is mostly designed around that, but Positron is a great code editor and there aren’t any downsides.\nYou are also welcome to use any other code editor you like!\nAnd if you’re not sure what a code editor is, download RStudio.",
     "crumbs": [
       "Setup"
     ]
   },
   {
-    "objectID": "setup.html#what-to-install",
-    "href": "setup.html#what-to-install",
+    "objectID": "setup.html#installing-r-and-an-editor",
+    "href": "setup.html#installing-r-and-an-editor",
     "title": "Setup",
     "section": "",
-    "text": "R, and an editor\nYou need R 4.1.0 or later, from https://cran.r-project.org/. Check what you have with:\nR.version.string\nYou also need an editor. I recommend either\n\nRStudio or\nPositron.\n\nBoth come with Quarto, which renders the report at the end of the pipeline. If you use something else, install Quarto as well.\n\n\nThe R packages\nThis takes a few minutes:\ninstall.packages(c(\n  \"conflicted\",\n  \"fs\",         \n  \"janitor\",    \n  \"quarto\",     \n  \"tarchetypes\",\n  \"targets\",\n  \"tidyverse\",  \n  \"usethis\",    \n  \"visdat\",     \n  \"visNetwork\"  \n))\n\n\n\n\n\n\nImportantRestart R after a big install\n\n\n\nIf you install a package already in use in that session, R can get a bit stuck.\nOnce the installation is done, I recommend you restart R.\nIn RStudio, that’s Ctrl + Shift + F10 on Windows, or Cmd + Shift + 0 on a Mac.",
-    "crumbs": [
-      "Setup"
-    ]
-  },
-  {
-    "objectID": "setup.html#download-the-code",
-    "href": "setup.html#download-the-code",
-    "title": "Setup",
-    "section": "Download the code",
-    "text": "Download the code\n\n…here’s one I prepared earlier\n\nWe will be working with a given set of code that I\nusethis::use_course(\"njtierney/citywalk\")\nIt asks where to put the folder, downloads it, and opens it as a project. It’s a small download.\ncitywalk is where we start: a script, the data, and a couple of functions. Its README says what everything is.",
+    "text": "RStudio or\nPositron\n\n\n\n\n\n\nR packages\nInstall the following R packages, which might take a few minutes:\ninstall.packages(c(\n  \"conflicted\",\n  \"fs\",\n  \"here\",\n  \"janitor\",\n  \"quarto\",     \n  \"tarchetypes\",\n  \"targets\",\n  \"tidyverse\",  \n  \"usethis\",    \n  \"visdat\",     \n  \"visNetwork\"  \n))\n\n\n\n\n\n\nImportantRestart R after a big install\n\n\n\nIf you install a package already in use in that session, R can get a bit stuck.\nOnce the installation is done, I recommend you restart R.\nIn RStudio:\n\nWindows: Ctrl + Shift + F10\nMac: Cmd + Shift + 0",
     "crumbs": [
       "Setup"
     ]
@@ -84,7 +64,7 @@
     "href": "setup.html#check-it-worked",
     "title": "Setup",
     "section": "Check it worked",
-    "text": "Check it worked\nOpen the citywalk project, then run:\npkgs &lt;- c(\n  \"conflicted\", \"fs\", \"janitor\", \"quarto\", \"tarchetypes\", \"targets\",\n  \"tidyverse\", \"usethis\", \"visdat\", \"visNetwork\"\n)\n\nsapply(pkgs, requireNamespace, quietly = TRUE)\n\nquarto::quarto_version()\nEvery package should say TRUE, and the last line should print a version number.\nThen open explore.R and run it from start to finish.\nYou should get two plots and a small table.\nIf something won’t install, that’s OK!\nInstallation problems are faster to fix with two people - I’m happy to help you on the course day.",
+    "text": "Check it worked\nRestart R, then run:\npkgs &lt;- c(\n  \"conflicted\", \n  \"fs\", \n  \"here\", \n  \"janitor\", \n  \"quarto\", \n  \"tarchetypes\",\n  \"targets\", \n  \"tidyverse\", \n  \"usethis\", \n  \"visdat\", \n  \"visNetwork\"\n)\n\nsapply(pkgs, requireNamespace, quietly = TRUE)\n\nquarto::quarto_version()\nThis should return all TRUE, and a version number.",
     "crumbs": [
       "Setup"
     ]
@@ -94,9 +74,606 @@
     "href": "setup.html#how-we-will-work",
     "title": "Setup",
     "section": "How we will work",
-    "text": "How we will work\nDuring the course, I will be presenting content and live-coding. We will take it in turns - my turn, then your turn.\nDon’t worry too much about typing along with me - although you are welcome to.\nEach exercise will start from a checkpoint, which is a copy of the code at that point in the workshop.\nIf you fall behind, or your code is in a state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:\nusethis::use_course(\n  \"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip\"\n)\nThese checkpoints will be provided at the relevant part in the book.\n\nThe boxes\n\n✏️ Your Turn: something for you to do.\n🔎 Going deeper: An (optional) extra detail.\n⚠️ Watch out: a common trip point.\n🚨: something that might be more annoying than tripping.\n\n\n\nWhere everything lives\n\nThis book: https://gentle-targz.njtierney.com\nThe code: https://github.com/njtierney/citywalk\nThe long course version: https://gentle-targets.njtierney.com\n\nIf you find a mistake, I’d love to know about it!\nYou can open an issue on github - each page has a link to do this.",
+    "text": "How we will work\nDuring the course, I will be presenting content and live-coding. We will take it in turns: my turn, our turn, then your turn.\nIn an Our Turn, I type and you type along with me, so your project keeps up with mine. If you fall behind, copy the code from the book.\nEach exercise will start from a checkpoint, which is a copy of the code at that point in the workshop.\nIf you fall behind, or your code is in a state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:\nusethis::use_course(\n  \"https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip\"\n)\nThese checkpoints will be provided at the relevant part in the book.\n\nIntroductions\nBut first, I’d like you to have some time to do some introductions with the people around you. If you’re here in person, that is.\n\nThe people around you are often the most helpful in your course\n\nSo if you’re comfortable with this, take a moment to turn to the people adjacent to you, and:\n\nintroduce yourself\nwhere you’ve come from\nwhat you do for work, and\none factoid about you\n\nFor example:\n\nMy name is Nick Tierney I have come from nipaluna, Lutruwita (Hobart, Tasmania) I am a statistical consultant and research software engineer I hiked from Mexico to Canada in 2023\n\nYour turn!\n\n\nCallouts\n\n✏️ Your Turn: something for you to do.\n⏩ Catch up: the checkpoint a chapter starts from.\n👥 Our Turn: I type, and you type along with me.\n🎬 Demo: I show you something live, and you watch.\n🔎 Going deeper: An (optional) extra detail.\n⚠️ Watch out: a common trip point.\n🚨: something that might be more annoying than tripping.\n\n\n\nKey course links\n\nThis book: https://gentle-targz.njtierney.com\nThe code: https://github.com/njtierney/citywalk",
     "crumbs": [
       "Setup"
+    ]
+  },
+  {
+    "objectID": "setup.html#feedback",
+    "href": "setup.html#feedback",
+    "title": "Setup",
+    "section": "Feedback",
+    "text": "Feedback\nIf you find a mistake, I’d love to know about it!\nYou can open an issue on github, each page has a link to do this, on the right toolbar there is a link: “Edit this page” or “Report an issue”.",
+    "crumbs": [
+      "Setup"
+    ]
+  },
+  {
+    "objectID": "the-data-and-the-script.html",
+    "href": "the-data-and-the-script.html",
+    "title": "1  The data and the script",
+    "section": "",
+    "text": "Overview\nThis course starts with a bit of a scenario - you are asked:\nAnd you are sent a directory containing:\nThe City of Melbourne has sensors around the city that count the people walking past, every hour.\nEven cooler, they publish this data for the public! This is in the Pedestrian Counting System, and the sensor names in Pedestrian Counting System - Sensor Locations. Both are licensed under CC BY 4.0.\nWe use 9 sensors in the city centre, from September to November 2026.\nThen, more data arrives, and you run it again, but you’re no longer sure which of your outputs are current. So you run it all again.\nIn this chapter we look at where we’re going, then at the script and the data we start from.\nDuration 25 minutes\nQuestions\nObjectives\nBy the end of this chapter, you can:\nWhat you need",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The data and the script</span>"
+    ]
+  },
+  {
+    "objectID": "the-data-and-the-script.html#overview",
+    "href": "the-data-and-the-script.html#overview",
+    "title": "1  The data and the script",
+    "section": "",
+    "text": "What’s in the citywalk project?\nWhat’s in the data?\nWhat happens when more data arrives?\n\n\n\n\nDescribe the pedestrian count data\nExplain why a script makes it hard to know which outputs are current\n\n\n\nThe packages from Setup\nThe citywalk project, from github.com/njtierney/citywalk",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The data and the script</span>"
+    ]
+  },
+  {
+    "objectID": "the-data-and-the-script.html#sec-gz-finished",
+    "href": "the-data-and-the-script.html#sec-gz-finished",
+    "title": "1  The data and the script",
+    "section": "1.1 A complete {targets} pipeline",
+    "text": "1.1 A complete {targets} pipeline\nThis is a representation of all of the steps we will produce at the end of the workshop - this is the {targets} pipeline, which we get from a function called tar_visnetwork() (which we will talk about later):\n\ntar_visnetwork()\n\n\n\n\n\n\n\n\nEach dot is a target: one step of the analysis, with its result saved.\nEach triangle is a function.\nThe arrows describe the dependencies between them.\n\n\nDemo: in a finished copy of citywalk, on my laptop:\n\nRun tar_visnetwork()\nDrag the graph around\nPoint at a target, a function, and an arrow\n\n\n{targets} keeps track of all of it. Change a step, and it knows which targets need running again.\nThe pipeline makes plots like these:\n\n\nCode\ntar_read(gg_daily_box)\n\n\n\n\n\n\n\n\nFigure 1.1: The number of people counted each day at each sensor, September to November 2026. The busiest sensor is at the top.\n\n\n\n\n\nTown Hall (West) is the busiest.\n7 of the 9 sensors are busier at weekends. Building 80 RMIT and Spencer St-Collins St (North) are the other way round, with weekdays 1.8 and 1.7 times as busy.\n\n\nCode\ntar_read(gg_hourly)\n\n\n\n\n\n\n\n\nFigure 1.2: The average number of people counted in each hour of the day, on weekdays and on weekends.\n\n\n\n\n\nSo when is the city busiest? It depends where.\nSpencer St, by Southern Cross station, has commuters, so this follows two sharp peaks on weekdays, at 8am, then at 5pm.\nBourke Street Mall peaks in the middle of the afternoon on weekends.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The data and the script</span>"
+    ]
+  },
+  {
+    "objectID": "the-data-and-the-script.html#sec-gz-project",
+    "href": "the-data-and-the-script.html#sec-gz-project",
+    "title": "1  The data and the script",
+    "section": "1.2 The citywalk project",
+    "text": "1.2 The citywalk project\ncitywalk is the project we work in.\n\nOur Turn: download citywalk:\nusethis::use_course(\"njtierney/citywalk\")\n\nIt asks where to put the folder, then downloads the project, unzips it, and opens it in RStudio. It’s a small download. This is what’s in it:\n\ndir_tree()\n#&gt; .\n#&gt; ├── README.md\n#&gt; ├── citywalk.Rproj\n#&gt; ├── data-raw\n#&gt; │   ├── download-counts.R\n#&gt; │   ├── pedestrian-counts-2026-09.csv\n#&gt; │   ├── pedestrian-counts-2026-10.csv\n#&gt; │   ├── pedestrian-counts-2026-11.csv\n#&gt; │   └── sensor-locations.csv\n#&gt; └── explore.R\n\n\nexplore.R: the analysis script.\ndata-raw/: the data, and a script that downloaded it.\nREADME.md: general description of what everything is, how to get the checkpoints\ncitywalk.Rproj: open this, and RStudio starts in the project folder\n\n\nexplore.R\nThis is the script you’ve been sent. It’s in sections, each with a # ---- name ---- header:\n\npackages: the library() lines\nread: September’s counts, and the sensor names\nlook: glimpse(), vis_dat(), and a check that every day has 24 hours\ntidy: shorter column names, the sensor names joined on, and each day marked as a weekday or a weekend\ndaily and hourly: count people per day, average them by hour, and plot both\nweekdays and weekends: boxplots, and a table\nsave: the daily counts, as a CSV in output/\n\n\n\n\nexplore.R, in full\n\nexplore.R\n\n# When is the city busiest? A first look at pedestrian counts, September 2026.\n\n# ---- packages ----\nlibrary(fs)\nlibrary(janitor)\nlibrary(scales)\nlibrary(tidyverse)\nlibrary(visdat)\n\n# ---- read ----\npedestrian_counts_raw &lt;- read_csv(\"data-raw/pedestrian-counts-2026-09.csv\") |&gt;\n  clean_names()\n\nsensors &lt;- read_csv(\"data-raw/sensor-locations.csv\") |&gt;\n  clean_names()\n\n# ---- look ----\nglimpse(pedestrian_counts_raw)\nvis_dat(pedestrian_counts_raw)\n\n# Each sensor should have 24 hours in a day\npedestrian_counts_raw |&gt;\n  count(location_id)\npedestrian_counts_raw |&gt;\n  count(location_id, sensing_date, name = \"hours\")\n\n# validate all are 24 by counting again\npedestrian_counts_raw |&gt;\n  count(location_id, sensing_date, name = \"hours\") |&gt;\n  count(hours)\n\n# ---- tidy ----\nsensor_names &lt;- sensors |&gt;\n  select(location_id, sensor_description) |&gt;\n  rename(sensor = sensor_description)\n\n# join the location ID back to name\nsensor_names\n\npedestrian_counts &lt;- pedestrian_counts_raw |&gt;\n  rename(\n    date = sensing_date,\n    hour = hourday,\n    count = pedestriancount\n  ) |&gt;\n  left_join(sensor_names, by = \"location_id\") |&gt;\n  mutate(\n    # With the week starting on Monday, days 6 and 7 are Saturday and Sunday\n    day_type = if_else(\n      wday(date, week_start = 1) %in% c(6, 7),\n      \"weekend\",\n      \"weekday\"\n    )\n  ) |&gt;\n  select(sensor, date, day_type, hour, count)\n\npedestrian_counts\n\n# ---- daily ----\npedestrian_counts_daily &lt;- pedestrian_counts |&gt;\n  group_by(sensor, date, day_type) |&gt;\n  summarise(count = sum(count)) |&gt;\n  ungroup()\n\nggplot(pedestrian_counts_daily, aes(x = date, y = count, colour = day_type)) +\n  geom_point() +\n  facet_wrap(vars(sensor)) +\n  scale_y_continuous(\n    labels = label_number()\n  )\n\n# ---- hourly ----\npedestrian_counts_hourly &lt;- pedestrian_counts |&gt;\n  group_by(sensor, day_type, hour) |&gt;\n  summarise(mean_count = mean(count)) |&gt;\n  ungroup()\n\nggplot(\n  pedestrian_counts_hourly,\n  aes(x = hour, y = mean_count, colour = day_type)\n) +\n  geom_line() +\n  facet_wrap(vars(sensor)) +\n  scale_y_continuous(\n    labels = label_number()\n  )\n\n# ---- weekdays and weekends ----\npedestrian_counts_daily_week_end &lt;- pedestrian_counts_daily |&gt;\n  group_by(sensor, day_type) |&gt;\n  summarise(\n    mean_count = mean(count),\n    total_count = sum(count)\n  ) |&gt;\n  ungroup()\n\n# relevel the order of sensors by total count\nsensor_order &lt;- pedestrian_counts_daily_week_end |&gt;\n  mutate(\n    sensor = fct_infreq(sensor, w = mean_count)\n  )\n\npedestrian_counts_daily_ordered &lt;- pedestrian_counts_daily |&gt;\n  mutate(\n    sensor = factor(sensor, levels = rev(levels(sensor_order$sensor)))\n  )\n\nggplot(pedestrian_counts_daily, aes(x = count, y = sensor, fill = day_type)) +\n  geom_boxplot() +\n  scale_x_continuous(\n    labels = label_number()\n  )\n\nggplot(\n  pedestrian_counts_daily_ordered,\n  aes(x = count, y = sensor, fill = day_type)\n) +\n  geom_boxplot() +\n  scale_x_continuous(\n    labels = label_number()\n  )\n\nggplot(\n  pedestrian_counts_daily_week_end,\n  aes(\n    x = total_count,\n    y = reorder(sensor, total_count),\n    fill = day_type\n  )\n) +\n  geom_col(\n    position = position_dodge()\n  ) +\n  scale_x_continuous(\n    labels = label_number()\n  )\n\n# as a table\npedestrian_counts_daily_week_end |&gt;\n  select(-total_count) |&gt;\n  pivot_wider(names_from = day_type, values_from = mean_count) |&gt;\n  arrange(-weekday)\n\n\n# ---- save ----\ndir_create(\"output\")\nwrite_csv(pedestrian_counts_daily, \"output/pedestrian-counts-daily.csv\")\n\n\n\nLet’s run it!\n\n\n\n\n\n\nNoteYour Turn: run explore.R\n\n\n\nOpen explore.R, and run it a section at a time: select the section, then press Ctrl + Enter (Cmd + Enter on a Mac).\nAs you go, look at:\n\nWhat is one row of pedestrian_counts_raw?\nAre there any missing values?\nWhat does each section make?",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The data and the script</span>"
+    ]
+  },
+  {
+    "objectID": "the-data-and-the-script.html#sec-gz-data",
+    "href": "the-data-and-the-script.html#sec-gz-data",
+    "title": "1  The data and the script",
+    "section": "1.3 What’s in the data",
+    "text": "1.3 What’s in the data\nLet’s go through what you found.\nexplore.R starts with its packages:\n\nlibrary(fs)\nlibrary(janitor)\nlibrary(scales)\nlibrary(tidyverse)\nlibrary(visdat)\n\nThen it reads September:\n\npedestrian_counts_raw &lt;- read_csv(\"data-raw/pedestrian-counts-2026-09.csv\") |&gt;\n  clean_names()\n\npedestrian_counts_raw\n#&gt; # A tibble: 6,480 × 9\n#&gt;              id location_id sensing_date hourday direction_1 direction_2\n#&gt;           &lt;dbl&gt;       &lt;dbl&gt; &lt;date&gt;         &lt;dbl&gt;       &lt;dbl&gt;       &lt;dbl&gt;\n#&gt;  1  51220260930           5 2026-09-30        12         992        1063\n#&gt;  2  66120260930          66 2026-09-30         1          48          23\n#&gt;  3   4820260930           4 2026-09-30         8         640         294\n#&gt;  4  51820260930           5 2026-09-30        18         814        1136\n#&gt;  5  24320260930          24 2026-09-30         3          10           7\n#&gt;  6 592020260930          59 2026-09-30        20         438         515\n#&gt;  7  11820260930           1 2026-09-30        18         970         634\n#&gt;  8 351720260930          35 2026-09-30        17        2009        1439\n#&gt;  9 662220260930          66 2026-09-30        22         591         366\n#&gt; 10   4220260930           4 2026-09-30         2           8          28\n#&gt; # ℹ 6,470 more rows\n#&gt; # ℹ 3 more variables: pedestriancount &lt;dbl&gt;, sensor_name &lt;chr&gt;, location &lt;chr&gt;\n\nOne row is one sensor, for one hour, on one day. The columns we use are:\n\nlocation_id: sensor ID\nsensing_date: date\nhourday: the hour of the day, from 0 to 23\npedestriancount: how many people walked past, in both directions\n\nThat’s 6,480 rows: 9 sensors, for 30 days, with 24 hours in each.\nWe can explore the data with vis_dat(), which shows us the general data information, and no missing values:\n\nvis_dat(pedestrian_counts_raw)\n\n\n\n\n\n\n\nFigure 1.3: The September counts, one column per variable, coloured by type.\n\n\n\n\n\nHowever, there might be implicitly missing data, where say we could be missing rows between the hours of 0900 and 1100.\nIn explore.R, it counts the hours each sensor has on each day, and then counts those again:\n\npedestrian_counts_raw |&gt;\n  count(location_id, sensing_date, name = \"hours\") |&gt;\n  count(hours)\n#&gt; # A tibble: 1 × 2\n#&gt;   hours     n\n#&gt;   &lt;int&gt; &lt;int&gt;\n#&gt; 1    24   270\n\n9 sensors, 30 days, and all 24 hours in every one.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The data and the script</span>"
+    ]
+  },
+  {
+    "objectID": "the-data-and-the-script.html#sec-gz-october",
+    "href": "the-data-and-the-script.html#sec-gz-october",
+    "title": "1  The data and the script",
+    "section": "1.4 Adding October",
+    "text": "1.4 Adding October\nThere are more data sets inside data-raw - let’s add October, and run it again.\n\nOur Turn: change the read section of explore.R to read October as well as September, as below.\n\nWe can actually use read_csv() to read several files at once, and then bind the rows together, so we can do:\n\npedestrian_counts_raw &lt;- read_csv(c(\n  \"data-raw/pedestrian-counts-2026-09.csv\",\n  \"data-raw/pedestrian-counts-2026-10.csv\"\n)) |&gt;\n  clean_names()\n\nThen you run it again, probably from the top.\n\n\n\n\n\n\nNoteYour Turn: which outputs are current?\n\n\n\nIn pairs, and without running anything, think about the following.\nIf you update the data to add October:\n\nDoes output/pedestrian-counts-daily.csv have September in it, or September and October?\nAre the plots in your Plots pane from the same run as the CSV?\nHow would you find out, without running everything again?\n\n\n\nNow, you might not have run into any errors, and the files might look fine. But can you tell which of them are current?\nIt’s cheap to run this script again, sure. But it could be an expensive decision for you if you’re wrong, and it can be a bit of an unknown mental load to carry.\nWe’re working with small data here, to make things a bit easier to run. But imagine now then, what would happen if this analysis took a few minutes, or a few hours to run?\nWe’re going to talk about how we use pipelines to track what depends on what, and also avoid rerunning expensive operations.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The data and the script</span>"
+    ]
+  },
+  {
+    "objectID": "the-data-and-the-script.html#summary",
+    "href": "the-data-and-the-script.html#summary",
+    "title": "1  The data and the script",
+    "section": "Summary",
+    "text": "Summary\n\nThe finished pipeline is a graph. tar_visnetwork() draws it: dots are targets, triangles are functions, and the arrows show what depends on what.\ncitywalk starts as a script and the data: explore.R, and the monthly counts in data-raw/.\nOne row is one sensor, for one hour, on one day. A missing hour is a missing row, not an NA, so count the hours.\nread_csv() reads several files at once, so adding October is a small change to the script.\nA script can’t tell you which outputs are current. When more data arrives, you work out what to run again yourself, or run it all again.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>The data and the script</span>"
+    ]
+  },
+  {
+    "objectID": "analysis-as-functions.html",
+    "href": "analysis-as-functions.html",
+    "title": "2  Writing the analysis as functions",
+    "section": "",
+    "text": "Overview\nIn this chapter we transform our analysis into functions, and discuss the benefits of functions.\nDuration 25 minutes\nQuestions\nObjectives\nBy the end of this chapter, you can:\nWhat you need",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing the analysis as functions</span>"
+    ]
+  },
+  {
+    "objectID": "analysis-as-functions.html#overview",
+    "href": "analysis-as-functions.html#overview",
+    "title": "2  Writing the analysis as functions",
+    "section": "",
+    "text": "What does my analysis look like, written as functions?\nWhat even is a function?\nHow do I write my own functions?\nHow do I turn my script into a function?\n\n\n\n\nExplain the benefits of writing out your analysis as functions.\nName the key parts of a function: name, arguments, body, return.\nConvert existing scripts into functions\n\n\n\nThe citywalk project, from Chapter 1",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing the analysis as functions</span>"
+    ]
+  },
+  {
+    "objectID": "analysis-as-functions.html#sec-gz-final-functions",
+    "href": "analysis-as-functions.html#sec-gz-final-functions",
+    "title": "2  Writing the analysis as functions",
+    "section": "2.1 Expressing your analysis with functions",
+    "text": "2.1 Expressing your analysis with functions\nSometimes I think it’s useful to start with the finished product - like on a cooking show. Here is where we are aiming to be with analysis.R:\n\n\n\nanalysis.R\n\n# When is the city busiest?\n# Analysis is a list of named steps, each being a function, from R/\n\nsource(\"packages.R\")\n# source all R functions in R/\nlapply(dir_ls(\"R\"), source)\n\npedestrian_counts_raw &lt;- read_csv(c(\n  \"data-raw/pedestrian-counts-2026-09.csv\",\n  \"data-raw/pedestrian-counts-2026-10.csv\"\n)) |&gt;\n  clean_names()\nsensors &lt;- read_csv(\"data-raw/sensor-locations.csv\") |&gt; clean_names()\n\npedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors)\npedestrian_counts_daily &lt;- daily_counts(pedestrian_counts)\npedestrian_counts_hourly &lt;- mean_hourly_counts(pedestrian_counts)\n\ngg_daily_box &lt;- plot_daily_counts_box(pedestrian_counts_daily)\ngg_hourly &lt;- plot_mean_hourly_counts(pedestrian_counts_hourly)\n\n\nWe read the data, tidy it, count it by day and hour, and make two plots.\nThe functions tell us what they are doing - and this is what I find so good about them. They express your intentions! It’s like art! Kind of.\nThis is what the functions look like - they are in a single R script R/functions.R:\n\n\n\nR/functions.R, in full\n\nR/functions.R\n\n# One row per sensor per hour, named for the place the sensor is, and marked\n# as a weekday or a weekend\ntidy_counts &lt;- function(pedestrian_counts_raw, sensors) {\n  sensor_names &lt;- sensors |&gt;\n    select(location_id, sensor_description) |&gt;\n    rename(sensor = sensor_description)\n\n  pedestrian_counts &lt;- pedestrian_counts_raw |&gt;\n    rename(\n      date = sensing_date,\n      hour = hourday,\n      count = pedestriancount\n    ) |&gt;\n    left_join(sensor_names, by = \"location_id\") |&gt;\n    mutate(\n      # With the week starting on Monday, days 6 and 7 are Saturday and Sunday\n      day_type = if_else(\n        wday(date, week_start = 1) %in% c(6, 7),\n        \"weekend\",\n        \"weekday\"\n      )\n    ) |&gt;\n    select(sensor, date, day_type, hour, count)\n\n  pedestrian_counts\n}\n\n# The total count at each sensor on each day\ndaily_counts &lt;- function(pedestrian_counts) {\n  pedestrian_counts |&gt;\n    group_by(sensor, date, day_type) |&gt;\n    summarise(count = sum(count)) |&gt;\n    ungroup()\n}\n\n# The average count in each hour of the day, at each sensor, on weekdays and\n# on weekends\nmean_hourly_counts &lt;- function(pedestrian_counts) {\n  pedestrian_counts |&gt;\n    group_by(sensor, day_type, hour) |&gt;\n    summarise(mean_count = mean(count)) |&gt;\n    ungroup()\n}\n\n# The spread of daily counts at each sensor, busiest sensor at the top\nplot_daily_counts_box &lt;- function(pedestrian_counts_daily) {\n  # relevel the order of sensors by mean count\n  sensor_order &lt;- pedestrian_counts_daily |&gt;\n    group_by(sensor, day_type) |&gt;\n    summarise(mean_count = mean(count)) |&gt;\n    ungroup() |&gt;\n    mutate(\n      sensor = fct_infreq(sensor, w = mean_count)\n    )\n\n  pedestrian_counts_daily_ordered &lt;- pedestrian_counts_daily |&gt;\n    mutate(\n      sensor = factor(sensor, levels = rev(levels(sensor_order$sensor)))\n    )\n\n  ggplot(\n    pedestrian_counts_daily_ordered,\n    aes(x = count, y = sensor, fill = day_type)\n  ) +\n    geom_boxplot() +\n    scale_x_continuous(\n      labels = label_number()\n    )\n}\n\n# The average count in each hour of the day at each sensor\nplot_mean_hourly_counts &lt;- function(pedestrian_counts_hourly) {\n  ggplot(\n    pedestrian_counts_hourly,\n    aes(x = hour, y = mean_count, colour = day_type)\n  ) +\n    geom_line() +\n    facet_wrap(vars(sensor)) +\n    scale_y_continuous(\n      labels = label_number()\n    )\n}\n\n\n\nAlso note that in this repo now, we have three new files:\n\npackages.R: all the library() lines.\nR/functions.R: all the functions, one for each part of explore.R.\nanalysis.R: our analysis, written out as a list of named steps.\n\nYou don’t need to call them packages.R or functions.R or analysis.R - I think these are decent names, but call them what you like!\n(Also worth noting that your functions.R script doesn’t need to be one single file…I have been known to write one file per function…!)\nOK, but why should we go to all the trouble of writing out functions like this?\n\nIt’s shorter. analysis.R is 20 lines. explore.R is 151.\nIt is expressive! It says what you mean. daily_counts(pedestrian_counts) tells you what that step is for.\nYou write it once, and use it again. When the data changes, or you want the same plot for one month, you use the same function again. There’s no code to copy.\n\n\n\n\n\n\n\nNoteYour Turn: what does analysis.R do?\n\n\n\nIn pairs, without opening R/functions.R:\n\nWhat does each line of analysis.R do?\nWhich section of explore.R did each one come from?\nWhat can’t you tell from analysis.R?\n\n\n\n\n\n\n\n\n\nNoteYour Turn: you and functions\n\n\n\nIn pairs:\n\nHave you written a function for your own work? What did it do?\nWhat made you write it? Or, if you haven’t, what’s stopped you?\n\n\n\n\n\n\n\n\n\nTipGoing deeper: write the functions you wish you had\n\n\n\n\n\nHere we write the functions first, from explore.R, and then use them in analysis.R.\nYou can also go the other way. Write analysis.R first, as the steps you wish you could run, using functions that don’t exist yet:\n\n\n\nanalysis.R\n\npedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors)\npedestrian_counts_daily &lt;- daily_counts(pedestrian_counts)\npedestrian_counts_hourly &lt;- mean_hourly_counts(pedestrian_counts)\ngg_daily_box &lt;- plot_daily_counts_box(pedestrian_counts_daily)\ngg_hourly &lt;- plot_mean_hourly_counts(pedestrian_counts_hourly)\n\n\nThen write each function, until analysis.R runs. You name each step before you write it, so the name says what the step is for, and each function only has to do what its name says.\nI find this handy when I start an analysis from nothing, rather than from a script. We come back to it in Section 7.3, where you sketch your own analysis this way. Outside-in, inside-out, in Introduction to Functions and Debugging, has more on writing functions both ways.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing the analysis as functions</span>"
+    ]
+  },
+  {
+    "objectID": "analysis-as-functions.html#sec-gz-what-function",
+    "href": "analysis-as-functions.html#sec-gz-what-function",
+    "title": "2  Writing the analysis as functions",
+    "section": "2.2 Anatomy of a function",
+    "text": "2.2 Anatomy of a function\n\nOur Turn: carry on in your citywalk, with October added in Section 1.4:\n\nMake packages.R from the packages section of explore.R\nMake analysis.R with the read section\nMake an empty R/functions.R\nRun analysis.R\n\n\nOK, so it’s one thing to show you the finished product, but I’d like to build it from the start.\nFirst, packages.R is the packages section of explore.R. We’d already done the work of putting all the packages together. But it’s also worth remembering to put them in alphabetical order.\nWe put {conflicted} last:\n\n\n\npackages.R\n\nlibrary(fs)\nlibrary(janitor)\nlibrary(scales)\nlibrary(tidyverse)\n\n# {conflicted} goes last so errors appear when two packages share a name\nlibrary(conflicted)\nconflicts_prefer(dplyr::filter)\n\n\nThen in analysis.R, we load the packages, and the functions, and read the data, the same way explore.R did:\n\n\n\nanalysis.R\n\n# When is the city busiest?\n# Analysis is a list of named steps, each being a function, from R/\n\nsource(\"packages.R\")\n# source all R functions in R/\nlapply(dir_ls(\"R\"), source)\n\npedestrian_counts_raw &lt;- read_csv(c(\n  \"data-raw/pedestrian-counts-2026-09.csv\",\n  \"data-raw/pedestrian-counts-2026-10.csv\"\n)) |&gt;\n  clean_names()\nsensors &lt;- read_csv(\"data-raw/sensor-locations.csv\") |&gt; clean_names()\n\n\nR/functions.R starts empty. Run analysis.R, and you have the data:\n\nsource(\"analysis.R\")\n\n\nOur Turn:\n\nWrite tidy_counts() in R/functions.R, from the tidy section of explore.R\nAs we go, I talk through each part: the name, the arguments, the body, and what it returns\nUse it in analysis.R, and run it\n\n\nA function is code that encapsulates an idea. Our first one here is the tidy section of explore.R:\n\n\n\nexplore.R\n\nsensor_names &lt;- sensors |&gt;\n  select(location_id, sensor_description) |&gt;\n  rename(sensor = sensor_description)\n\n# join the location ID back to name\nsensor_names\n\npedestrian_counts &lt;- pedestrian_counts_raw |&gt;\n  rename(\n    date = sensing_date,\n    hour = hourday,\n    count = pedestriancount\n  ) |&gt;\n  left_join(sensor_names, by = \"location_id\") |&gt;\n  mutate(\n    # With the week starting on Monday, days 6 and 7 are Saturday and Sunday\n    day_type = if_else(\n      wday(date, week_start = 1) %in% c(6, 7),\n      \"weekend\",\n      \"weekday\"\n    )\n  ) |&gt;\n  select(sensor, date, day_type, hour, count)\n\npedestrian_counts\n\n\nAs a function, in R/functions.R:\n\n\n\nR/functions.R\n\n# One row per sensor per hour, named for the place the sensor is, and marked\n# as a weekday or a weekend\ntidy_counts &lt;- function(pedestrian_counts_raw, sensors) {\n  sensor_names &lt;- sensors |&gt;\n    select(location_id, sensor_description) |&gt;\n    rename(sensor = sensor_description)\n\n  pedestrian_counts &lt;- pedestrian_counts_raw |&gt;\n    rename(\n      date = sensing_date,\n      hour = hourday,\n      count = pedestriancount\n    ) |&gt;\n    left_join(sensor_names, by = \"location_id\") |&gt;\n    mutate(\n      # With the week starting on Monday, days 6 and 7 are Saturday and Sunday\n      day_type = if_else(\n        wday(date, week_start = 1) %in% c(6, 7),\n        \"weekend\",\n        \"weekday\"\n      )\n    ) |&gt;\n    select(sensor, date, day_type, hour, count)\n\n  pedestrian_counts\n}\n\n\n\nThe name, tidy_counts, is how you use it later, and says what it does. Functions are verbs, the things they make are nouns.\nfunction() makes the function, and tidy_counts &lt;- gives it a name, the same way you’d name a variable.\nThe arguments, pedestrian_counts_raw and sensors, are what the function needs to run, and what can change each time you use it. I find it useful to give them the same names as the objects in explore.R, so the code runs as it is, but technically they can be anything. You’ll also see them called formals, parameters, or args.\nThe body is everything between the braces: the code that runs.\nThe return value is whatever the body does last. Here, that’s pedestrian_counts, on the last line.\n\nThe signature is the name plus the arguments: tidy_counts(pedestrian_counts_raw, sensors).\n\n\n\n\n\n\n\n\nFigure 2.1: The parts of tidy_counts(), drawn out. Adapted from Anatomy of a function, in Introduction to Functions and Debugging.\n\n\n\n\n\nsensor_names and pedestrian_counts are intermediate values: names for part-way results. They only exist inside the function. tidy_counts() gives back pedestrian_counts, and sensor_names is gone, so it doesn’t clutter your environment.\nUse the function in analysis.R:\n\n\n\nanalysis.R\n\npedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors)\n\n\nAnd run it:\n\nsource(\"analysis.R\")\npedestrian_counts\n#&gt; # A tibble: 13,165 × 5\n#&gt;    sensor                              date       day_type  hour count\n#&gt;    &lt;chr&gt;                               &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt; &lt;dbl&gt;\n#&gt;  1 Princes Bridge                      2026-09-30 weekday     12  2055\n#&gt;  2 QV2 Apartments, 300 Swanston Street 2026-09-30 weekday      1    71\n#&gt;  3 Town Hall (West)                    2026-09-30 weekday      8   934\n#&gt;  4 Princes Bridge                      2026-09-30 weekday     18  1950\n#&gt;  5 Spencer St-Collins St (North)       2026-09-30 weekday      3    17\n#&gt;  6 Building 80 RMIT                    2026-09-30 weekday     20   953\n#&gt;  7 Bourke Street Mall (North)          2026-09-30 weekday     18  1604\n#&gt;  8 Southbank Promenade                 2026-09-30 weekday     17  3448\n#&gt;  9 QV2 Apartments, 300 Swanston Street 2026-09-30 weekday     22   957\n#&gt; 10 Town Hall (West)                    2026-09-30 weekday      2    36\n#&gt; # ℹ 13,155 more rows\n\n\n\n\n\n\n\nTipGoing deeper: other words for arguments, and return()\n\n\n\n\n\nargs() shows you a function’s signature:\n\nargs(tidy_counts)\n#&gt; function (pedestrian_counts_raw, sensors) \n#&gt; NULL\n\nThe NULL is not a mistake. args() gives you back a function with an empty body, and NULL is the body.\nformals() is R’s own word for the arguments, and it hands them back with their defaults. tidy_counts() has no defaults, so they’re empty:\n\nformals(tidy_counts)\n#&gt; $pedestrian_counts_raw\n#&gt; \n#&gt; \n#&gt; $sensors\n\nR gives back whatever the body does last, so most functions never need return(). The style most R code follows, and the one I follow, is to only use return() to leave a function early.\n\n\n\nThere is a lot more to writing functions, so just know that we are dipping our toes in the water here.\n\n\n\n\n\n\nTipRead more: writing functions\n\n\n\n\n\n\nWriting functions, in R Best Practices\nDon’t re-read yourself and Anatomy of a function, in Introduction to Functions and Debugging",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing the analysis as functions</span>"
+    ]
+  },
+  {
+    "objectID": "analysis-as-functions.html#sec-gz-each-part",
+    "href": "analysis-as-functions.html#sec-gz-each-part",
+    "title": "2  Writing the analysis as functions",
+    "section": "2.3 One function for each part of the script",
+    "text": "2.3 One function for each part of the script\n\nOur Turn:\n\nWrite daily_counts() from the daily section of explore.R\nAdd it to analysis.R\nRun it\nThe same for plot_daily_counts_box(), from the ordered boxplot in the weekdays and weekends section\n\n\nThe daily section becomes daily_counts():\n\n\n\nR/functions.R\n\n# The total count at each sensor on each day\ndaily_counts &lt;- function(pedestrian_counts) {\n  pedestrian_counts |&gt;\n    group_by(sensor, date, day_type) |&gt;\n    summarise(count = sum(count)) |&gt;\n    ungroup()\n}\n\n\n\n\n\nanalysis.R\n\npedestrian_counts_daily &lt;- daily_counts(pedestrian_counts)\n\n\n\nsource(\"analysis.R\")\npedestrian_counts_daily\n#&gt; # A tibble: 549 × 4\n#&gt;    sensor                     date       day_type count\n#&gt;    &lt;chr&gt;                      &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt;\n#&gt;  1 Bourke Street Mall (North) 2026-09-01 weekday  18053\n#&gt;  2 Bourke Street Mall (North) 2026-09-02 weekday  18537\n#&gt;  3 Bourke Street Mall (North) 2026-09-03 weekday  20081\n#&gt;  4 Bourke Street Mall (North) 2026-09-04 weekday  22633\n#&gt;  5 Bourke Street Mall (North) 2026-09-05 weekend  25037\n#&gt;  6 Bourke Street Mall (North) 2026-09-06 weekend  20658\n#&gt;  7 Bourke Street Mall (North) 2026-09-07 weekday  16455\n#&gt;  8 Bourke Street Mall (North) 2026-09-08 weekday  18852\n#&gt;  9 Bourke Street Mall (North) 2026-09-09 weekday  18791\n#&gt; 10 Bourke Street Mall (North) 2026-09-10 weekday  25276\n#&gt; # ℹ 539 more rows\n\nA function for a pipeline takes data in and gives data back. It doesn’t read or write files.\nA function can return a plot as well.\nThe ordered boxplot from the weekdays and weekends section becomes plot_daily_counts_box().\nThe code that orders the sensors comes along into the function, so the busiest sensor is at the top:\n\n\n\nR/functions.R\n\n# The spread of daily counts at each sensor, busiest sensor at the top\nplot_daily_counts_box &lt;- function(pedestrian_counts_daily) {\n  # relevel the order of sensors by mean count\n  sensor_order &lt;- pedestrian_counts_daily |&gt;\n    group_by(sensor, day_type) |&gt;\n    summarise(mean_count = mean(count)) |&gt;\n    ungroup() |&gt;\n    mutate(\n      sensor = fct_infreq(sensor, w = mean_count)\n    )\n\n  pedestrian_counts_daily_ordered &lt;- pedestrian_counts_daily |&gt;\n    mutate(\n      sensor = factor(sensor, levels = rev(levels(sensor_order$sensor)))\n    )\n\n  ggplot(\n    pedestrian_counts_daily_ordered,\n    aes(x = count, y = sensor, fill = day_type)\n  ) +\n    geom_boxplot() +\n    scale_x_continuous(\n      labels = label_number()\n    )\n}\n\n\nI like to have a bit of a naming convention with my functions, where I can. Plots are a good one here - I like to name my plotting functions start with plot_, and then the objects they create start with gg_. This way, a plot doesn’t have the same name as the function:\n\n\n\nanalysis.R\n\ngg_daily_box &lt;- plot_daily_counts_box(pedestrian_counts_daily)\n\n\n\nsource(\"analysis.R\")\ngg_daily_box\n\n\n\n\n\n\n\nFigure 2.2: The spread of daily counts at each sensor, September and October.\n\n\n\n\n\nA benefit of this in action - because it’s a function, we can use it again!\nHere’s October on its own, no copy paste!\n\npedestrian_counts_daily |&gt;\n  filter(month(date) == 10) |&gt;\n  plot_daily_counts_box()\n\n\n\n\n\n\n\nFigure 2.3: The same function, given only October.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing the analysis as functions</span>"
+    ]
+  },
+  {
+    "objectID": "analysis-as-functions.html#sec-gz-hourly-functions",
+    "href": "analysis-as-functions.html#sec-gz-hourly-functions",
+    "title": "2  Writing the analysis as functions",
+    "section": "2.4 Writing the hourly functions",
+    "text": "2.4 Writing the hourly functions\n\n\n\n\n\n\nNoteYour Turn: the hourly functions\n\n\n\nCarry on from your own project. If you’re behind, copy the functions above into R/functions.R, and the lines that use them into analysis.R.\n\nIn R/functions.R, write mean_hourly_counts(), from the hourly section of explore.R.\nWrite plot_mean_hourly_counts(), from the hourly plot in the same section.\nUse them in analysis.R, to make pedestrian_counts_hourly and gg_hourly.\nRun analysis.R. pedestrian_counts_hourly should have 432 rows, and gg_hourly should be the hourly plot.\nIn pairs: what was different about writing code as a function?\n\n\n\n\n\n\n\nTipStarting code\n\n\n\n\n\nmean_hourly_counts &lt;- function(pedestrian_counts) {\n  pedestrian_counts |&gt;\n    group_by(___, ___, ___) |&gt;\n    summarise(mean_count = ___(count)) |&gt;\n    ungroup()\n}\n\nplot_mean_hourly_counts &lt;- function(___) {\n  ggplot(\n    ___,\n    aes(x = hour, y = mean_count, colour = day_type)\n  ) +\n    geom_line() +\n    facet_wrap(vars(sensor)) +\n    scale_y_continuous(\n      labels = label_number()\n    )\n}\n\n\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nOnly open this if you have actually had a go.\n\n\n\nR/functions.R\n\n# The average count in each hour of the day, at each sensor, on weekdays and\n# on weekends\nmean_hourly_counts &lt;- function(pedestrian_counts) {\n  pedestrian_counts |&gt;\n    group_by(sensor, day_type, hour) |&gt;\n    summarise(mean_count = mean(count)) |&gt;\n    ungroup()\n}\n\n\n\n\n\nR/functions.R\n\n# The average count in each hour of the day at each sensor\nplot_mean_hourly_counts &lt;- function(pedestrian_counts_hourly) {\n  ggplot(\n    pedestrian_counts_hourly,\n    aes(x = hour, y = mean_count, colour = day_type)\n  ) +\n    geom_line() +\n    facet_wrap(vars(sensor)) +\n    scale_y_continuous(\n      labels = label_number()\n    )\n}\n\n\nmean_hourly_counts() is the same shape as daily_counts(): group, summarise, ungroup.\n\n\n\nanalysis.R\n\npedestrian_counts_hourly &lt;- mean_hourly_counts(pedestrian_counts)\ngg_hourly &lt;- plot_mean_hourly_counts(pedestrian_counts_hourly)\n\n\n\nsource(\"analysis.R\")\npedestrian_counts_hourly\n#&gt; # A tibble: 432 × 4\n#&gt;    sensor                     day_type  hour mean_count\n#&gt;    &lt;chr&gt;                      &lt;chr&gt;    &lt;dbl&gt;      &lt;dbl&gt;\n#&gt;  1 Bourke Street Mall (North) weekday      0      47.4 \n#&gt;  2 Bourke Street Mall (North) weekday      1      26.5 \n#&gt;  3 Bourke Street Mall (North) weekday      2      16.0 \n#&gt;  4 Bourke Street Mall (North) weekday      3      11.0 \n#&gt;  5 Bourke Street Mall (North) weekday      4       9.47\n#&gt;  6 Bourke Street Mall (North) weekday      5      15.3 \n#&gt;  7 Bourke Street Mall (North) weekday      6      71.8 \n#&gt;  8 Bourke Street Mall (North) weekday      7     181.  \n#&gt;  9 Bourke Street Mall (North) weekday      8     443.  \n#&gt; 10 Bourke Street Mall (North) weekday      9     611.  \n#&gt; # ℹ 422 more rows\n\n\ngg_hourly\n\n\n\n\n\n\n\nFigure 2.4: The average count in each hour of the day, September and October.\n\n\n\n\n\nThis is the checkpoint-1 branch.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing the analysis as functions</span>"
+    ]
+  },
+  {
+    "objectID": "analysis-as-functions.html#summary",
+    "href": "analysis-as-functions.html#summary",
+    "title": "2  Writing the analysis as functions",
+    "section": "Summary",
+    "text": "Summary\n\nAn analysis written as functions is concise and descriptive. analysis.R is a list of named steps - we can see the details in R/functions.R.\nFunctions express your intentions. Arguments are its dependencies. The body is the code, it gives back the last thing it makes.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Writing the analysis as functions</span>"
+    ]
+  },
+  {
+    "objectID": "writing-the-pipeline.html",
+    "href": "writing-the-pipeline.html",
+    "title": "3  Writing the pipeline",
+    "section": "",
+    "text": "Overview\nWe now have analysis.R as a list of named steps. With a little bit of iteration, we can convert this into a pipeline.\nIn this chapter we will write and run our pipelines, and explore how they work.\nDuration 40 minutes\nQuestions\nObjectives\nBy the end of this chapter, you can:\nWhat you need",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Writing the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "writing-the-pipeline.html#overview",
+    "href": "writing-the-pipeline.html#overview",
+    "title": "3  Writing the pipeline",
+    "section": "",
+    "text": "How do you create a pipeline?\nHow do I see the results of my pipeline?\nHow do I move the rest of the analysis across?\n\n\n\n\nset up _targets.R with tar_assign(), tar_target() and tar_file()\nrun tar_make(), and say why the second run skips everything\nget results from the store with tar_read() and tar_load()\n\n\n\nYour citywalk project from Chapter 2",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Writing the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "writing-the-pipeline.html#sec-gz-targets-r",
+    "href": "writing-the-pipeline.html#sec-gz-targets-r",
+    "title": "3  Writing the pipeline",
+    "section": "3.1 Writing the pipeline in _targets.R",
+    "text": "3.1 Writing the pipeline in _targets.R\nLike before, let’s start with the finished product - but this time we are going to have the original code from analysis.R in a tabset below:\n\nanalysis.R_targets.R\n\n\n\n\n\nanalysis.R\n\n# When is the city busiest?\n# Analysis is a list of named steps, each being a function, from R/\n\nsource(\"packages.R\")\n# source all R functions in R/\nlapply(dir_ls(\"R\"), source)\n\npedestrian_counts_raw &lt;- read_csv(c(\n  \"data-raw/pedestrian-counts-2026-09.csv\",\n  \"data-raw/pedestrian-counts-2026-10.csv\"\n)) |&gt;\n  clean_names()\nsensors &lt;- read_csv(\"data-raw/sensor-locations.csv\") |&gt; clean_names()\n\npedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors)\npedestrian_counts_daily &lt;- daily_counts(pedestrian_counts)\npedestrian_counts_hourly &lt;- mean_hourly_counts(pedestrian_counts)\n\ngg_daily_box &lt;- plot_daily_counts_box(pedestrian_counts_daily)\ngg_hourly &lt;- plot_mean_hourly_counts(pedestrian_counts_hourly)\n\n\n\n\n\n\n\n_targets.R\n\n# When is the city busiest?\n\n# ---- setup ----\nsource(\"packages.R\")\ntar_source(\"R\")\n\ntar_assign({\n  # ---- read ----\n  # Paths relative to the project root, not here()\n  pedestrian_counts_paths &lt;- c(\n    \"data-raw/pedestrian-counts-2026-09.csv\",\n    \"data-raw/pedestrian-counts-2026-10.csv\"\n  ) |&gt;\n    tar_file()\n\n  sensors_path &lt;- \"data-raw/sensor-locations.csv\" |&gt; tar_file()\n\n  pedestrian_counts_raw &lt;- read_csv(pedestrian_counts_paths) |&gt;\n    clean_names() |&gt;\n    tar_target()\n\n  sensors &lt;- read_csv(sensors_path) |&gt; clean_names() |&gt; tar_target()\n\n  # ---- tidy ----\n  pedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors) |&gt;\n    tar_target()\n\n  pedestrian_counts_daily &lt;- daily_counts(pedestrian_counts) |&gt; tar_target()\n\n  pedestrian_counts_hourly &lt;- mean_hourly_counts(pedestrian_counts) |&gt;\n    tar_target()\n\n  # ---- plots ----\n  # plots using `+` must go inside tar_target(), or be functions\n  gg_daily_box &lt;- plot_daily_counts_box(pedestrian_counts_daily) |&gt; tar_target()\n\n  gg_hourly &lt;- plot_mean_hourly_counts(pedestrian_counts_hourly) |&gt; tar_target()\n})\n\n\n\n\n\nWriting this out with targets involves a couple of extra steps, but it doesn’t look too different in the end! You’ve done all the hard work of writing out the script into functions, so now we get to talk about the finer points.\n\nSetting up _targets.R\nThe standard file for a targets pipeline is _targets.R, which lives at the top of your project directory.\n\nOur Turn:\n\nMake _targets.R, with the packages and the functions, as below\nAdd {tarchetypes} and {targets} to packages.R, and the options that keep the packages quiet\n\n\nIt starts pretty much the same way analysis.R does, with the packages and the functions:\n\n\n\n_targets.R\n\n# When is the city busiest?\n\n# ---- setup ----\nsource(\"packages.R\")\ntar_source(\"R\")\n\ntar_assign({})\n\n\ntar_source(\"R\") sources every file in R/. Add library(tarchetypes) and library(targets) to packages.R, keeping it in alphabetical order.\ntar_make() loads your packages every time it runs, and they all print messages as they load. So at the top, we set some options that keep them quiet. Then tar_make() mostly says what it’s doing:\n\n\n\npackages.R\n\n# Fewer startup messages, so tar_make() mostly says what it's doing\noptions(\n  tidyverse.quiet = TRUE,\n  readr.show_col_types = FALSE,\n  dplyr.summarise.inform = FALSE\n)\n\nlibrary(fs)\nlibrary(janitor, warn.conflicts = FALSE)\nlibrary(scales)\nlibrary(tarchetypes)\nlibrary(targets)\nlibrary(tidyverse)\n\n# {conflicted} goes last so errors appear when two packages share a name\nlibrary(conflicted)\nconflicts_prefer(dplyr::filter, .quiet = TRUE)\n\n\n\n\n\n\n\n\nTipGoing deeper: what the quiet options do\n\n\n\n\n\n\ntidyverse.quiet = TRUE: {tidyverse} doesn’t list its packages, and the functions they mask, when it loads\nreadr.show_col_types = FALSE: read_csv() doesn’t print the type of every column it reads\ndplyr.summarise.inform = FALSE: summarise() doesn’t tell you how it grouped\nwarn.conflicts = FALSE: {janitor} doesn’t tell you it masks chisq.test() and fisher.test()\n.quiet = TRUE: conflicts_prefer() doesn’t tell you which filter() it prefers\n\nNone of these change what the pipeline makes. They only change what it prints.\n\n\n\nEvery function from {targets} and {tarchetypes} starts with tar_. Type tar_ and press tab, and you see them all.\n\n\nThe output of our functions become targets\nEach line of analysis.R becomes a target - we use the same name, function, and tack on: |&gt; tar_target(), like so:\n\n# analysis.R\npedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors)\n\n# _targets.R\npedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors) |&gt;\n  tar_target()\n\ntar_target() makes a target.\nThey all go inside tar_assign({ }).\n\n\n\n\n\n\nTipGoing deeper: other ways to write a pipeline\n\n\n\n\n\ntar_assign() is somewhat new, from {tarchetypes}, the official set of extensions to {targets}. It’s worthwhile knowing that you might see pipelines written in other ways, and they will make the same targets.\nA list() with one tar_target() for each target is the original way, and it’s what the targets manual uses:\n\nlist(\n  tar_target(pedestrian_counts, tidy_counts(pedestrian_counts_raw, sensors)),\n  tar_target(pedestrian_counts_daily, daily_counts(pedestrian_counts))\n)\n\nAnd tar_plan(), from {tarchetypes}, lets you write name = command:\n\ntar_plan(\n  pedestrian_counts = tidy_counts(pedestrian_counts_raw, sensors),\n  pedestrian_counts_daily = daily_counts(pedestrian_counts)\n)\n\nPersonally I really enjoy using tar_assign({}), it feels much closer to writing an R script:\n\ntar_assign({\n  pedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors) |&gt;\n    tar_target()\n  pedestrian_counts_daily &lt;- daily_counts(pedestrian_counts) |&gt;\n    tar_target()\n})\n\n\n\n\n\n\nData files are targets\n\nOur Turn:\n\nIn tar_assign(), add the data files as tar_file() targets, and read them as targets\nAdd pedestrian_counts and pedestrian_counts_daily\n\n\nWhen we refer to file paths, we don’t use tar_target(), but instead tar_file(). This is to let {targets} know it is a special type of output, and it will then watch this file on disk. If the file changes (like if someone adds more rows to it!), that target becomes out of date, and everything depending on it will run again.\nWith the data read in, and the first two steps, _targets.R looks like this:\n\n\n\n_targets.R\n\n# When is the city busiest?\n\n# ---- setup ----\nsource(\"packages.R\")\ntar_source(\"R\")\n\ntar_assign({\n  # ---- read ----\n  # Paths relative to the project root, not here()\n  pedestrian_counts_paths &lt;- c(\n    \"data-raw/pedestrian-counts-2026-09.csv\",\n    \"data-raw/pedestrian-counts-2026-10.csv\"\n  ) |&gt;\n    tar_file()\n\n  sensors_path &lt;- \"data-raw/sensor-locations.csv\" |&gt; tar_file()\n\n  pedestrian_counts_raw &lt;- read_csv(pedestrian_counts_paths) |&gt;\n    clean_names() |&gt;\n    tar_target()\n\n  sensors &lt;- read_csv(sensors_path) |&gt; clean_names() |&gt; tar_target()\n\n  # ---- tidy ----\n  pedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors) |&gt;\n    tar_target()\n\n  pedestrian_counts_daily &lt;- daily_counts(pedestrian_counts) |&gt; tar_target()\n})\n\n\npedestrian_counts_raw uses two functions. That’s fine: a target has one output, and it can use as many functions as it needs to make it.\n\n\n\n\n\n\nWarningWatch out: no here() in a file target\n\n\n\nhere() gives the full path, e.g., /Users/nick/citywalk/data-raw/..., and {targets} records it. The issue is this path only exists on your computer - if someone else picks this up, they won’t have that specific path, even if the data hasn’t changed.\nBut you can actually tar_make() from the top of the project, so a relative path works.\n\n\n\n\n\n\n\n\nTipGoing deeper: what tar_file() does\n\n\n\n\n\ntar_target() and tar_file() can do a lot more than we use today: how a target is stored, whether it stays in memory, branching, and more. See ?tar_target.\ntar_file() is tar_target() with extra steps: it sets format = \"file\". These two are the same target:\n\nsensors_path &lt;- \"data-raw/sensor-locations.csv\" |&gt; tar_file()\n\nsensors_path &lt;- \"data-raw/sensor-locations.csv\" |&gt;\n  tar_target(format = \"file\")\n\n\n\n\n\n\nRunning the pipeline\n\nOur Turn: run tar_make(). Then run it again. Then run tar_make(pedestrian_counts).\n\nUse tar_make() to run the pipeline:\n\ntar_make()\n#&gt; + pedestrian_counts_paths dispatched\n#&gt; ✔ pedestrian_counts_paths completed [1ms, 1.03 MB]\n#&gt; + sensors_path dispatched\n#&gt; ✔ sensors_path completed [0ms, 18.91 kB]\n#&gt; + pedestrian_counts_raw dispatched\n#&gt; ✔ pedestrian_counts_raw completed [132ms, 188.17 kB]\n#&gt; + sensors dispatched\n#&gt; ✔ sensors completed [15ms, 7.75 kB]\n#&gt; + pedestrian_counts dispatched\n#&gt; ✔ pedestrian_counts completed [23ms, 64.68 kB]\n#&gt; + pedestrian_counts_daily dispatched\n#&gt; ✔ pedestrian_counts_daily completed [13ms, 2.53 kB]\n#&gt; ✔ ended pipeline [478ms, 6 completed, 0 skipped]\n\nEverything builds! Each target is dispatched, then completed.\nNow, run it again:\n\ntar_make()\n#&gt; ✔ skipped pipeline [77ms, 6 skipped]\n\nEverything is skipped, because nothing changed.\nHow satisfying. You know that it is all up to date.\nYou don’t always need to run everything. Give tar_make() the name of a target, and it only checks that target, and the targets it depends on:\n\ntar_make(pedestrian_counts)\n#&gt; ✔ skipped pipeline [81ms, 5 skipped]\n\npedestrian_counts_daily comes after pedestrian_counts, so it isn’t checked. That’s handy when you’re working on one part of a pipeline, and the rest takes a while to run.\n\n\nWhat tar_make() saves\n\nOur Turn: look in _targets/ with dir_tree(), then at what {targets} knows with tar_meta().\n\ntar_make() saved every target it ran, in a folder called _targets/. This is what is called the store:\n\ndir_tree(\"_targets\")\n#&gt; _targets\n#&gt; ├── meta\n#&gt; │   ├── meta\n#&gt; │   ├── process\n#&gt; │   └── progress\n#&gt; ├── objects\n#&gt; │   ├── pedestrian_counts\n#&gt; │   ├── pedestrian_counts_daily\n#&gt; │   ├── pedestrian_counts_raw\n#&gt; │   └── sensors\n#&gt; └── user\n\n\nobjects/ has one file for each target. The tar_file target has no object here: the file it points to is its value\nmeta/meta is a table of what {targets} knows about each target\n\n\nHow tar_make() knows what to skip\nThe metadata has a fingerprint, a hash, of each target’s code, of what it depends on, and of its value:\n\ntar_meta(fields = c(type, command, depend, data))\n#&gt; # A tibble: 11 × 5\n#&gt;    name                    type     command          depend           data      \n#&gt;    &lt;chr&gt;                   &lt;chr&gt;    &lt;chr&gt;            &lt;chr&gt;            &lt;chr&gt;     \n#&gt;  1 pedestrian_counts_paths stem     bfa2aec31c3d9c4b 2c530c1562a7fbd1 97d7565d7…\n#&gt;  2 sensors_path            stem     386718e08ef7f7fd 2c530c1562a7fbd1 628cd8bf0…\n#&gt;  3 pedestrian_counts_raw   stem     87bd5cfdd77b9608 92a4bfef6d36a8dd 0403b1cba…\n#&gt;  4 sensors                 stem     fa827e966b97ebe8 1f392faa329105cc fe1e6db1f…\n#&gt;  5 pedestrian_counts       stem     794c2c38d40735c8 687f5970f5ac7ea8 2516a1ffb…\n#&gt;  6 pedestrian_counts_daily stem     d27aec4795988638 62d30d3d74b7cf50 5c252a7ab…\n#&gt;  7 plot_daily_counts_box   function &lt;NA&gt;             &lt;NA&gt;             e12b589ac…\n#&gt;  8 daily_counts            function &lt;NA&gt;             &lt;NA&gt;             8bf296e80…\n#&gt;  9 plot_mean_hourly_counts function &lt;NA&gt;             &lt;NA&gt;             82595d279…\n#&gt; 10 tidy_counts             function &lt;NA&gt;             &lt;NA&gt;             b8f81a97d…\n#&gt; 11 mean_hourly_counts      function &lt;NA&gt;             &lt;NA&gt;             b154926aa…\n\nAnd the functions also get a fingerprint.\nWhen you run tar_make(), it works out the fingerprints, and compares them with the store. A target whose code and dependencies haven’t changed is skipped. Everything else runs.\nSo if you change daily_counts(), its fingerprint updates, and every target using it runs again, and everything after those. You’ll see this in Chapter 4.\n\n\ntar_make() runs a fresh R session\nBy default, tar_make() runs the pipeline in a new R session, not the one you are in when you write it. This is kind of like rendering an rmarkdown or quarto document.\ntar_make() only knows what _targets.R tells it: the packages in packages.R, the functions in R/, and the targets.\nThat’s why it loads packages.R every time. And it’s also why all the R objects in your current session will not impact the pipeline.\n\n\n\n\n\n\nWarningWatch out: did you save?\n\n\n\nThis is a mistake I made somewhat frequently.\ntar_make() reads your files from disk.\nSo, if you’ve changed a file and not saved it, {targets} doesn’t know.\nIf things aren’t working properly, double check you’ve saved your files.\n\n\nDo not change anything in _targets/ yourself.\nIt’s in .gitignore, so it doesn’t go into git either: anyone can build their own with tar_make(). That’s what the targets manual recommends, because the store can get large. {targets} also writes its own .gitignore inside _targets/, which leaves out everything except _targets/meta/meta, in case you want to commit that.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Writing the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "writing-the-pipeline.html#sec-gz-store",
+    "href": "writing-the-pipeline.html#sec-gz-store",
+    "title": "3  Writing the pipeline",
+    "section": "3.2 How to read your targets",
+    "text": "3.2 How to read your targets\n\nOur Turn: restart R. Then get pedestrian_counts_daily back with tar_read(), then with tar_load().\n\nLet’s restart R.\nYour environment is empty, or should be.\nHow do you get your previous target objects out?\n\ntar_read()\ntar_load()\n\ntar_read() gets a target’s value out of the store, without running anything:\n\ntar_read(pedestrian_counts_daily)\n#&gt; # A tibble: 549 × 4\n#&gt;    sensor                     date       day_type count\n#&gt;    &lt;chr&gt;                      &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt;\n#&gt;  1 Bourke Street Mall (North) 2026-09-01 weekday  18053\n#&gt;  2 Bourke Street Mall (North) 2026-09-02 weekday  18537\n#&gt;  3 Bourke Street Mall (North) 2026-09-03 weekday  20081\n#&gt;  4 Bourke Street Mall (North) 2026-09-04 weekday  22633\n#&gt;  5 Bourke Street Mall (North) 2026-09-05 weekend  25037\n#&gt;  6 Bourke Street Mall (North) 2026-09-06 weekend  20658\n#&gt;  7 Bourke Street Mall (North) 2026-09-07 weekday  16455\n#&gt;  8 Bourke Street Mall (North) 2026-09-08 weekday  18852\n#&gt;  9 Bourke Street Mall (North) 2026-09-09 weekday  18791\n#&gt; 10 Bourke Street Mall (North) 2026-09-10 weekday  25276\n#&gt; # ℹ 539 more rows\n\nBut this is like read_csv() - you need to assign the output to something:\n\npedestrian_counts_daily &lt;- tar_read(pedestrian_counts_daily)\n\ntar_load() does the same thing, puts it in your environment under its own name:\n\ntar_load(pedestrian_counts_daily)\npedestrian_counts_daily\n#&gt; # A tibble: 549 × 4\n#&gt;    sensor                     date       day_type count\n#&gt;    &lt;chr&gt;                      &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt;\n#&gt;  1 Bourke Street Mall (North) 2026-09-01 weekday  18053\n#&gt;  2 Bourke Street Mall (North) 2026-09-02 weekday  18537\n#&gt;  3 Bourke Street Mall (North) 2026-09-03 weekday  20081\n#&gt;  4 Bourke Street Mall (North) 2026-09-04 weekday  22633\n#&gt;  5 Bourke Street Mall (North) 2026-09-05 weekend  25037\n#&gt;  6 Bourke Street Mall (North) 2026-09-06 weekend  20658\n#&gt;  7 Bourke Street Mall (North) 2026-09-07 weekday  16455\n#&gt;  8 Bourke Street Mall (North) 2026-09-08 weekday  18852\n#&gt;  9 Bourke Street Mall (North) 2026-09-09 weekday  18791\n#&gt; 10 Bourke Street Mall (North) 2026-09-10 weekday  25276\n#&gt; # ℹ 539 more rows\n\nYou can load several targets at once, by name or with the same helpers as select():\n\ntar_load(c(pedestrian_counts, pedestrian_counts_daily))\ntar_load(starts_with(\"pedestrian_counts\"))\n\nI mostly use tar_load().\nIn RStudio, the Addins menu has “Load target at cursor”. Bind it to a keyboard shortcut, and loading a target is one keypress.\n\n\n\n\n\n\nNoteYour Turn: load a target with a shortcut\n\n\n\n\nIn _targets.R, put your cursor on pedestrian_counts.\nIn the Addins menu, choose “Load target at cursor”. pedestrian_counts is now in your environment.\nGo to Tools &gt; Modify Keyboard Shortcuts, and search for “load target”. Click in its Shortcut column, and press the keys you want.\nRestart R. Put your cursor on pedestrian_counts_daily, and press your shortcut.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Writing the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "writing-the-pipeline.html#sec-gz-rest",
+    "href": "writing-the-pipeline.html#sec-gz-rest",
+    "title": "3  Writing the pipeline",
+    "section": "3.3 The rest of the pipeline",
+    "text": "3.3 The rest of the pipeline\n\n\n\n\n\n\nNoteYour Turn: the rest of the pipeline\n\n\n\nCarry on from your own project. If you’re behind, start from checkpoint-1 and copy _targets.R from above.\n\nIn _targets.R, add pedestrian_counts_hourly as a target. Its function is in analysis.R.\nAdd gg_daily_box and gg_hourly as targets, the same way.\nRun tar_make(). Then run it again: everything should be skipped.\nLook at the hourly plot with tar_read(gg_hourly).\n_targets.R now does everything analysis.R did. Delete analysis.R.\n\n\n\n\n\n\n\nTipStarting code\n\n\n\n\n\npedestrian_counts_hourly &lt;- mean_hourly_counts(___) |&gt;\n  tar_target()\n\ngg_hourly &lt;- plot_mean_hourly_counts(___) |&gt; tar_target()\n\n\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nOnly open this if you have actually had a go.\n\n\n\n_targets.R\n\n# When is the city busiest?\n\n# ---- setup ----\nsource(\"packages.R\")\ntar_source(\"R\")\n\ntar_assign({\n  # ---- read ----\n  # Paths relative to the project root, not here()\n  pedestrian_counts_paths &lt;- c(\n    \"data-raw/pedestrian-counts-2026-09.csv\",\n    \"data-raw/pedestrian-counts-2026-10.csv\"\n  ) |&gt;\n    tar_file()\n\n  sensors_path &lt;- \"data-raw/sensor-locations.csv\" |&gt; tar_file()\n\n  pedestrian_counts_raw &lt;- read_csv(pedestrian_counts_paths) |&gt;\n    clean_names() |&gt;\n    tar_target()\n\n  sensors &lt;- read_csv(sensors_path) |&gt; clean_names() |&gt; tar_target()\n\n  # ---- tidy ----\n  pedestrian_counts &lt;- tidy_counts(pedestrian_counts_raw, sensors) |&gt;\n    tar_target()\n\n  pedestrian_counts_daily &lt;- daily_counts(pedestrian_counts) |&gt; tar_target()\n\n  pedestrian_counts_hourly &lt;- mean_hourly_counts(pedestrian_counts) |&gt;\n    tar_target()\n\n  # ---- plots ----\n  # plots using `+` must go inside tar_target(), or be functions\n  gg_daily_box &lt;- plot_daily_counts_box(pedestrian_counts_daily) |&gt; tar_target()\n\n  gg_hourly &lt;- plot_mean_hourly_counts(pedestrian_counts_hourly) |&gt; tar_target()\n})\n\n\n\ntar_make()\n#&gt; + pedestrian_counts_hourly dispatched\n#&gt; ✔ pedestrian_counts_hourly completed [31ms, 2.33 kB]\n#&gt; + gg_hourly dispatched\n#&gt; ✔ gg_hourly completed [35ms, 206.12 kB]\n#&gt; + gg_daily_box dispatched\n#&gt; ✔ gg_daily_box completed [17ms, 208.54 kB]\n#&gt; ✔ ended pipeline [401ms, 3 completed, 6 skipped]\n\nThat’s 9 targets. This is the checkpoint-2 branch, where the next session starts.\n\n\n\n\n\n\n\n\n\n\n\nTipGoing deeper: why the plots are functions\n\n\n\n\n\nWhat if a plot goes into _targets.R as it is, with +?\n\ngg_hourly &lt;- ggplot(pedestrian_counts_hourly, aes(x = hour, y = mean_count)) +\n  geom_line() |&gt;\n  tar_target()\n\n\ntar_make()\n#&gt; Error:\n#&gt; ! Error in tar_make():\n#&gt;   object 'pedestrian_counts_hourly' not found\n#&gt;   See https://books.ropensci.org/targets/debugging.html\n\nNothing ran at all. But pedestrian_counts_hourly is a target, so why can’t R find it?\n|&gt; binds tighter than +. quote() shows how R reads a line, without running it:\n\nquote(\n  ggplot(pedestrian_counts_hourly, aes(x = hour, y = mean_count)) +\n    geom_line() |&gt;\n    tar_target()\n)\n#&gt; ggplot(pedestrian_counts_hourly, aes(x = hour, y = mean_count)) + \n#&gt;     tar_target(geom_line())\n\nThe pipe went to geom_line(). So R tried to make the plot while it was reading _targets.R, before any target existed.\nA plot made by a function is all in one function, plot_mean_hourly_counts(), so the pipe goes to the whole plot.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Writing the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "writing-the-pipeline.html#summary",
+    "href": "writing-the-pipeline.html#summary",
+    "title": "3  Writing the pipeline",
+    "section": "Summary",
+    "text": "Summary\n\nA pipeline lives in _targets.R. Each step becomes a target, with the same name and |&gt; tar_target() on the end, inside tar_assign().\nData files use tar_file(), with a path relative to the project.\nThe store, _targets/, keeps every target, and a fingerprint of how it was made.\ntar_read() and tar_load() get targets back, in any R session.",
+    "crumbs": [
+      "Script to pipeline",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Writing the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "what-depends-on-what.html",
+    "href": "what-depends-on-what.html",
+    "title": "4  What depends on what",
+    "section": "",
+    "text": "Overview\nWe have a pipeline! What happens if we change it?\nIn this chapter we get more data - November. We find the days with hours missing, and {targets} tells us what to run again each time.\nDuration 25 minutes\nQuestions\nObjectives\nBy the end of this chapter, you can:\nWhat you need",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What depends on what</span>"
+    ]
+  },
+  {
+    "objectID": "what-depends-on-what.html#overview",
+    "href": "what-depends-on-what.html#overview",
+    "title": "4  What depends on what",
+    "section": "",
+    "text": "How do I see what depends on what?\nWhat runs again when the data changes?\nWhat runs again when a function changes?\n\n\n\n\nDraw the pipeline with tar_visnetwork()\nFind what a change makes stale with tar_outdated()\n\n\n\nYour citywalk pipeline from Chapter 3",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What depends on what</span>"
+    ]
+  },
+  {
+    "objectID": "what-depends-on-what.html#sec-gz-visnetwork",
+    "href": "what-depends-on-what.html#sec-gz-visnetwork",
+    "title": "4  What depends on what",
+    "section": "4.1 Seeing the pipeline",
+    "text": "4.1 Seeing the pipeline\n\nOur Turn:\n\nRun tar_visnetwork()\nAdd a comment to mean_hourly_counts(), and save\nRun tar_outdated()\n\n\n\ntar_visnetwork()\n\n\n\n\n\n\n\nThis draws your pipeline: every target, every function, and an arrow for each thing that depends on something else. Right after tar_make(), everything is up to date.\nWhen you change something, tar_outdated() lists the targets that are now stale, and in the graph they change colour. tar_make() then runs exactly those, and nothing else.\nLet’s start small. Add a comment to mean_hourly_counts(), and save:\n\n\n\nR/functions.R\n\n# The average count in each hour of the day, at each sensor, on weekdays and\n# on weekends\nmean_hourly_counts &lt;- function(pedestrian_counts) {\n  # the mean, not the median\n  pedestrian_counts |&gt;\n    group_by(sensor, day_type, hour) |&gt;\n    summarise(mean_count = mean(count)) |&gt;\n    ungroup()\n}\n\n\n\ntar_outdated()\n#&gt; character(0)\n\nNothing is stale.\n{targets} is clever and won’t mark a function as changing if you only add comments.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What depends on what</span>"
+    ]
+  },
+  {
+    "objectID": "what-depends-on-what.html#sec-gz-november",
+    "href": "what-depends-on-what.html#sec-gz-november",
+    "title": "4  What depends on what",
+    "section": "4.2 Adding November",
+    "text": "4.2 Adding November\nIt’s the end of November, and the City of Melbourne has published this month’s counts. Add the file to pedestrian_counts_paths:\n\n\n\n_targets.R\n\npedestrian_counts_paths &lt;- c(\n  \"data-raw/pedestrian-counts-2026-09.csv\",\n  \"data-raw/pedestrian-counts-2026-10.csv\",\n  \"data-raw/pedestrian-counts-2026-11.csv\"\n) |&gt;\n  tar_file()\n\n\n\n\n\n\n\n\nNoteYour Turn: November arrives\n\n\n\nIn pairs. Carry on from your own project, or start from checkpoint-2.\n\nRun tar_outdated() and tar_visnetwork(). Which targets are stale?\nRun tar_make(), so everything is up to date.\nIn _targets.R, add \"data-raw/pedestrian-counts-2026-11.csv\" to pedestrian_counts_paths, as above, and save.\nRun tar_outdated() again. Which targets are stale?\nRun tar_visnetwork(). Why aren’t the others stale?\nRun tar_make(), then look at the boxplot with tar_read(gg_daily_box). What’s new?\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nOnly open this if you have actually had a go.\n7 of the 9 targets go stale. Only sensors_path and sensors don’t, because they don’t depend on the counts:\n\ntar_outdated()\n#&gt; [1] \"pedestrian_counts_raw\"    \"pedestrian_counts\"       \n#&gt; [3] \"pedestrian_counts_paths\"  \"pedestrian_counts_hourly\"\n#&gt; [5] \"gg_daily_box\"             \"pedestrian_counts_daily\" \n#&gt; [7] \"gg_hourly\"\n\nThe further up the graph you change something, the more runs again below it.\n\ntar_read(gg_daily_box)\n\n\n\n\n\n\n\nFigure 4.1: The spread of daily counts at each sensor, with November.\n\n\n\n\n\nEvery sensor has a new weekday, near zero. That’s the last day. Here’s Town Hall:\n\ntar_read(pedestrian_counts_daily) |&gt;\n  filter(sensor == \"Town Hall (West)\") |&gt;\n  slice_tail(n = 4)\n#&gt; # A tibble: 4 × 4\n#&gt;   sensor           date       day_type count\n#&gt;   &lt;chr&gt;            &lt;date&gt;     &lt;chr&gt;    &lt;dbl&gt;\n#&gt; 1 Town Hall (West) 2026-11-22 weekend  31346\n#&gt; 2 Town Hall (West) 2026-11-23 weekday  36276\n#&gt; 3 Town Hall (West) 2026-11-24 weekday  34115\n#&gt; 4 Town Hall (West) 2026-11-25 weekday    298\n\nNobody left the city. The data was downloaded while the last day was still happening, so that day is only a few hours long.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What depends on what</span>"
+    ]
+  },
+  {
+    "objectID": "what-depends-on-what.html#sec-gz-short-days",
+    "href": "what-depends-on-what.html#sec-gz-short-days",
+    "title": "4  What depends on what",
+    "section": "4.3 Days with hours missing",
+    "text": "4.3 Days with hours missing\n\nDemo: count the hours in each day from tar_read(pedestrian_counts), and find the short days.\n\nWhich days are short? Count the hours in each day, the way explore.R did:\n\ntar_read(pedestrian_counts) |&gt;\n  count(sensor, date, name = \"hours\") |&gt;\n  filter(hours &lt; 24) |&gt;\n  count(date, hours)\n#&gt; # A tibble: 6 × 3\n#&gt;   date       hours     n\n#&gt;   &lt;date&gt;     &lt;int&gt; &lt;int&gt;\n#&gt; 1 2026-10-01    23     1\n#&gt; 2 2026-10-04    23     9\n#&gt; 3 2026-10-30    23     1\n#&gt; 4 2026-11-15    19     1\n#&gt; 5 2026-11-16    16     1\n#&gt; 6 2026-11-25     4     9\n\nEvery sensor is short on 25 November, the last day. And Melbourne Central is short on 15 November and 16 November, when the sensor was out for part of the day.\nA fun one: on 4 October, every sensor has 23 hours. Daylight saving started that day, so there was no 2am. That’s a real day, and it stays in. So do the 2 other days that are one hour short, at one sensor each.\n\nOur Turn:\n\nChange daily_counts(), as below, to count the hours in each day and drop any day with fewer than 23\nRun tar_outdated(), then tar_make()\n\n\nSo we fix daily_counts(). It counts the hours in each day as well, and drops any day with fewer than 23:\n\n\n\nR/functions.R\n\n# The total count at each sensor on each day. A day with hours missing is\n# dropped: a day has 24 hours, or 23 on the day the clocks go forward.\ndaily_counts &lt;- function(pedestrian_counts, min_hours = 23) {\n  pedestrian_counts |&gt;\n    group_by(sensor, date, day_type) |&gt;\n    summarise(\n      count = sum(count),\n      hours = n()\n    ) |&gt;\n    ungroup() |&gt;\n    filter(hours &gt;= min_hours)\n}\n\n\nCheck what’s stale:\n\ntar_outdated()\n#&gt; [1] \"gg_daily_box\"            \"pedestrian_counts_daily\"\n\npedestrian_counts_hourly isn’t stale, because it comes from pedestrian_counts, not pedestrian_counts_daily. Find it in the graph, and you can see why.\nWith the script, I’d have had to work out what to run again myself.\nThis is the checkpoint-3 branch.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What depends on what</span>"
+    ]
+  },
+  {
+    "objectID": "what-depends-on-what.html#summary",
+    "href": "what-depends-on-what.html#summary",
+    "title": "4  What depends on what",
+    "section": "Summary",
+    "text": "Summary\n\ntar_visnetwork() draws what depends on what, functions included.\ntar_outdated() lists what a change makes stale. You don’t have to work it out: change something, and check.\nThe further up the graph you change something, the more runs again.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What depends on what</span>"
+    ]
+  },
+  {
+    "objectID": "a-report.html",
+    "href": "a-report.html",
+    "title": "5  A report from the pipeline",
+    "section": "",
+    "text": "Overview\nLet’s add two different types of output into this pipeline: a report, and a CSV.\nDuration 25 minutes\nQuestions\nObjectives\nBy the end of this chapter, you can:\nWhat you need",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>A report from the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "a-report.html#overview",
+    "href": "a-report.html#overview",
+    "title": "5  A report from the pipeline",
+    "section": "",
+    "text": "How do I write a report from a pipeline?\nHow do I write a file as a target?\n\n\n\n\nrender a report from the pipeline with tar_quarto()\nwrite a file as a target, with a function that returns its path\n\n\n\nYour citywalk pipeline from Chapter 4",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>A report from the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "a-report.html#sec-gz-quarto",
+    "href": "a-report.html#sec-gz-quarto",
+    "title": "5  A report from the pipeline",
+    "section": "5.1 Add a report with tar_quarto()",
+    "text": "5.1 Add a report with tar_quarto()\n\nOur Turn:\n\nMake docs/report.qmd, as below\nAdd the report target to _targets.R, and run tar_make(report)\n\n\nWe haven’t got a report in our pipeline yet - it is easy enough to add one! I put my reports inside of docs/, e.g., docs/report.qmd:\n\n\ndocs/report.qmd\n\n---\ntitle: \"When is Melbourne busiest?\"\nformat:\n  html:\n    embed-resources: true\n---\n\n```{r}\n#| label: libraries\nlibrary(here)\nsource(here(\"packages.R\"))\n```\n\n```{r}\n#| label: load-targets\n# Write target names out in full, so tar_quarto() can find them\ntar_load(\n  c(\n    gg_daily_box\n  ),\n  store = here(\"_targets\")\n)\n```\n\nNine of the City of Melbourne's pedestrian sensors, from September to November 2026.\n\n## Daily boxplot\n\n```{r}\n#| label: daily-box\ngg_daily_box\n```\n\nData: City of Melbourne, [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/), licensed under CC BY 4.0.\n\nReports being rendered with targets benefits from a certain structure.\nThen the report is a target in _targets.R:\n\n\n\n_targets.R\n\nreport &lt;- tar_quarto(path = \"docs/report.qmd\")\n\n\nRun just the report with tar_make(report). It checks the targets the report loads, too:\n\ntar_make(report)\n#&gt; + report dispatched\n#&gt; ✔ report completed [6.4s, 1.33 MB]\n#&gt; ✔ ended pipeline [6.6s, 1 completed, 7 skipped]\n\nThen tar_visnetwork(). There’s an arrow into report from gg_daily_box, the target it loads:\n\n\n\n\n\n\ntar_quarto() looks through the report for tar_load() and tar_read(), and that’s how it knows what the report depends on.\n\nHow to render a quarto doc in targets\n\nDemo: take store = here(\"_targets\") out of the report, and click Render. Then put it back, and click Render again.\n\nYou render the report with tar_make(). But without store = here(\"_targets\"), clicking Render on the report fails:\n\n#&gt; Error:\n#&gt; ! targets data store _targets not found. Utility functions like tar_read() and tar_load() require a pre-existing targets data store (default: _targets/) created by tar_make(), tar_make_clustermq(), or tar_make_future(). Details: https://books.ropensci.org/targets/data.html\n\nThe Render button runs the report from docs/, and there’s no _targets/ folder there.\ntar_make() runs it from the top of the project, so it works there.\nhere() finds the top of the project from anywhere inside it. So source(here(\"packages.R\")) finds the packages, and store = here(\"_targets\") finds the store, whichever way you render.\nA report in a pipeline:\n\nloads its own packages, because it renders in its own R session\nwrites target names out in full inside tar_load(), because that’s what tar_quarto() looks for.\nonly reads. If the report needs a number, make it a target",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>A report from the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "a-report.html#sec-gz-file-target",
+    "href": "a-report.html#sec-gz-file-target",
+    "title": "5  A report from the pipeline",
+    "section": "5.2 Writing a file as a target",
+    "text": "5.2 Writing a file as a target\nLet’s say we want to write out our daily counts as a CSV, so we can share this with others.\n\nOur Turn:\n\nAdd pedestrian_counts_daily_csv to _targets.R, as below, and run tar_make(). You should get an error\nMake the output/ folder, and run tar_make() again. Another error\nWrite write_csv_path(), use it in the target, and run tar_make()\n\n\nA file you write can also be a target, just the same as the data files coming in, so let’s pipe write_csv() into tar_file():\n\npedestrian_counts_daily_csv &lt;- pedestrian_counts_daily |&gt;\n  write_csv(\"output/pedestrian-counts-daily.csv\") |&gt;\n  tar_file()\n\n\ntar_make()\n#&gt; + pedestrian_counts_daily_csv dispatched\n#&gt; ✖ pedestrian_counts_daily_csv errored\n#&gt; ✖ errored pipeline [234ms, 0 completed, 9 skipped]\n#&gt; Error:\n#&gt; ! Error in tar_make():\n#&gt;   Cannot open file for writing:\n#&gt; * 'output/pedestrian-counts-daily.csv'\n#&gt;   See https://books.ropensci.org/targets/debugging.html\n\nAck. There’s no output/ folder to write into.\nLet’s make one, and try again:\n\ndir_create(\"output\")\ntar_make()\n#&gt; + pedestrian_counts_daily_csv dispatched\n#&gt; ✖ pedestrian_counts_daily_csv errored\n#&gt; ✖ errored pipeline [302ms, 0 completed, 9 skipped]\n#&gt; Error:\n#&gt; ! Error in tar_make():\n#&gt;   Error resolving stored output: target pedestrian_counts_daily_csv did not return a character. File targets (targets with format = \"file\") must return character vectors of file or directory paths.\n#&gt;   See https://books.ropensci.org/targets/debugging.html\n\nThe file got written this time, but the target still failed.\nThis is because a file target’s value has to be the file’s path, and write_csv() gives back the data - not the path.\nSo the target needs a function that does two things:\n\nwrites the file,\nreturns the path.\n\nCreating the folder can go in there, too. Note that we use dir_create() from {fs}, which won’t add the directory if it already exists.\n\n\n\nR/functions.R\n\n# Write a CSV and return its path, so tar_file() can watch it\nwrite_csv_path &lt;- function(x, path) {\n  dir_create(path_dir(path))\n  write_csv(x, path)\n  path\n}\n\n\n\n\n\n_targets.R\n\npedestrian_counts_daily_csv &lt;- pedestrian_counts_daily |&gt;\n  write_csv_path(\"output/pedestrian-counts-daily.csv\") |&gt;\n  tar_file()\n\n\nRun tar_make(), and it works. Now delete the CSV, and it’s stale:\n\nfile.remove(\"output/pedestrian-counts-daily.csv\")\n#&gt; [1] TRUE\ntar_outdated()\n#&gt; [1] \"pedestrian_counts_daily_csv\"\n\ntar_make() writes it again. And this CSV is always from the same run as everything else, which the script couldn’t promise.\n\n\n\n\n\n\nNoteYour Turn: the hourly plot in the report\n\n\n\nCarry on from your own project. If you’re behind, start from checkpoint-3 and make the changes above.\ngg_hourly is already a target, so the report can show it too.\n\nRun tar_make(), so everything is up to date.\nIn docs/report.qmd, add gg_hourly to the tar_load().\nAdd a heading, and a chunk that prints gg_hourly.\nRun tar_outdated(). What’s stale?\nRun tar_make(), and open docs/report.html.\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nOnly open this if you have actually had a go.\n\n\ndocs/report.qmd\n\n---\ntitle: \"When is Melbourne busiest?\"\nformat:\n  html:\n    embed-resources: true\n---\n\n```{r}\n#| label: libraries\nlibrary(here)\nsource(here(\"packages.R\"))\n```\n\n```{r}\n#| label: load-targets\n# Write target names out in full, so tar_quarto() can find them\ntar_load(\n  c(\n    gg_daily_box,\n    gg_hourly\n  ),\n  store = here(\"_targets\")\n)\n```\n\nNine of the City of Melbourne's pedestrian sensors, from September to November 2026.\n\n## Daily boxplot\n\n```{r}\n#| label: daily-box\ngg_daily_box\n```\n\n## Hourly\n\n```{r}\n#| label: hourly\ngg_hourly\n```\n\nData: City of Melbourne, [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/), licensed under CC BY 4.0.\n\n\ntar_outdated()\n#&gt; [1] \"report\"\n\nOnly report goes stale. Nothing changed in the pipeline except the report.\nThis is the checkpoint-4 branch.\n\n\n\n\n\n\n\n\n\n\n\nTipGoing further: the report on GitHub Pages\n\n\n\n\n\n\ncitywalk doesn’t ignore .html, so docs/report.html can be committed\nembed-resources: true makes it one file, with the plots inside\nPush to GitHub. Then Settings &gt; Pages &gt; Deploy from a branch, and pick the branch and the /docs folder\nThe report is then at https://&lt;you&gt;.github.io/citywalk/report.html\nEach time the data changes: tar_make(), commit docs/report.html, and push",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>A report from the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "a-report.html#summary",
+    "href": "a-report.html#summary",
+    "title": "5  A report from the pipeline",
+    "section": "Summary",
+    "text": "Summary\n\nA report loads targets, and tar_make() renders it. here() points it at packages.R and the store.\nThe targets in a report’s tar_load() are its dependencies, so the report goes stale when they change.\nA file you write is a target when its function returns the path.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>A report from the pipeline</span>"
+    ]
+  },
+  {
+    "objectID": "debugging.html",
+    "href": "debugging.html",
+    "title": "6  Debugging a failed target",
+    "section": "",
+    "text": "Overview\nSooner or later, a target will fail. You need to know how to debug them - which is essentially the same way you debug functions: Load the dependencies, and run the code inside the function.\nDuration 25 minutes\nQuestions\nObjectives\nBy the end of this chapter, you can:\nWhat you need",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Debugging a failed target</span>"
+    ]
+  },
+  {
+    "objectID": "debugging.html#overview",
+    "href": "debugging.html#overview",
+    "title": "6  Debugging a failed target",
+    "section": "",
+    "text": "Which target failed, and why?\nHow do I run a target’s code myself?\nWhere do I go from here?\n\n\n\n\nfind a failed target from the error and tar_errored()\nload a target’s inputs, and step through its code with debugonce()\n\n\n\nYour citywalk pipeline from Chapter 5",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Debugging a failed target</span>"
+    ]
+  },
+  {
+    "objectID": "debugging.html#sec-gz-fails",
+    "href": "debugging.html#sec-gz-fails",
+    "title": "6  Debugging a failed target",
+    "section": "6.1 A target fails",
+    "text": "6.1 A target fails\n\nDemo: break daily_counts(), run tar_make(), and find what went wrong. Watch for now: you do the same in the Your Turn at the end.\n\nSomebody tidies up daily_counts(). A day only has one day type, they say, so why group by it? Group by sensor and date:\n\n\n\nR/functions.R\n\n# The total count at each sensor on each day. A day with hours missing is\n# dropped: a day has 24 hours, or 23 on the day the clocks go forward.\ndaily_counts &lt;- function(pedestrian_counts, min_hours = 23) {\n  pedestrian_counts |&gt;\n    group_by(sensor, date) |&gt;\n    summarise(\n      count = sum(count),\n      hours = n()\n    ) |&gt;\n    ungroup() |&gt;\n    filter(hours &gt;= min_hours)\n}\n\n\nRun tar_make():\n\ntar_make()\n#&gt; + pedestrian_counts_daily dispatched\n#&gt; ✔ pedestrian_counts_daily completed [31ms, 3.23 kB]\n#&gt; + gg_daily_box dispatched\n#&gt; ✖ gg_daily_box errored\n#&gt; ✖ errored pipeline [251ms, 1 completed, 7 skipped]\n#&gt; Error:\n#&gt; ! Error in tar_make():\n#&gt;   Must group by variables found in `.data`.\n#&gt; ✖ Column `day_type` is not found.\n#&gt;   See https://books.ropensci.org/targets/debugging.html\n\nRead the error first. It names the target that failed, and says why. tar_errored() lists the failed targets too:\n\ntar_errored()\n#&gt; [1] \"gg_daily_box\"\n\nSo gg_daily_box wanted a day_type column, and didn’t get one.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Debugging a failed target</span>"
+    ]
+  },
+  {
+    "objectID": "debugging.html#sec-gz-run-it",
+    "href": "debugging.html#sec-gz-run-it",
+    "title": "6  Debugging a failed target",
+    "section": "6.2 Running the code yourself",
+    "text": "6.2 Running the code yourself\ngg_daily_box is plot_daily_counts_box(pedestrian_counts_daily). So load what it was given, load your functions with tar_source(), and run it yourself:\n\ntar_load(pedestrian_counts_daily)\ntar_source()\nplot_daily_counts_box(pedestrian_counts_daily)\n#&gt; Error in `group_by()`:\n#&gt; ! Must group by variables found in `.data`.\n#&gt; ✖ Column `day_type` is not found.\n\nThe same error, and now it’s in your R session, where you can look around:\n\nnames(pedestrian_counts_daily)\n#&gt; [1] \"sensor\" \"date\"   \"count\"  \"hours\"\n\nday_type is gone. daily_counts() makes pedestrian_counts_daily, so step through that one. debugonce() pauses a function the next time it runs:\n\ntar_load(pedestrian_counts)\ndebugonce(daily_counts)\ndaily_counts(pedestrian_counts)\n\nYou’re now inside daily_counts(), at a Browse[1]&gt; prompt, with pedestrian_counts there to look at.\nThe body is one pipe, so n runs all of it at once. Instead, run the pipe a piece at a time. Highlight it up to group_by() and run it, then up to summarise():\n\ntar_load(pedestrian_counts)\n\npedestrian_counts |&gt;\n  group_by(sensor, date) |&gt;\n  summarise(\n    count = sum(count),\n    hours = n()\n  )\n#&gt; # A tibble: 774 × 4\n#&gt; # Groups:   sensor [9]\n#&gt;    sensor                     date       count hours\n#&gt;    &lt;chr&gt;                      &lt;date&gt;     &lt;dbl&gt; &lt;int&gt;\n#&gt;  1 Bourke Street Mall (North) 2026-09-01 18053    24\n#&gt;  2 Bourke Street Mall (North) 2026-09-02 18537    24\n#&gt;  3 Bourke Street Mall (North) 2026-09-03 20081    24\n#&gt;  4 Bourke Street Mall (North) 2026-09-04 22633    24\n#&gt;  5 Bourke Street Mall (North) 2026-09-05 25037    24\n#&gt;  6 Bourke Street Mall (North) 2026-09-06 20658    24\n#&gt;  7 Bourke Street Mall (North) 2026-09-07 16455    24\n#&gt;  8 Bourke Street Mall (North) 2026-09-08 18852    24\n#&gt;  9 Bourke Street Mall (North) 2026-09-09 18791    24\n#&gt; 10 Bourke Street Mall (North) 2026-09-10 25276    24\n#&gt; # ℹ 764 more rows\n\nsummarise() keeps only columns you grouped by and the ones you make. This means day_type went into daily_counts(), and didn’t come out.\nType help at the Browse[1]&gt; prompt to list what you can do. n runs the next line, c carries on to the end of the function, and Q leaves.\nThis might be different from how you usually fix code. If you mostly read the code, or run the whole script again, stepping inside a function takes some getting used to. But it shows you what your code actually does, one line at a time, in a pipeline or not. And it gets easier with practice, which is what the Your Turn at the end of this chapter is for.\nbrowser() does the same from inside your code. Put browser() on the first line of the function, save, and run the function. Take it out when you’re done.\nThe targets manual has a chapter on debugging pipelines, including how to pause the pipeline itself.\n\n\n\n\n\n\nTipGoing deeper: workspaces\n\n\n\n\n\nWhen a target fails, {targets} saves a workspace: everything that target was given, at the moment it failed. tar_workspace() loads it, with your packages and functions:\n\ntar_workspace(gg_daily_box)\nnames(pedestrian_counts_daily)\n#&gt; [1] \"sensor\" \"date\"   \"count\"  \"hours\"\n\nThat’s tar_load() and tar_source() in one step. It’s handy when you can’t easily tell what a target was given.\nWorkspaces stay until you clear them, with tar_destroy(destroy = \"workspaces\").\n\n\n\nPut day_type back in group_by(), and run tar_make().\n\n\n\n\n\n\nTipGoing deeper: more for when it breaks\n\n\n\n\n\n\ntar_meta(fields = error, complete_only = TRUE) lists the error for each failed target\nWhen nothing runs at all, the error is in _targets.R itself, like the + error in Section 3.3. tar_manifest() gives you the same error without running anything\n\n\n\n\n\n\n\n\n\n\nNoteYour Turn: find it, and fix it\n\n\n\nStart from your own project, or from checkpoint-4. Run tar_make(), so everything is up to date.\n\nIn R/functions.R, take day_type out of group_by() in daily_counts(), and save.\nRun tar_make(). You should get an error.\nFind the failed target with tar_errored().\nLoad what it was given with tar_load(), and your functions with tar_source(). Run its code yourself.\nStep through daily_counts() with debugonce(). Where does day_type go?\nPut day_type back, and run tar_make() again.\nNow break something else. In plot_mean_hourly_counts(), change geom_line() to geom_lin(), and save. Run tar_make(), then tar_errored(), tar_outdated() and tar_visnetwork(). What does each one tell you? Then fix it, and run tar_make().\n\n\n\n\n\n\n\nTipAnswer to step 7\n\n\n\n\n\nOnly open this if you have actually had a go.\n\ntar_make()\n#&gt; + gg_hourly dispatched\n#&gt; ✖ gg_hourly errored\n#&gt; ✖ errored pipeline [171ms, 0 completed, 7 skipped]\n#&gt; Error:\n#&gt; ! Error in tar_make():\n#&gt;   could not find function \"geom_lin\"\n#&gt;   See https://books.ropensci.org/targets/debugging.html\n\n\ntar_errored()\n#&gt; [1] \"gg_hourly\"\ntar_outdated()\n#&gt; [1] \"report\"    \"gg_hourly\"\n\n\n\n\n\n\n\ntar_make() stops at gg_hourly, and the error says why: there’s no geom_lin(). tar_errored() names the target that failed.\ntar_outdated() lists gg_hourly, and report, because the report loads gg_hourly. Both run next time. In the graph, gg_hourly is errored, and report is outdated. Everything else is still up to date, so tar_make() doesn’t run it again once you’ve fixed the typo.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Debugging a failed target</span>"
+    ]
+  },
+  {
+    "objectID": "debugging.html#sec-gz-next",
+    "href": "debugging.html#sec-gz-next",
+    "title": "6  Debugging a failed target",
+    "section": "6.3 Next steps",
+    "text": "6.3 Next steps\nWith the time left, we’ll pick from the extensions: branching, spatial data with {geotargets}, or your own analysis.\nTo start your own pipeline, the templates page has citywalk’s files, ready to copy. template-targets is another small one to start from.",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Debugging a failed target</span>"
+    ]
+  },
+  {
+    "objectID": "debugging.html#summary",
+    "href": "debugging.html#summary",
+    "title": "6  Debugging a failed target",
+    "section": "Summary",
+    "text": "Summary\n\nRead the error first. It names the target that failed.\nRun the code yourself. Load what the target was given with tar_load(), and your functions with tar_source().\nStep inside a function with debugonce() or browser().",
+    "crumbs": [
+      "Working in a pipeline",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Debugging a failed target</span>"
+    ]
+  },
+  {
+    "objectID": "templates.html",
+    "href": "templates.html",
+    "title": "Templates",
+    "section": "",
+    "text": "The folders\nWhen you start a pipeline of your own, start from these. They’re citywalk’s files with the pedestrians taken out: the same layout, with each step a commented example for you to change. Copy them from the templates folder on GitHub, or from this page.",
+    "crumbs": [
+      "Templates"
+    ]
+  },
+  {
+    "objectID": "templates.html#the-folders",
+    "href": "templates.html#the-folders",
+    "title": "Templates",
+    "section": "",
+    "text": "data-raw/: your data, as it arrived. Nothing writes to it\npackages.R: every library() line, in one place\nR/functions.R: one function for each step\n_targets.R: the pipeline\ndocs/report.qmd: a report that reads targets, and nothing else\noutput/: what the pipeline writes. You can delete it, and tar_make() makes it again",
+    "crumbs": [
+      "Templates"
+    ]
+  },
+  {
+    "objectID": "templates.html#packages.r",
+    "href": "templates.html#packages.r",
+    "title": "Templates",
+    "section": "packages.R",
+    "text": "packages.R\nAdd your packages in alphabetical order, with {conflicted} last.\n\n\n\npackages.R\n\n# Fewer startup messages, so tar_make() mostly says what it's doing\noptions(\n  tidyverse.quiet = TRUE,\n  readr.show_col_types = FALSE,\n  dplyr.summarise.inform = FALSE\n)\n\nlibrary(fs)\nlibrary(tarchetypes)\nlibrary(targets)\nlibrary(tidyverse)\n\n# {conflicted} goes last so errors appear when two packages share a name\nlibrary(conflicted)\nconflicts_prefer(dplyr::filter, .quiet = TRUE)",
+    "crumbs": [
+      "Templates"
+    ]
+  },
+  {
+    "objectID": "templates.html#targets.r",
+    "href": "templates.html#targets.r",
+    "title": "Templates",
+    "section": "_targets.R",
+    "text": "_targets.R\nAs it is, tar_make() runs, and tells you the pipeline is empty. Uncomment a step at a time, change it to suit your analysis, and run tar_make() again.\n\n\n\n_targets.R\n\n# Your question, in one line\n#\n# From the top of the project:\n#   tar_make()          run whatever is out of date\n#   tar_visnetwork()    see the pipeline as a graph\n#   tar_outdated()      list what would run again\n#   tar_load(name)      load a target into your session\n#\n# The targets manual: https://books.ropensci.org/targets/\n\n# ---- setup ----\nsource(\"packages.R\")\ntar_source(\"R\")\n\ntar_assign({\n  # Uncomment a step, and change it to suit your analysis\n  #\n  # ---- read ----\n  # Paths relative to the project root, not here()\n  # raw_data_path &lt;- \"data-raw/your-data.csv\" |&gt; tar_file()\n  #\n  # raw_data &lt;- read_csv(raw_data_path) |&gt; tar_target()\n  #\n  # ---- tidy ----\n  # tidy_data &lt;- tidy_your_data(raw_data) |&gt; tar_target()\n  #\n  # ---- plots ----\n  # gg_summary &lt;- plot_summary(tidy_data) |&gt; tar_target()\n  #\n  # ---- outputs ----\n  # tidy_data_csv &lt;- tidy_data |&gt;\n  #   write_csv_path(\"output/tidy-data.csv\") |&gt;\n  #   tar_file()\n  #\n  # report &lt;- tar_quarto(path = \"docs/report.qmd\")\n})",
+    "crumbs": [
+      "Templates"
+    ]
+  },
+  {
+    "objectID": "templates.html#rfunctions.r",
+    "href": "templates.html#rfunctions.r",
+    "title": "Templates",
+    "section": "R/functions.R",
+    "text": "R/functions.R\nThe ___ are yours to fill in. write_csv_path() is ready to use: a file target’s value is its path, so the function that writes the file gives back the path.\n\n\n\nR/functions.R\n\n# One function for each step. Name it for what it does, and name its arguments\n# after the objects you give it\n\n# tidy_your_data &lt;- function(raw_data) {\n#   raw_data |&gt;\n#     rename(___ = ___) |&gt;\n#     filter(___)\n# }\n\n# plot_summary &lt;- function(tidy_data) {\n#   ggplot(tidy_data, aes(x = ___, y = ___)) +\n#     geom_point()\n# }\n\n# Write a CSV and return its path, so tar_file() can watch it\nwrite_csv_path &lt;- function(x, path) {\n  dir_create(path_dir(path))\n  write_csv(x, path)\n  path\n}",
+    "crumbs": [
+      "Templates"
+    ]
+  },
+  {
+    "objectID": "templates.html#docsreport.qmd",
+    "href": "templates.html#docsreport.qmd",
+    "title": "Templates",
+    "section": "docs/report.qmd",
+    "text": "docs/report.qmd\n\n\ndocs/report.qmd\n\n---\ntitle: \"Your report\"\nformat:\n  html:\n    embed-resources: true\n---\n\n```{r}\n#| label: libraries\nlibrary(here)\nsource(here(\"packages.R\"))\n```\n\n```{r}\n#| label: load-targets\n# Write target names out in full, so tar_quarto() can find them\n# tar_load(\n#   c(\n#     gg_summary\n#   ),\n#   store = here(\"_targets\")\n# )\n```\n\n## Your first section\n\n```{r}\n#| label: summary-plot\n# gg_summary\n```",
+    "crumbs": [
+      "Templates"
+    ]
+  },
+  {
+    "objectID": "templates.html#gitignore",
+    "href": "templates.html#gitignore",
+    "title": "Templates",
+    "section": ".gitignore",
+    "text": ".gitignore\nThe store and output/ are made by tar_make(), so they stay out of git:\n\n\n.gitignore\n\n.Rproj.user\n.Rhistory\n.RData\n.Ruserdata\n.DS_Store\n.quarto\n*_files/\n_targets/\noutput/",
+    "crumbs": [
+      "Templates"
+    ]
+  },
+  {
+    "objectID": "extensions.html",
+    "href": "extensions.html",
+    "title": "7  Extensions",
+    "section": "",
+    "text": "Overview\nThis is up to you! If you are here, we probably have some spare time! What else would you like to discuss?\nDuration 15 minutes, of your choice\nQuestions",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Extensions</span>"
+    ]
+  },
+  {
+    "objectID": "extensions.html#overview",
+    "href": "extensions.html#overview",
+    "title": "7  Extensions",
+    "section": "",
+    "text": "How do I run the same step repeatedly?\nHow do I work with spatial data in targets?\nWhat would my own analysis look like as a pipeline?",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Extensions</span>"
+    ]
+  },
+  {
+    "objectID": "extensions.html#sec-gz-branching",
+    "href": "extensions.html#sec-gz-branching",
+    "title": "7  Extensions",
+    "section": "7.1 Branching over models",
+    "text": "7.1 Branching over models\n\nFive model formulas, one target each? Or one target that {targets} copies for each formula. That’s branching\nExample: demo-targets-branch-air, on R’s airquality data\n\nmodel_formula &lt;- c(\n  \"ozone ~ temp\",\n  \"ozone ~ temp + wind\",\n  \"ozone ~ temp + wind + solar_r\",\n  \"ozone ~ temp + wind + solar_r + month\",\n  \"ozone ~ temp + wind + solar_r + month + day\"\n) |&gt;\n  tar_target()\n\nair_fit &lt;- fit_ozone(\n  data = air_may,\n  formula = model_formula\n) |&gt;\n  tar_target(\n    pattern = map(model_formula),\n    iteration = \"list\"\n  )\n\nair_glance &lt;- glance_model(air_fit, model_formula) |&gt;\n  tar_target(pattern = map(air_fit, model_formula))\n\npattern = map(model_formula) makes one branch per formula\niteration = \"list\" keeps the models in a list, because a model can’t be stacked into a data frame\nAdd a sixth formula, and only the sixth model is fitted\nIf group_by() on one data frame does the job, use that instead. Branching is for steps that are slow, or that make something other than a data frame",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Extensions</span>"
+    ]
+  },
+  {
+    "objectID": "extensions.html#sec-gz-geotargets",
+    "href": "extensions.html#sec-gz-geotargets",
+    "title": "7  Extensions",
+    "section": "7.2 Spatial data with {geotargets}",
+    "text": "7.2 Spatial data with {geotargets}\n\n{targets} saves each target to the store, and reads it back when something needs it\nA {terra} SpatRaster holds a pointer to its data, not the data. Save it the usual way, and the pointer points at nothing\n{geotargets} saves {terra} objects as spatial files, and reads them back properly\n\nbioclim &lt;- read_bioclim(bioclim_dir) |&gt; tar_terra_rast()\ntoad_points &lt;- as_toad_points(toads_states) |&gt; tar_terra_vect()\n\ntar_terra_rast() for rasters, tar_terra_vect() for vectors. Otherwise they work like tar_target()\nExample: toads-geotargets, from cane toad records to a map of where toads could live",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Extensions</span>"
+    ]
+  },
+  {
+    "objectID": "extensions.html#sec-gz-own",
+    "href": "extensions.html#sec-gz-own",
+    "title": "7  Extensions",
+    "section": "7.3 Bring your own analysis as a pipeline",
+    "text": "7.3 Bring your own analysis as a pipeline\n\n\n\n\n\n\nNoteYour Turn: your analysis, as targets\n\n\n\nPick an analysis of your own with more than one step. On paper, or in an empty _targets.R:\n\nWrite each step as name &lt;- function_name(inputs) |&gt; tar_target(). Use the function names you wish you had, as in Section 2.1.\nWhich inputs are files? Make those tar_file().\nDraw the arrows. Which step has the most below it?\nWhich step would you least like to run again?\n\n\n\n\nAt home: copy citywalk’s finished branch, or template-targets, and replace the example with your steps",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Extensions</span>"
+    ]
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "{targets}\nThings to learn, and where to go next.",
+    "crumbs": [
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#targets",
+    "href": "resources.html#targets",
+    "title": "Resources",
+    "section": "",
+    "text": "The {targets} R package user manual, by Will Landau. The walkthrough goes start to finish, and the debugging chapter is excellent.\ngentletargets, the twelve-hour course this workshop is compressed from. It goes further into debugging, branching, {crew} for running targets in parallel, and {geotargets}.",
+    "crumbs": [
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#templates-and-examples",
+    "href": "resources.html#templates-and-examples",
+    "title": "Resources",
+    "section": "Templates and examples",
+    "text": "Templates and examples\n\ncitywalk, the finished branch: the pipeline from this workshop. Its README lists the commands, and the steps are its commit history.\ntemplate-targets: a small working pipeline on airquality, with a README on running, loading, reading and debugging.\ndemo-targets-branch-air: branching over model formulas.\ntoads-geotargets: a pipeline with rasters and vectors, using {geotargets}.",
+    "crumbs": [
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#writing-functions-and-debugging-them",
+    "href": "resources.html#writing-functions-and-debugging-them",
+    "title": "Resources",
+    "section": "Writing functions, and debugging them",
+    "text": "Writing functions, and debugging them\nFrom Introduction to Functions and Debugging:\n\nDon’t re-read yourself: writing code you don’t have to read twice, and turning copied code into a function.\nAnatomy of a function: the parts of a function, arguments and defaults, and writing functions that use {dplyr} and {ggplot2}.\nOutside-in, inside-out: two ways to write a function. Write the function as if it already exists, then define it. Or start from code you know works.\nLooking inside a function: browser() and debugonce(), and finding a wrong answer that arrives with no message at all.\nAdvanced debugging: reading an error message, and what to do when R stops and tells you something.",
+    "crumbs": [
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#organising-projects",
+    "href": "resources.html#organising-projects",
+    "title": "Resources",
+    "section": "Organising projects",
+    "text": "Organising projects\n\nR Best Practices: project organisation, file paths, naming, and style. Its writing functions chapter is a shorter version of the above.",
+    "crumbs": [
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#the-data",
+    "href": "resources.html#the-data",
+    "title": "Resources",
+    "section": "The data",
+    "text": "The data\nThe City of Melbourne’s Pedestrian Counting System and sensor locations, licensed under CC BY 4.0.",
+    "crumbs": [
+      "Resources"
     ]
   }
 ]
