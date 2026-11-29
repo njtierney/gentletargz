@@ -56,6 +56,19 @@ usethis::use_course(
 )
 ```
 
+::: {.callout-tip title="Or, with git" collapse="true"}
+
+If you cloned `citywalk`, put your changes away, then switch to the checkpoint:
+
+```bash
+git stash --include-untracked
+git switch checkpoint-3
+```
+
+Your changes stay in the stash, and `git stash list` shows them.
+
+:::
+
 :::
 
 ## Add a report with `tar_quarto()` {#sec-gz-quarto}
@@ -254,6 +267,30 @@ Carry on from your own project. If you're behind, start from **checkpoint-3** an
 3. Add a heading, and a chunk that prints `gg_hourly`.
 4. Run `tar_outdated()`. What's stale?
 5. Run `tar_make()`, and open `docs/report.html`.
+
+::: {.callout-tip title="Starting code" collapse="true"}
+
+This is all of `docs/report.qmd`, with blanks (`___`) to fill in.
+
+```{r}
+#| label: report-hourly-starting
+#| echo: false
+#| results: asis
+# The finished report, with the hourly parts blanked out. Each line must be
+# found exactly once, so a change in citywalk stops the render
+blank_line <- function(lines, old, new) {
+  stopifnot(sum(lines == old) == 1)
+  lines[lines == old] <- new
+  lines
+}
+report_starting <- citywalk_lines("checkpoint-4", "docs/report.qmd") |>
+  blank_line("    gg_hourly", "    ___") |>
+  blank_line("## Hourly", "## ___") |>
+  blank_line("gg_hourly", "___")
+show_file(report_starting, "docs/report.qmd")
+```
+
+:::
 
 ::: {.callout-tip title="Answer" collapse="true"}
 

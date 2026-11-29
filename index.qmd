@@ -16,6 +16,11 @@ My goals in this course, `gentletargz`, are:
 2. For you to be able to start using {targets} after about 45 minutes
 3. For you to feel more confident writing functions
 
+You can find the course materials at:
+
+* [gentle-targz.njtierney.com](https://gentle-targz.njtierney.com/)
+* [github.com/njtierney/gentletargz](https://github.com/njtierney/gentletargz)
+
 ## Why the name `gentletargz`?
 
 This course is a compressed (and gentler) introduction to targets, based upon a longer course I wrote, ["Introduction to targets and geotargets"](https://gentle-targets.njtierney.com/).

@@ -16,7 +16,7 @@ n_sensors <- length(unique(
 
 This course starts with a bit of a scenario - you are asked:
 
-> When are Melbourne city pedestrians most busy?
+> When is Melbourne city most busy?
 
 And you are sent a directory containing:
 
@@ -25,13 +25,13 @@ And you are sent a directory containing:
 
 The City of Melbourne has sensors around the city that count the people walking past, every hour.
 
-Even cooler, they publish this data for the public! This is in the [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/), and the sensor names in [Pedestrian Counting System - Sensor Locations](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/). Both are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+They publish this data for the public! This is in the [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/), and the sensor names in [Pedestrian Counting System - Sensor Locations](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/).
 
-We use `r n_sensors` sensors in the city centre, from September to November 2026.
+We will use `r n_sensors` sensors in the city centre, from September to November 2026.
 
 Then, more data arrives, and you run it again, but you're no longer sure which of your outputs are current. So you run it all again.
 
-In this chapter we look at where we're going, then at the script and the data we start from.
+In this chapter we will take a look at the bigger picture of where we are headed with this, then we will look at the script and the data we start from.
 
 ::: {.overview}
 
@@ -129,7 +129,7 @@ tar_read(gg_daily_box)
 
 `r busiest` is the busiest.
 
-`r nrow(weekend_busier)` of the `r nrow(day_types)` sensors are busier at weekends. `r knitr::combine_words(weekday_busier$sensor)` are the other way round, with weekdays `r knitr::combine_words(weekday_busier$times)` times as busy.
+More sensors are busier at weekends, with `r knitr::combine_words(weekday_busier$sensor)` being busier on weekdays.
 
 ```{r}
 #| label: fig-gz-hourly
@@ -142,7 +142,7 @@ tar_read(gg_hourly)
 
 So **when** is the city busiest? It depends **where**.
 
-Spencer St, by Southern Cross station, has commuters, so this follows two sharp peaks on weekdays, at `r am_pm(spencer_am$hour)`, then at `r am_pm(spencer_pm$hour)`.
+Spencer St, by Southern Cross station, has commuters, so this follows two sharp peaks on weekdays.
 
 Bourke Street Mall peaks in the middle of the afternoon on weekends.
 
@@ -163,6 +163,18 @@ use_citywalk("main")
 ```r
 usethis::use_course("njtierney/citywalk")
 ```
+
+::: {.callout-tip title="Or, with git" collapse="true"}
+
+If you'd rather use git, clone it instead, then open `citywalk.Rproj`:
+
+```bash
+git clone https://github.com/njtierney/citywalk.git
+```
+
+Then each chapter's catch-up box also shows how to switch to its checkpoint with git.
+
+:::
 
 :::
 
@@ -313,6 +325,8 @@ It's cheap to run this script again, sure. But it could be an expensive decision
 
 We're working with small data here, to make things a bit easier to run. But imagine now then, what would happen if this analysis took a few minutes, or a few hours to run? 
 
+And what about if you come back to this analysis in a day, a week, a month, a year? How do you know it is current?
+
 We're going to talk about how we use pipelines to track what depends on what, and also avoid rerunning expensive operations.
 
 ## Summary {.unnumbered}
@@ -321,4 +335,4 @@ We're going to talk about how we use pipelines to track what depends on what, an
 2. **`citywalk` starts as a script and the data:** `explore.R`, and the monthly counts in `data-raw/`.
 3. **One row is one sensor, for one hour, on one day.** A missing hour is a missing row, not an `NA`, so count the hours.
 4. **`read_csv()` reads several files at once,** so adding October is a small change to the script.
-5. **A script can't tell you which outputs are current.** When more data arrives, you work out what to run again yourself, or run it all again.
+5. **A script can not (usually) tell you which outputs are current.** When more data arrives, you work out what to run again yourself, or run it all again.

@@ -76,6 +76,25 @@ Pick an analysis of your own with more than one step. On paper, or in an empty `
 3. Draw the arrows. Which step has the most below it?
 4. Which step would you least like to run again?
 
+::: {.callout-tip title="Starting code" collapse="true"}
+
+An empty pipeline, with blanks (`___`) for your names, functions and files. Add a line for each step. The Templates page (@sec-gz-templates) has a fuller version, with `packages.R` and `R/functions.R` as well.
+
+```{.r filename="_targets.R"}
+source("packages.R")
+tar_source("R")
+
+tar_assign({
+  ___ <- "data-raw/___" |> tar_file()
+
+  ___ <- ___(___) |> tar_target()
+
+  ___ <- ___(___) |> tar_target()
+})
+```
+
+:::
+
 :::
 
 - At home: copy `citywalk`'s `finished` branch, or [template-targets](https://github.com/njtierney/template-targets), and replace the example with your steps

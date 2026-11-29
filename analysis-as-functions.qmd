@@ -54,6 +54,19 @@ n_explore <- length(project_lines("explore.R"))
 usethis::use_course("njtierney/citywalk")
 ```
 
+::: {.callout-tip title="Or, with git" collapse="true"}
+
+If you cloned `citywalk`, put your changes away, then switch back to `main`:
+
+```bash
+git stash --include-untracked
+git switch main
+```
+
+Your changes stay in the stash, and `git stash list` shows them.
+
+:::
+
 :::
 
 ## Expressing your analysis with functions {#sec-gz-final-functions}
@@ -95,16 +108,17 @@ You don't need to call them `packages.R` or `functions.R` or `analysis.R` - I th
 OK, but why should we go to all the trouble of writing out functions like this?
 
 - **It's shorter.** `analysis.R` is `r n_analysis` lines. `explore.R` is `r n_explore`.
-- **It is expressive! It says what you mean.** `daily_counts(pedestrian_counts)` tells you what that step is for. 
+- **It is expressive! It says what you mean.** `daily_counts(pedestrian_counts)` 
 - **You write it once, and use it again.** When the data changes, or you want the same plot for one month, you use the same function again. There's no code to copy.
 
 ::: {.callout-note title="Your Turn: what does analysis.R do?"}
 
 In pairs, without opening `R/functions.R`:
 
-1. What does each line of `analysis.R` do?
-2. Which section of `explore.R` did each one come from?
+1. What does each line of `analysis.R` (above) do?
+2. Which section of `explore.R` did each one/function come from?
 3. What can't you tell from `analysis.R`?
+4. Did we miss anything from `explore.R`?
 
 :::
 
@@ -117,7 +131,7 @@ In pairs:
 
 :::
 
-::: {.callout-tip title="Going deeper: write the functions you wish you had" collapse="true"}
+::: {.callout-tip title="Going deeper: writing function-first" collapse="true"}
 
 Here we write the functions first, from `explore.R`, and then use them in `analysis.R`.
 
@@ -350,14 +364,14 @@ The code that orders the sensors comes along into the function, so the busiest s
 #| code: !expr project_function("plot_daily_counts_box")
 ```
 
-I like to have a bit of a naming convention with my functions, where I can. Plots are a good one here - I like to name my plotting functions start with `plot_`, and then the objects they create start with `gg_`. This way, a plot doesn't have the same name as the function:
-
 ```{r}
 #| label: plot-call
 #| filename: analysis.R
 #| eval: false
 #| code: !expr grep("plot_daily_counts_box(", project_lines("analysis.R"), fixed = TRUE, value = TRUE)
 ```
+
+I like to have a bit of a naming convention with my functions, where I can. Plots are a good one here - I like to name my plotting functions start with `plot_`, and then the objects they create start with `gg_`. This way, a plot doesn't have the same name as the function.
 
 ```{r}
 #| label: fig-gz-daily-box-oct
@@ -400,7 +414,72 @@ Carry on from your own project. If you're behind, copy the functions above into 
 
 ::: {.callout-tip title="Starting code" collapse="true"}
 
-```r
+This is all of `R/functions.R`, with blanks (`___`) to fill in, if you'd like a template for the whole file. The first three are the functions from the Our Turns, so you can copy from above.
+
+```{.r filename="R/functions.R"}
+# One row per sensor per hour, named for the place the sensor is, and marked
+# as a weekday or a weekend
+tidy_counts <- function(pedestrian_counts_raw, sensors) {
+  sensor_names <- sensors |>
+    select(___, ___) |>
+    rename(sensor = ___)
+
+  pedestrian_counts <- pedestrian_counts_raw |>
+    rename(
+      date = ___,
+      hour = ___,
+      count = ___
+    ) |>
+    left_join(___, by = "location_id") |>
+    mutate(
+      # With the week starting on Monday, days 6 and 7 are Saturday and Sunday
+      day_type = if_else(
+        wday(date, week_start = 1) %in% c(6, 7),
+        "weekend",
+        "weekday"
+      )
+    ) |>
+    select(sensor, date, day_type, hour, count)
+
+  ___
+}
+
+# The total count at each sensor on each day
+daily_counts <- function(pedestrian_counts) {
+  pedestrian_counts |>
+    group_by(___, ___, ___) |>
+    summarise(count = ___(count)) |>
+    ungroup()
+}
+
+# The spread of daily counts at each sensor, busiest sensor at the top
+plot_daily_counts_box <- function(pedestrian_counts_daily) {
+  # relevel the order of sensors by mean count
+  sensor_order <- pedestrian_counts_daily |>
+    group_by(sensor, day_type) |>
+    summarise(mean_count = mean(count)) |>
+    ungroup() |>
+    mutate(
+      sensor = fct_infreq(sensor, w = ___)
+    )
+
+  pedestrian_counts_daily_ordered <- pedestrian_counts_daily |>
+    mutate(
+      sensor = factor(sensor, levels = rev(levels(sensor_order$sensor)))
+    )
+
+  ggplot(
+    ___,
+    aes(x = count, y = sensor, fill = day_type)
+  ) +
+    geom_boxplot() +
+    scale_x_continuous(
+      labels = label_number()
+    )
+}
+
+# The average count in each hour of the day, at each sensor, on weekdays and
+# on weekends
 mean_hourly_counts <- function(pedestrian_counts) {
   pedestrian_counts |>
     group_by(___, ___, ___) |>
@@ -408,6 +487,7 @@ mean_hourly_counts <- function(pedestrian_counts) {
     ungroup()
 }
 
+# The average count in each hour of the day at each sensor
 plot_mean_hourly_counts <- function(___) {
   ggplot(
     ___,

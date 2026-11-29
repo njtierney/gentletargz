@@ -63,6 +63,19 @@ usethis::use_course(
 )
 ```
 
+::: {.callout-tip title="Or, with git" collapse="true"}
+
+If you cloned `citywalk`, put your changes away, then switch to the checkpoint:
+
+```bash
+git stash --include-untracked
+git switch checkpoint-4
+```
+
+Your changes stay in the stash, and `git stash list` shows them.
+
+:::
+
 :::
 
 ## A target fails {#sec-gz-fails}
@@ -197,6 +210,34 @@ Start from your own project, or from **checkpoint-4**. Run `tar_make()`, so ever
 5. Step through `daily_counts()` with `debugonce()`. Where does `day_type` go?
 6. Put `day_type` back, and run `tar_make()` again.
 7. Now break something else. In `plot_mean_hourly_counts()`, change `geom_line()` to `geom_lin()`, and save. Run `tar_make()`, then `tar_errored()`, `tar_outdated()` and `tar_visnetwork()`. What does each one tell you? Then fix it, and run `tar_make()`.
+
+::: {.callout-tip title="Starting code" collapse="true"}
+
+The commands for each step, with blanks (`___`) to fill in.
+
+```r
+# 2. and 3. Run the pipeline, then find the target that failed
+tar_make()
+tar_errored()
+
+# 4. Load what it was given, and your functions, then run its code yourself
+tar_load(___)
+tar_source()
+plot_daily_counts_box(___)
+
+# 5. Step through the function that made what it was given
+tar_load(___)
+debugonce(___)
+daily_counts(___)
+
+# 7. After breaking the plot
+tar_make()
+tar_errored()
+tar_outdated()
+tar_visnetwork()
+```
+
+:::
 
 ::: {.callout-tip title="Answer to step 7" collapse="true"}
 

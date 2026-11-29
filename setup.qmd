@@ -14,10 +14,10 @@ We download the code together at the start of the workshop, in @sec-gz-project.
 You need R 4.4.0 or later, from <https://cran.r-project.org/>. 
 You also need an editor. I recommend either
 
-* [RStudio](https://posit.co/download/rstudio-desktop/) or
+* [RStudio](https://docs.posit.co/ide/user/download.html) or
 * [Positron](https://positron.posit.co/)
 
-Both come with [Quarto](https://quarto.org), which renders the report at the end of the pipeline. If you use something else, install Quarto as well.
+Both come with [Quarto](https://quarto.org), which renders the report at the end of the pipeline. If you are using an editor that isn't RStudio or Positron, make sure Quarto is installed.
 
 I still mostly use RStudio, and so the course is mostly designed around that, but Positron is a great code editor and there aren't any downsides.
 
@@ -86,13 +86,17 @@ This should return all `TRUE`, and a version number.
 
 ## How we will work
 
-During the course, I will be presenting content and live-coding. We will take it in turns: my turn, our turn, then your turn.
+During the course, I will be presenting content and live-coding. We will take it in turns: 
 
-In an Our Turn, I type and you type along with me, so your project keeps up with mine. If you fall behind, copy the code from the book.
+* my turn
+* our turn
+* your turn
+
+In an **Our Turn**, I type and you type along with me, so your project keeps up with mine. If you fall behind, copy the code from the book - which I will be posting throughout the book.
 
 Each exercise will start from a **checkpoint**, which is a copy of the code at that point in the workshop.
 
-If you fall behind, or your code is in a state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:
+If you fall behind, or your code is in a (perhaps unstable) state, you can pick up from the checkpoint and carry on - for example, going from checkpoint 2, you would run:
 
 ```r
 usethis::use_course(
@@ -100,15 +104,24 @@ usethis::use_course(
 )
 ```
 
+Or if you are proficient in git, and cloned `citywalk` in @sec-gz-project:
+
+```bash
+git stash --include-untracked
+git switch checkpoint-2
+```
+
+`git stash` puts your changes away first. Without it, the switch fails if you've changed any of the files.
+
 These checkpoints will be provided at the relevant part in the book.
 
 ### Introductions
 
-But first, I'd like you to have some time to do some introductions with the people around you. If you're here in person, that is. 
+First, I'd like you to have some time to do some introductions with the people around you.
 
 > The people around you are often the most helpful in your course
 
-So if you're comfortable with this, take a moment to turn to the people adjacent to you, and:
+Take a moment to turn to the people adjacent to you, and:
 
 * introduce yourself
 * where you've come from
@@ -118,21 +131,65 @@ So if you're comfortable with this, take a moment to turn to the people adjacent
 For example:
 
 > My name is Nick Tierney
+>
 > I have come from nipaluna, Lutruwita (Hobart, Tasmania)
+>
 > I am a statistical consultant and research software engineer
+>
 > I hiked from Mexico to Canada in 2023
 
-Your turn!
+Your turn:
+
+* introduce yourself
+* where you've come from
+* what you do for work, and 
+* one factoid about you
 
 ### Callouts
 
-- **✏️ Your Turn**: something for you to do.
-- **⏩ Catch up**: the checkpoint a chapter starts from.
-- **👥 Our Turn**: I type, and you type along with me.
-- **🎬 Demo**: I show you something live, and you watch.
-- **🔎 Going deeper**: An (optional) extra detail.
-- **⚠️ Watch out**: a common trip point.
-- **🚨**: something that might be more annoying than tripping.
+You'll see these boxes throughout the book.
+
+::: {.callout-note title="Your Turn"}
+
+Something for you to do.
+
+:::
+
+::: {.catch-up}
+
+**Catch up:** the checkpoint a chapter starts from.
+
+:::
+
+::: {.our-turn}
+
+**Our Turn:** I type, and you type along with me.
+
+:::
+
+::: {.demo}
+
+**Demo:** I show you something live, and you watch.
+
+:::
+
+::: {.callout-tip title="Going deeper: an (optional) extra detail" collapse="true"}
+
+These start closed. Click the title to open one, like this.
+
+:::
+
+::: {.callout-warning title="Watch out"}
+
+A common trip point.
+
+:::
+
+::: {.callout-important title="This will bite you"}
+
+Something that might be more annoying than tripping.
+
+:::
 
 ### Key course links
 

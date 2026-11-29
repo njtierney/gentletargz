@@ -54,6 +54,19 @@ usethis::use_course(
 )
 ```
 
+::: {.callout-tip title="Or, with git" collapse="true"}
+
+If you cloned `citywalk`, put your changes away, then switch to the checkpoint:
+
+```bash
+git stash --include-untracked
+git switch checkpoint-1
+```
+
+Your changes stay in the stash, and `git stash list` shows them.
+
+:::
+
 :::
 
 ## Writing the pipeline in `_targets.R` {#sec-gz-targets-r}
@@ -389,7 +402,9 @@ tar_load(starts_with("pedestrian_counts"))
 
 I mostly use `tar_load()`.
 
-In RStudio, the Addins menu has "Load target at cursor". Bind it to a keyboard shortcut, and loading a target is one keypress.
+In RStudio, the Addins menu has "Load target at cursor". Bind it to a keyboard shortcut, and loading a target is much faster. I like to use: `Cmd+Shift+Opt/Alt+E`.
+
+I think keyboard shortcuts are a way to massively improve the fluency of your coding - I write about this in more detail in the [Keyboard Shortcuts chapter ](https://qmd4sci.njtierney.com/keyboard-shortcuts.html) of my book, [Quarto for Scientists](https://qmd4sci.njtierney.com/).
 
 ::: {.callout-note title="Your Turn: load a target with a shortcut"}
 
@@ -421,11 +436,47 @@ Carry on from your own project. If you're behind, start from **checkpoint-1** an
 
 ::: {.callout-tip title="Starting code" collapse="true"}
 
-```r
-pedestrian_counts_hourly <- mean_hourly_counts(___) |>
-  tar_target()
+This is all of `_targets.R`, with blanks (`___`) to fill in, if you'd like a template for the whole file. The read section, `pedestrian_counts` and `pedestrian_counts_daily` are from the Our Turns, so you can copy from above.
 
-gg_hourly <- plot_mean_hourly_counts(___) |> tar_target()
+```{.r filename="_targets.R"}
+# When is the city busiest?
+
+# ---- setup ----
+source("packages.R")
+tar_source("R")
+
+tar_assign({
+  # ---- read ----
+  # Paths relative to the project root, not here()
+  pedestrian_counts_paths <- c(
+    "data-raw/pedestrian-counts-2026-09.csv",
+    "data-raw/pedestrian-counts-2026-10.csv"
+  ) |>
+    tar_file()
+
+  sensors_path <- "data-raw/sensor-locations.csv" |> tar_file()
+
+  pedestrian_counts_raw <- read_csv(___) |>
+    clean_names() |>
+    tar_target()
+
+  sensors <- read_csv(___) |> clean_names() |> tar_target()
+
+  # ---- tidy ----
+  pedestrian_counts <- tidy_counts(___, ___) |>
+    tar_target()
+
+  pedestrian_counts_daily <- daily_counts(___) |> tar_target()
+
+  pedestrian_counts_hourly <- mean_hourly_counts(___) |>
+    tar_target()
+
+  # ---- plots ----
+  # plots using `+` must go inside tar_target(), or be functions
+  gg_daily_box <- plot_daily_counts_box(___) |> tar_target()
+
+  gg_hourly <- plot_mean_hourly_counts(___) |> tar_target()
+})
 ```
 
 :::

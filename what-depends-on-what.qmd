@@ -60,6 +60,19 @@ usethis::use_course(
 )
 ```
 
+::: {.callout-tip title="Or, with git" collapse="true"}
+
+If you cloned `citywalk`, put your changes away, then switch to the checkpoint:
+
+```bash
+git stash --include-untracked
+git switch checkpoint-2
+```
+
+Your changes stay in the stash, and `git stash list` shows them.
+
+:::
+
 :::
 
 ## Seeing the pipeline {#sec-gz-visnetwork}
