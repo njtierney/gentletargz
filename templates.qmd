@@ -1,0 +1,82 @@
+# Templates {#sec-gz-templates .unnumbered}
+
+When you start a pipeline of your own, start from these. They're `citywalk`'s files with the pedestrians taken out: the same layout, with each step a commented example for you to change. Copy them from the [templates folder](https://github.com/njtierney/gentletargz/tree/main/_templates) on GitHub, or from this page.
+
+```{r}
+#| label: setup
+#| include: false
+source("_citywalk.R")
+template <- \(path) readLines(file.path("_templates", path))
+
+# The skeleton runs as it is: an empty pipeline, until you add a step
+skeleton <- file.path(tempfile(), "skeleton")
+dir.create(skeleton, recursive = TRUE)
+file.copy(
+  list.files("_templates", all.files = TRUE, full.names = TRUE, no.. = TRUE),
+  skeleton,
+  recursive = TRUE
+)
+withr::with_dir(skeleton, targets::tar_make(reporter = "silent"))
+```
+
+## The folders
+
+- `data-raw/`: your data, as it arrived. Nothing writes to it
+- `packages.R`: every `library()` line, in one place
+- `R/functions.R`: one function for each step
+- `_targets.R`: the pipeline
+- `docs/report.qmd`: a report that reads targets, and nothing else
+- `output/`: what the pipeline writes. You can delete it, and `tar_make()` makes it again
+
+## `packages.R`
+
+Add your packages in alphabetical order, with {conflicted} last.
+
+```{r}
+#| label: packages-r
+#| filename: packages.R
+#| eval: false
+#| code: !expr template("packages.R")
+```
+
+## `_targets.R`
+
+As it is, `tar_make()` runs, and tells you the pipeline is empty. Uncomment a step at a time, change it to suit your analysis, and run `tar_make()` again.
+
+```{r}
+#| label: targets-r
+#| filename: _targets.R
+#| eval: false
+#| code: !expr template("_targets.R")
+```
+
+## `R/functions.R`
+
+The `___` are yours to fill in. `write_csv_path()` is ready to use: a file target's value is its path, so the function that writes the file gives back the path.
+
+```{r}
+#| label: functions-r
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr template("R/functions.R")
+```
+
+## `docs/report.qmd`
+
+```{r}
+#| label: report-qmd
+#| echo: false
+#| results: asis
+show_file(template("docs/report.qmd"), "docs/report.qmd")
+```
+
+## `.gitignore`
+
+The store and `output/` are made by `tar_make()`, so they stay out of git:
+
+```{r}
+#| label: gitignore
+#| echo: false
+#| results: asis
+show_file(template(".gitignore"), ".gitignore", lang = "default")
+```

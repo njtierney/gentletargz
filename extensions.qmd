@@ -1,0 +1,81 @@
+# Extensions {#sec-gz-extensions}
+
+This is up to you! If you are here, we probably have some spare time! What else would you like to discuss?
+
+::: {.overview}
+
+## Overview {.unnumbered}
+
+**Duration** 15 minutes, of your choice
+
+**Questions**
+
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+
+- How do I run the same step repeatedly?
+- How do I work with spatial data in targets?
+- What would my own analysis look like as a pipeline?
+
+:::
+
+## Branching over models {#sec-gz-branching}
+
+- Five model formulas, one target each? Or one target that {targets} copies for each formula. That's **branching**
+- Example: [demo-targets-branch-air](https://github.com/njtierney/demo-targets-branch-air), on R's `airquality` data
+
+```r
+model_formula <- c(
+  "ozone ~ temp",
+  "ozone ~ temp + wind",
+  "ozone ~ temp + wind + solar_r",
+  "ozone ~ temp + wind + solar_r + month",
+  "ozone ~ temp + wind + solar_r + month + day"
+) |>
+  tar_target()
+
+air_fit <- fit_ozone(
+  data = air_may,
+  formula = model_formula
+) |>
+  tar_target(
+    pattern = map(model_formula),
+    iteration = "list"
+  )
+
+air_glance <- glance_model(air_fit, model_formula) |>
+  tar_target(pattern = map(air_fit, model_formula))
+```
+
+- `pattern = map(model_formula)` makes one branch per formula
+- `iteration = "list"` keeps the models in a list, because a model can't be stacked into a data frame
+- Add a sixth formula, and only the sixth model is fitted
+- If `group_by()` on one data frame does the job, use that instead. Branching is for steps that are slow, or that make something other than a data frame
+
+## Spatial data with {geotargets} {#sec-gz-geotargets}
+
+- {targets} saves each target to the store, and reads it back when something needs it
+- A {terra} `SpatRaster` holds a pointer to its data, not the data. Save it the usual way, and the pointer points at nothing
+- [{geotargets}](https://njtierney.github.io/geotargets/) saves {terra} objects as spatial files, and reads them back properly
+
+```r
+bioclim <- read_bioclim(bioclim_dir) |> tar_terra_rast()
+toad_points <- as_toad_points(toads_states) |> tar_terra_vect()
+```
+
+- `tar_terra_rast()` for rasters, `tar_terra_vect()` for vectors. Otherwise they work like `tar_target()`
+- Example: [toads-geotargets](https://github.com/njtierney/toads-geotargets), from cane toad records to a map of where toads could live
+
+## Bring your own analysis as a pipeline {#sec-gz-own}
+
+::: {.callout-note title="Your Turn: your analysis, as targets"}
+
+Pick an analysis of your own with more than one step. On paper, or in an empty `_targets.R`:
+
+1. Write each step as `name <- function_name(inputs) |> tar_target()`. Use the function names you wish you had, as in @sec-gz-final-functions.
+2. Which inputs are files? Make those `tar_file()`.
+3. Draw the arrows. Which step has the most below it?
+4. Which step would you least like to run again?
+
+:::
+
+- At home: copy `citywalk`'s `finished` branch, or [template-targets](https://github.com/njtierney/template-targets), and replace the example with your steps

@@ -1,0 +1,30 @@
+---
+title: "Your report"
+format:
+  html:
+    embed-resources: true
+---
+
+```{r}
+#| label: libraries
+library(here)
+source(here("packages.R"))
+```
+
+```{r}
+#| label: load-targets
+# Write target names out in full, so tar_quarto() can find them
+# tar_load(
+#   c(
+#     gg_summary
+#   ),
+#   store = here("_targets")
+# )
+```
+
+## Your first section
+
+```{r}
+#| label: summary-plot
+# gg_summary
+```

@@ -1,0 +1,33 @@
+# Resources {.unnumbered}
+
+Things to learn, and where to go next. 
+
+## {targets}
+
+- [The {targets} R package user manual](https://books.ropensci.org/targets/), by Will Landau. The [walkthrough](https://books.ropensci.org/targets/walkthrough.html) goes start to finish, and the [debugging chapter](https://books.ropensci.org/targets/debugging.html) is excellent.
+- [gentletargets](https://gentle-targets.njtierney.com), the twelve-hour course this workshop is compressed from. It goes further into debugging, branching, {crew} for running targets in parallel, and {geotargets}.
+
+## Templates and examples
+
+- [citywalk](https://github.com/njtierney/citywalk), the `finished` branch: the pipeline from this workshop. Its README lists the commands, and the steps are its commit history.
+- [template-targets](https://github.com/njtierney/template-targets): a small working pipeline on `airquality`, with a README on running, loading, reading and debugging.
+- [demo-targets-branch-air](https://github.com/njtierney/demo-targets-branch-air): branching over model formulas.
+- [toads-geotargets](https://github.com/njtierney/toads-geotargets): a pipeline with rasters and vectors, using {geotargets}.
+
+## Writing functions, and debugging them
+
+From [Introduction to Functions and Debugging](https://fun2debug.njtierney.com):
+
+- [Don't re-read yourself](https://fun2debug.njtierney.com/dont-re-read-yourself.html): writing code you don't have to read twice, and turning copied code into a function.
+- [Anatomy of a function](https://fun2debug.njtierney.com/anatomy-of-a-function.html): the parts of a function, arguments and defaults, and writing functions that use {dplyr} and {ggplot2}.
+- [Outside-in, inside-out](https://fun2debug.njtierney.com/outside-in-inside-out.html): two ways to write a function. Write the function as if it already exists, then define it. Or start from code you know works.
+- [Looking inside a function](https://fun2debug.njtierney.com/looking-inside-a-function.html): `browser()` and `debugonce()`, and finding a wrong answer that arrives with no message at all.
+- [Advanced debugging](https://fun2debug.njtierney.com/advanced-debugging.html): reading an error message, and what to do when R stops and tells you something.
+
+## Organising projects
+
+- [R Best Practices](https://r-best-practices.njtierney.com): project organisation, file paths, naming, and style. Its [writing functions](https://r-best-practices.njtierney.com/writing-functions.html) chapter is a shorter version of the above.
+
+## The data
+
+The City of Melbourne's [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/) and [sensor locations](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
