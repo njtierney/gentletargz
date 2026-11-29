@@ -1,0 +1,254 @@
+# Debugging a failed target {#sec-gz-debugging}
+
+Sooner or later, a target will fail. You need to know how to debug them - which is essentially the same way you debug functions: Load the dependencies, and run the code inside the function.
+
+::: {.overview}
+
+## Overview {.unnumbered}
+
+**Duration** 25 minutes
+
+**Questions**
+
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+
+- Which target failed, and why?
+- How do I run a target's code myself?
+- Where do I go from here?
+
+**Objectives**
+
+By the end of this chapter, you can:
+
+- find a failed target from the error and `tar_errored()`
+- load a target's inputs, and step through its code with `debugonce()`
+
+**What you need**
+
+- Your `citywalk` pipeline from @sec-gz-report
+
+:::
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+
+# Each chunk runs in a copy of citywalk, so the code and output here are what
+# you get. use_citywalk() starts a fresh copy, and update_citywalk() makes the
+# changes in one of its step commits
+source("_citywalk.R")
+use_citywalk("checkpoint-4")
+```
+
+```{r}
+#| label: checkpoint-4
+#| include: false
+source("packages.R")
+tar_make()
+edit_project(
+  "R/functions.R",
+  old = "    group_by(sensor, date, day_type) |>",
+  new = "    group_by(sensor, date) |>"
+)
+```
+
+::: {.catch-up}
+
+**Catch up:** start from **checkpoint-4**, and run `tar_make()`:
+
+```r
+usethis::use_course(
+  "https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-4.zip"
+)
+```
+
+:::
+
+## A target fails {#sec-gz-fails}
+
+::: {.demo}
+
+**Demo:** break `daily_counts()`, run `tar_make()`, and find what went wrong. Watch for now: you do the same in the Your Turn at the end.
+
+:::
+
+Somebody tidies up `daily_counts()`. A day only has one day type, they say, so why group by it? Group by sensor and date:
+
+```{r}
+#| label: daily-counts-broken
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("daily_counts")
+```
+
+Run `tar_make()`:
+
+```{r}
+#| label: make-error
+#| error: true
+tar_make()
+```
+
+Read the error first. It names the target that failed, and says why. `tar_errored()` lists the failed targets too:
+
+```{r}
+#| label: errored
+tar_errored()
+```
+
+So `gg_daily_box` wanted a `day_type` column, and didn't get one.
+
+## Running the code yourself {#sec-gz-run-it}
+
+`gg_daily_box` is `plot_daily_counts_box(pedestrian_counts_daily)`. So load what it was given, load your functions with `tar_source()`, and run it yourself:
+
+```{r}
+#| label: run-it-yourself
+#| error: true
+tar_load(pedestrian_counts_daily)
+tar_source()
+plot_daily_counts_box(pedestrian_counts_daily)
+```
+
+The same error, and now it's in your R session, where you can look around:
+
+```{r}
+#| label: names-daily
+names(pedestrian_counts_daily)
+```
+
+`day_type` is gone. `daily_counts()` makes `pedestrian_counts_daily`, so step through that one. `debugonce()` pauses a function the next time it runs:
+
+```{r}
+#| label: debugonce
+#| eval: false
+tar_load(pedestrian_counts)
+debugonce(daily_counts)
+daily_counts(pedestrian_counts)
+```
+
+You're now inside `daily_counts()`, at a `Browse[1]>` prompt, with `pedestrian_counts` there to look at.
+
+The body is one pipe, so `n` runs all of it at once. Instead, run the pipe a piece at a time. Highlight it up to `group_by()` and run it, then up to `summarise()`:
+
+```{r}
+#| label: pipe-pieces
+tar_load(pedestrian_counts)
+
+pedestrian_counts |>
+  group_by(sensor, date) |>
+  summarise(
+    count = sum(count),
+    hours = n()
+  )
+```
+
+`summarise()` keeps only columns you grouped by and the ones you make. This means `day_type` went into `daily_counts()`, and didn't come out. 
+
+Type `help` at the `Browse[1]>` prompt to list what you can do. `n` runs the next line, `c` carries on to the end of the function, and `Q` leaves.
+
+This might be different from how you usually fix code. If you mostly read the code, or run the whole script again, stepping inside a function takes some getting used to. But it shows you what your code actually does, one line at a time, in a pipeline or not. And it gets easier with practice, which is what the Your Turn at the end of this chapter is for.
+
+`browser()` does the same from inside your code. Put `browser()` on the first line of the function, save, and run the function. Take it out when you're done.
+
+The targets manual has a chapter on [debugging pipelines](https://books.ropensci.org/targets/debugging.html), including how to pause the pipeline itself.
+
+::: {.callout-tip title="Going deeper: workspaces" collapse="true"}
+
+When a target fails, {targets} saves a **workspace**: everything that target was given, at the moment it failed. `tar_workspace()` loads it, with your packages and functions:
+
+```{r}
+#| label: workspace
+tar_workspace(gg_daily_box)
+names(pedestrian_counts_daily)
+```
+
+That's `tar_load()` and `tar_source()` in one step. It's handy when you can't easily tell what a target was given.
+
+Workspaces stay until you clear them, with `tar_destroy(destroy = "workspaces")`.
+
+:::
+
+Put `day_type` back in `group_by()`, and run `tar_make()`.
+
+```{r}
+#| label: fix
+#| include: false
+update_citywalk("checkpoint-4")
+tar_make()
+```
+
+::: {.callout-tip title="Going deeper: more for when it breaks" collapse="true"}
+
+- `tar_meta(fields = error, complete_only = TRUE)` lists the error for each failed target
+- **When nothing runs at all,** the error is in `_targets.R` itself, like the `+` error in @sec-gz-rest. `tar_manifest()` gives you the same error without running anything
+
+:::
+
+::: {.callout-note title="Your Turn: find it, and fix it"}
+
+Start from your own project, or from **checkpoint-4**. Run `tar_make()`, so everything is up to date.
+
+1. In `R/functions.R`, take `day_type` out of `group_by()` in `daily_counts()`, and save.
+2. Run `tar_make()`. **You should get an error.**
+3. Find the failed target with `tar_errored()`.
+4. Load what it was given with `tar_load()`, and your functions with `tar_source()`. Run its code yourself.
+5. Step through `daily_counts()` with `debugonce()`. Where does `day_type` go?
+6. Put `day_type` back, and run `tar_make()` again.
+7. Now break something else. In `plot_mean_hourly_counts()`, change `geom_line()` to `geom_lin()`, and save. Run `tar_make()`, then `tar_errored()`, `tar_outdated()` and `tar_visnetwork()`. What does each one tell you? Then fix it, and run `tar_make()`.
+
+::: {.callout-tip title="Answer to step 7" collapse="true"}
+
+Only open this if you have actually had a go.
+
+```{r}
+#| label: break-plot
+#| include: false
+edit_project("R/functions.R", old = "    geom_line() +", new = "    geom_lin() +")
+```
+
+```{r}
+#| label: make-plot-error
+#| error: true
+tar_make()
+```
+
+```{r}
+#| label: plot-errored
+tar_errored()
+tar_outdated()
+```
+
+```{r}
+#| label: visnetwork-errored
+#| echo: false
+quietly(tar_visnetwork())
+```
+
+`tar_make()` stops at `gg_hourly`, and the error says why: there's no `geom_lin()`. `tar_errored()` names the target that failed.
+
+`tar_outdated()` lists `gg_hourly`, and `report`, because the report loads `gg_hourly`. Both run next time. In the graph, `gg_hourly` is errored, and `report` is outdated. Everything else is still up to date, so `tar_make()` doesn't run it again once you've fixed the typo.
+
+```{r}
+#| label: fix-plot
+#| include: false
+update_citywalk("checkpoint-4")
+tar_make()
+```
+
+:::
+
+:::
+
+## Next steps {#sec-gz-next}
+
+With the time left, we'll pick from the [extensions](extensions.qmd): branching, spatial data with {geotargets}, or your own analysis.
+
+To start your own pipeline, the [templates](templates.qmd) page has `citywalk`'s files, ready to copy. [template-targets](https://github.com/njtierney/template-targets) is another small one to start from.
+
+## Summary {.unnumbered}
+
+1. **Read the error first.** It names the target that failed.
+2. **Run the code yourself.** Load what the target was given with `tar_load()`, and your functions with `tar_source()`.
+3. **Step inside a function** with `debugonce()` or `browser()`.

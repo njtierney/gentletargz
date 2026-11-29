@@ -1,0 +1,283 @@
+# What depends on what {#sec-gz-graph}
+
+We have a pipeline! What happens if we change it?
+
+In this chapter we get more data - November. We find the days with hours missing, and {targets} tells us what to run again each time.
+
+::: {.overview}
+
+## Overview {.unnumbered}
+
+**Duration** 25 minutes
+
+**Questions**
+
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+
+- How do I see what depends on what?
+- What runs again when the data changes?
+- What runs again when a function changes?
+
+**Objectives**
+
+By the end of this chapter, you can:
+
+- Draw the pipeline with `tar_visnetwork()`
+- Find what a change makes stale with `tar_outdated()`
+
+**What you need**
+
+- Your `citywalk` pipeline from @sec-gz-pipeline
+
+:::
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+
+# Each chunk runs in a copy of citywalk, so the code and output here are what
+# you get. use_citywalk() starts a fresh copy, and update_citywalk() makes the
+# changes in one of its step commits
+source("_citywalk.R")
+use_citywalk("checkpoint-2")
+```
+
+```{r}
+#| label: checkpoint-2
+#| include: false
+source("packages.R")
+tar_make()
+```
+
+::: {.catch-up}
+
+**Catch up:** start from **checkpoint-2**, and run `tar_make()`:
+
+```r
+usethis::use_course(
+  "https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-2.zip"
+)
+```
+
+:::
+
+## Seeing the pipeline {#sec-gz-visnetwork}
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* Run `tar_visnetwork()`
+* Add a comment to `mean_hourly_counts()`, and save
+* Run `tar_outdated()`
+
+:::
+
+```{r}
+#| label: visnetwork
+#| eval: false
+tar_visnetwork()
+```
+
+```{r}
+#| label: visnetwork-draw
+#| echo: false
+quietly(tar_visnetwork())
+```
+
+This draws your pipeline: every target, every function, and an arrow for each thing that depends on something else. Right after `tar_make()`, everything is up to date.
+
+When you change something, `tar_outdated()` lists the targets that are now stale, and in the graph they change colour. `tar_make()` then runs exactly those, and nothing else.
+
+Let's start small. Add a comment to `mean_hourly_counts()`, and save:
+
+```{r}
+#| label: add-comment
+#| include: false
+edit_project(
+  "R/functions.R",
+  old = "mean_hourly_counts <- function(pedestrian_counts) {",
+  new = c(
+    "mean_hourly_counts <- function(pedestrian_counts) {",
+    "  # the mean, not the median"
+  )
+)
+```
+
+```{r}
+#| label: show-comment
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("mean_hourly_counts")
+```
+
+```{r}
+#| label: outdated-comment
+tar_outdated()
+```
+
+Nothing is stale.
+
+{targets} is clever and won't mark a function as changing if you only add comments.
+
+## Adding November {#sec-gz-november}
+
+It's the end of November, and the City of Melbourne has published this month's counts. Add the file to `pedestrian_counts_paths`:
+
+```{r}
+#| label: november-paths
+#| filename: _targets.R
+#| eval: false
+#| code: !expr citywalk_target("finished^{/^November arrives}", "pedestrian_counts_paths")
+```
+
+```{r}
+#| label: november
+#| include: false
+update_citywalk("finished^{/^November arrives}")
+outdated_november <- tar_outdated()
+target_names <- tar_manifest()$name
+not_stale <- setdiff(target_names, outdated_november)
+```
+
+::: {.callout-note title="Your Turn: November arrives"}
+
+In pairs. Carry on from your own project, or start from **checkpoint-2**.
+
+1. Run `tar_outdated()` and `tar_visnetwork()`. Which targets are stale?
+2. Run `tar_make()`, so everything is up to date.
+3. In `_targets.R`, add `"data-raw/pedestrian-counts-2026-11.csv"` to `pedestrian_counts_paths`, as above, and save.
+4. Run `tar_outdated()` again. Which targets are stale?
+5. Run `tar_visnetwork()`. Why aren't the others stale?
+6. Run `tar_make()`, then look at the boxplot with `tar_read(gg_daily_box)`. What's new?
+
+::: {.callout-tip title="Answer" collapse="true"}
+
+Only open this if you have actually had a go.
+
+`r length(outdated_november)` of the `r length(target_names)` targets go stale. Only `r knitr::combine_words(md_code(not_stale))` don't, because they don't depend on the counts:
+
+```{r}
+#| label: outdated-november
+tar_outdated()
+```
+
+The further up the graph you change something, the more runs again below it.
+
+```{r}
+#| label: make-november
+#| include: false
+tar_make()
+```
+
+```{r}
+#| label: fig-gz-last-day
+#| fig-cap: "The spread of daily counts at each sensor, with November."
+#| fig-alt: "Boxplots of daily pedestrian counts at nine sensors, September to November 2026, one box for weekdays and one for weekends. Every sensor has a weekday outlier near zero, far to the left of its box."
+tar_read(gg_daily_box)
+```
+
+Every sensor has a new weekday, near zero. That's the last day. Here's Town Hall:
+
+```{r}
+#| label: town-hall
+tar_read(pedestrian_counts_daily) |>
+  filter(sensor == "Town Hall (West)") |>
+  slice_tail(n = 4)
+```
+
+Nobody left the city. The data was downloaded while the last day was still happening, so that day is only a few hours long.
+
+:::
+
+:::
+
+## Days with hours missing {#sec-gz-short-days}
+
+::: {.demo}
+
+**Demo:** count the hours in each day from `tar_read(pedestrian_counts)`, and find the short days.
+
+:::
+
+Which days are short? Count the hours in each day, the way `explore.R` did:
+
+```{r}
+#| label: short-days
+tar_read(pedestrian_counts) |>
+  count(sensor, date, name = "hours") |>
+  filter(hours < 24) |>
+  count(date, hours)
+```
+
+```{r}
+#| label: short-days-named
+#| include: false
+short_days <- tar_read(pedestrian_counts) |>
+  count(sensor, date, name = "hours") |>
+  filter(hours < 24)
+n_sensors <- n_distinct(tar_read(pedestrian_counts)$sensor)
+clocks_forward <- short_days |>
+  filter(hours == 23) |>
+  count(date) |>
+  filter(n == n_sensors) |>
+  pull(date)
+one_hour_short <- short_days |> filter(hours == 23, date != clocks_forward)
+last_day <- max(short_days$date)
+sensor_out <- short_days |> filter(hours < 23, date != last_day)
+day_month <- \(date) paste(as.integer(format(date, "%d")), format(date, "%B"))
+```
+
+Every sensor is short on `r day_month(last_day)`, the last day. And `r knitr::combine_words(unique(sensor_out$sensor))` is short on `r knitr::combine_words(day_month(sensor_out$date))`, when the sensor was out for part of the day.
+
+A fun one: on `r day_month(clocks_forward)`, every sensor has 23 hours. Daylight saving started that day, so there was no 2am. That's a real day, and it stays in. So do the `r nrow(one_hour_short)` other days that are one hour short, at one sensor each.
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* Change `daily_counts()`, as below, to count the hours in each day and drop any day with fewer than 23
+* Run `tar_outdated()`, then `tar_make()`
+
+:::
+
+So we fix `daily_counts()`. It counts the hours in each day as well, and drops any day with fewer than 23:
+
+```{r}
+#| label: drop-short-days
+#| include: false
+update_citywalk("finished^{/^Drop days with hours missing}")
+```
+
+```{r}
+#| label: daily-counts-fixed
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("daily_counts")
+```
+
+Check what's stale:
+
+```{r}
+#| label: outdated-fix
+tar_outdated()
+```
+
+`pedestrian_counts_hourly` isn't stale, because it comes from `pedestrian_counts`, not `pedestrian_counts_daily`. Find it in the graph, and you can see why.
+
+With the script, I'd have had to work out what to run again myself.
+
+```{r}
+#| label: make-fix
+#| include: false
+tar_make()
+```
+
+This is the `checkpoint-3` branch.
+
+## Summary {.unnumbered}
+
+1. **`tar_visnetwork()` draws what depends on what,** functions included.
+2. **`tar_outdated()` lists what a change makes stale.** You don't have to work it out: change something, and check.
+3. **The further up the graph you change something, the more runs again.**

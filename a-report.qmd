@@ -1,0 +1,302 @@
+# A report from the pipeline {#sec-gz-report}
+
+Let's add two different types of output into this pipeline: a report, and a CSV.
+
+::: {.overview}
+
+## Overview {.unnumbered}
+
+**Duration** 25 minutes
+
+**Questions**
+
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+- How do I write a report from a pipeline?
+- How do I write a file as a target?
+
+**Objectives**
+
+By the end of this chapter, you can:
+
+- render a report from the pipeline with `tar_quarto()`
+- write a file as a target, with a function that returns its path
+
+**What you need**
+
+- Your `citywalk` pipeline from @sec-gz-graph
+
+:::
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+
+# Each chunk runs in a copy of citywalk, so the code and output here are what
+# you get. use_citywalk() starts a fresh copy, and update_citywalk() makes the
+# changes in one of its step commits
+source("_citywalk.R")
+use_citywalk("checkpoint-3")
+```
+
+```{r}
+#| label: checkpoint-3
+#| include: false
+source("packages.R")
+tar_make()
+```
+
+::: {.catch-up}
+
+**Catch up:** start from **checkpoint-3**, and run `tar_make()`:
+
+```r
+usethis::use_course(
+  "https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-3.zip"
+)
+```
+
+:::
+
+## Add a report with `tar_quarto()` {#sec-gz-quarto}
+
+```{r}
+#| label: report-step
+#| include: false
+update_citywalk("finished^{/^A report that reads targets}")
+```
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* Make `docs/report.qmd`, as below
+* Add the `report` target to `_targets.R`, and run `tar_make(report)`
+
+:::
+
+We haven't got a report in our pipeline yet - it is easy enough to add one! I put my reports inside of `docs/`, e.g., `docs/report.qmd`:
+
+```{r}
+#| label: report-qmd
+#| echo: false
+#| results: asis
+show_file(project_lines("docs/report.qmd"), "docs/report.qmd")
+```
+
+Reports being rendered with targets benefits from a certain structure.
+
+Then the report is a target in `_targets.R`:
+
+```{r}
+#| label: report-target
+#| filename: _targets.R
+#| eval: false
+#| code: !expr citywalk_target("finished^{/^A report that reads targets}", "report")
+```
+
+Run just the report with `tar_make(report)`. It checks the targets the report loads, too:
+
+```{r}
+#| label: make-report
+tar_make(report)
+```
+
+Then `tar_visnetwork()`. There's an arrow into `report` from `gg_daily_box`, the target it loads:
+
+```{r}
+#| label: visnetwork-report
+#| echo: false
+quietly(tar_visnetwork())
+```
+
+`tar_quarto()` looks through the report for `tar_load()` and `tar_read()`, and that's how it knows what the report depends on.
+
+### How to render a quarto doc in targets
+
+::: {.demo}
+
+**Demo:** take `store = here("_targets")` out of the report, and click Render. Then put it back, and click Render again.
+
+:::
+
+You render the report with `tar_make()`. But without `store = here("_targets")`, clicking Render on the report fails:
+
+```{r}
+#| label: render-error
+#| echo: false
+#| error: true
+# The Render button runs the report from docs/. This is its tar_load(),
+# without `store`, run from there
+withr::with_dir("docs", tar_load(gg_daily_box))
+```
+
+The Render button runs the report from `docs/`, and there's no `_targets/` folder there.
+
+`tar_make()` runs it from the top of the project, so it works there.
+
+`here()` finds the top of the project from anywhere inside it. So `source(here("packages.R"))` finds the packages, and `store = here("_targets")` finds the store, whichever way you render.
+
+A report in a pipeline:
+
+- **loads its own packages,** because it renders in its own R session
+- **writes target names out in full** inside `tar_load()`, because that's what `tar_quarto()` looks for.
+- **only reads.** If the report needs a number, make it a target
+
+## Writing a file as a target {#sec-gz-file-target}
+
+Let's say we want to write out our daily counts as a CSV, so we can share this with others.
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* Add `pedestrian_counts_daily_csv` to `_targets.R`, as below, and run `tar_make()`. **You should get an error**
+* Make the `output/` folder, and run `tar_make()` again. **Another error**
+* Write `write_csv_path()`, use it in the target, and run `tar_make()`
+
+:::
+
+A file you write can also be a target, just the same as the data files coming in, so let's pipe `write_csv()` into `tar_file()`:
+
+```{r}
+#| label: csv-first-try
+#| eval: false
+pedestrian_counts_daily_csv <- pedestrian_counts_daily |>
+  write_csv("output/pedestrian-counts-daily.csv") |>
+  tar_file()
+```
+
+```{r}
+#| label: csv-first-try-add
+#| include: false
+add_to_targets(knitr::knit_code$get("csv-first-try"))
+```
+
+```{r}
+#| label: csv-no-folder
+#| error: true
+tar_make()
+```
+
+Ack. There's no `output/` folder to write into. 
+
+Let's make one, and try again:
+
+```{r}
+#| label: csv-not-a-path
+#| error: true
+dir_create("output")
+tar_make()
+```
+
+The file got written this time, but the target still failed. 
+
+This is because a file target's value has to be the _file's path_, and `write_csv()` gives back the data - not the path.
+
+So the target needs a function that does two things:
+
+1. writes the file, 
+2. returns the path. 
+
+Creating the folder can go in there, too. Note that we use `dir_create()` from {fs}, which won't add the directory if it already exists.
+
+```{r}
+#| label: csv-step
+#| include: false
+update_citywalk("finished^{/^Write the daily counts to CSV}")
+```
+
+```{r}
+#| label: write-csv-path
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("write_csv_path")
+```
+
+```{r}
+#| label: csv-target
+#| filename: _targets.R
+#| eval: false
+#| code: !expr citywalk_target("finished^{/^Write the daily counts to CSV}", "pedestrian_counts_daily_csv")
+```
+
+```{r}
+#| label: make-csv
+#| include: false
+tar_make()
+```
+
+Run `tar_make()`, and it works. Now delete the CSV, and it's stale:
+
+```{r}
+#| label: delete-csv
+file.remove("output/pedestrian-counts-daily.csv")
+tar_outdated()
+```
+
+`tar_make()` writes it again. And this CSV is always from the same run as everything else, which the script couldn't promise.
+
+```{r}
+#| label: make-csv-again
+#| include: false
+tar_make()
+```
+
+::: {.callout-note title="Your Turn: the hourly plot in the report"}
+
+Carry on from your own project. If you're behind, start from **checkpoint-3** and make the changes above.
+
+`gg_hourly` is already a target, so the report can show it too.
+
+1. Run `tar_make()`, so everything is up to date.
+2. In `docs/report.qmd`, add `gg_hourly` to the `tar_load()`.
+3. Add a heading, and a chunk that prints `gg_hourly`.
+4. Run `tar_outdated()`. What's stale?
+5. Run `tar_make()`, and open `docs/report.html`.
+
+::: {.callout-tip title="Answer" collapse="true"}
+
+Only open this if you have actually had a go.
+
+```{r}
+#| label: checkpoint-4
+#| include: false
+update_citywalk("checkpoint-4")
+```
+
+```{r}
+#| label: report-hourly-qmd
+#| echo: false
+#| results: asis
+show_file(project_lines("docs/report.qmd"), "docs/report.qmd")
+```
+
+```{r}
+#| label: outdated-hourly
+tar_outdated()
+```
+
+Only `report` goes stale. Nothing changed in the pipeline except the report.
+
+This is the `checkpoint-4` branch.
+
+:::
+
+:::
+
+::: {.callout-tip title="Going further: the report on GitHub Pages" collapse="true"}
+
+- `citywalk` doesn't ignore `.html`, so `docs/report.html` can be committed
+- `embed-resources: true` makes it one file, with the plots inside
+- Push to GitHub. Then Settings > Pages > Deploy from a branch, and pick the branch and the `/docs` folder
+- The report is then at `https://<you>.github.io/citywalk/report.html`
+- Each time the data changes: `tar_make()`, commit `docs/report.html`, and push
+
+:::
+
+## Summary {.unnumbered}
+
+1. **A report loads targets, and `tar_make()` renders it.** `here()` points it at `packages.R` and the store.
+2. **The targets in a report's `tar_load()` are its dependencies,** so the report goes stale when they change.
+3. **A file you write is a target** when its function returns the path.
