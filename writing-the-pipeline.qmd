@@ -1,0 +1,517 @@
+# Writing the pipeline {#sec-gz-pipeline}
+
+We now have `analysis.R` as a list of named steps. With a little bit of iteration, we can convert this into a pipeline.
+
+In this chapter we will write and run our pipelines, and explore how they work.
+
+::: {.overview}
+
+## Overview {.unnumbered}
+
+**Duration** 40 minutes
+
+**Questions**
+
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+
+- How do you create a pipeline?
+- How do I see the results of my pipeline?
+- How do I move the rest of the analysis across?
+
+**Objectives**
+
+By the end of this chapter, you can:
+
+- set up `_targets.R` with `tar_assign()`, `tar_target()` and `tar_file()`
+- run `tar_make()`, and say why the second run skips everything
+- get results from the store with `tar_read()` and `tar_load()`
+
+**What you need**
+
+- Your `citywalk` project from @sec-gz-functions
+
+:::
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+
+# Each chunk runs in a copy of citywalk, so the code and output here are what
+# you get. use_citywalk() starts a fresh copy, and update_citywalk() makes the
+# changes in one of its step commits
+source("_citywalk.R")
+use_citywalk("finished^{/^Start _targets.R}")
+```
+
+::: {.catch-up}
+
+**Catch up:** start from **checkpoint-1**:
+
+```r
+usethis::use_course(
+  "https://github.com/njtierney/citywalk/archive/refs/heads/checkpoint-1.zip"
+)
+```
+
+:::
+
+## Writing the pipeline in `_targets.R` {#sec-gz-targets-r}
+
+Like before, let's start with the finished product - but this time we are going to have the original code from `analysis.R` in a tabset below:
+
+::: {.panel-tabset}
+
+### `analysis.R`
+
+```{r}
+#| label: analysis-r-before
+#| filename: analysis.R
+#| eval: false
+#| code: !expr citywalk_lines("checkpoint-1", "analysis.R")
+```
+
+### `_targets.R`
+
+```{r}
+#| label: targets-r-final
+#| filename: _targets.R
+#| eval: false
+#| code: !expr citywalk_lines("checkpoint-2", "_targets.R")
+```
+
+:::
+
+Writing this out with targets involves a couple of extra steps, but it doesn't look too different in the end! You've done all the hard work of writing out the script into functions, so now we get to talk about the finer points.
+
+### Setting up `_targets.R`
+
+The standard file for a targets pipeline is `_targets.R`, which lives at the top of your project directory. 
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* Make `_targets.R`, with the packages and the functions, as below
+* Add {tarchetypes} and {targets} to `packages.R`, and the options that keep the packages quiet
+
+:::
+
+It starts pretty much the same way `analysis.R` does, with the packages and the functions:
+
+```{r}
+#| label: targets-start
+#| filename: _targets.R
+#| eval: false
+#| code: !expr project_lines("_targets.R")
+```
+
+`tar_source("R")` sources every file in `R/`. Add `library(tarchetypes)` and `library(targets)` to `packages.R`, keeping it in alphabetical order.
+
+`tar_make()` loads your packages every time it runs, and they all print messages as they load. So at the top, we set some options that keep them quiet. Then `tar_make()` mostly says what it's doing:
+
+```{r}
+#| label: packages-r
+#| filename: packages.R
+#| code: !expr project_lines("packages.R")
+```
+
+::: {.callout-tip title="Going deeper: what the quiet options do" collapse="true"}
+
+- `tidyverse.quiet = TRUE`: {tidyverse} doesn't list its packages, and the functions they mask, when it loads
+- `readr.show_col_types = FALSE`: `read_csv()` doesn't print the type of every column it reads
+- `dplyr.summarise.inform = FALSE`: `summarise()` doesn't tell you how it grouped
+- `warn.conflicts = FALSE`: {janitor} doesn't tell you it masks `chisq.test()` and `fisher.test()`
+- `.quiet = TRUE`: `conflicts_prefer()` doesn't tell you which `filter()` it prefers
+
+None of these change what the pipeline makes. They only change what it prints.
+
+:::
+
+Every function from {targets} and {tarchetypes} starts with `tar_`. Type `tar_` and press tab, and you see them all.
+
+### The output of our functions become targets
+
+Each line of `analysis.R` becomes a target - we use the same name, function, and tack on: `|> tar_target()`, like so:
+
+```{r}
+#| label: step-to-target
+#| eval: false
+# analysis.R
+pedestrian_counts <- tidy_counts(pedestrian_counts_raw, sensors)
+
+# _targets.R
+pedestrian_counts <- tidy_counts(pedestrian_counts_raw, sensors) |>
+  tar_target()
+```
+
+`tar_target()` makes a target.
+
+They all go inside `tar_assign({ })`.
+
+::: {.callout-tip title="Going deeper: other ways to write a pipeline" collapse="true"}
+
+`tar_assign()` is somewhat new, from {tarchetypes}, the official set of extensions to {targets}. It's worthwhile knowing that you might see pipelines written in other ways, and they will make the same targets.
+
+A `list()` with one `tar_target()` for each target is the original way, and it's what the [targets manual](https://books.ropensci.org/targets/) uses:
+
+```{r}
+#| label: list-style
+#| eval: false
+list(
+  tar_target(pedestrian_counts, tidy_counts(pedestrian_counts_raw, sensors)),
+  tar_target(pedestrian_counts_daily, daily_counts(pedestrian_counts))
+)
+```
+
+And `tar_plan()`, from {tarchetypes}, lets you write `name = command`:
+
+```{r}
+#| label: plan-style
+#| eval: false
+tar_plan(
+  pedestrian_counts = tidy_counts(pedestrian_counts_raw, sensors),
+  pedestrian_counts_daily = daily_counts(pedestrian_counts)
+)
+```
+
+Personally I really enjoy using `tar_assign({})`, it feels much closer to writing an R script:
+
+```{r}
+#| label: assign-style
+#| eval: false
+tar_assign({
+  pedestrian_counts <- tidy_counts(pedestrian_counts_raw, sensors) |>
+    tar_target()
+  pedestrian_counts_daily <- daily_counts(pedestrian_counts) |>
+    tar_target()
+})
+```
+
+:::
+
+### Data files are targets
+
+```{r}
+#| label: tidy-step
+#| include: false
+update_citywalk("finished^{/^Tidy and count by day}")
+```
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* In `tar_assign()`, add the data files as `tar_file()` targets, and read them as targets
+* Add `pedestrian_counts` and `pedestrian_counts_daily`
+
+:::
+
+When we refer to file paths, we don't use `tar_target()`, but instead `tar_file()`. This is to let {targets} know it is a special type of output, and it will then watch this file on disk. If the file changes (like if someone adds more rows to it!), that target becomes out of date, and everything depending on it will run again.
+
+With the data read in, and the first two steps, `_targets.R` looks like this:
+
+```{r}
+#| label: targets-tidy
+#| filename: _targets.R
+#| eval: false
+#| code: !expr project_lines("_targets.R")
+```
+
+`pedestrian_counts_raw` uses two functions. That's fine: a target has one output, and it can use as many functions as it needs to make it.
+
+::: {.callout-warning title="Watch out: no here() in a file target"}
+
+`here()` gives the full path, e.g., `/Users/nick/citywalk/data-raw/...`, and {targets} records it. The issue is this path only exists on your computer - if someone else picks this up, they won't have that specific path, even if the data hasn't changed.
+
+But you can actually `tar_make()` from the top of the project, so a relative path works.
+
+:::
+
+::: {.callout-tip title="Going deeper: what tar_file() does" collapse="true"}
+
+`tar_target()` and `tar_file()` can do a lot more than we use today: how a target is stored, whether it stays in memory, branching, and more. See `?tar_target`.
+
+`tar_file()` is `tar_target()` with extra steps: it sets `format = "file"`. These two are the same target:
+
+```{r}
+#| label: tar-file-same
+#| eval: false
+sensors_path <- "data-raw/sensor-locations.csv" |> tar_file()
+
+sensors_path <- "data-raw/sensor-locations.csv" |>
+  tar_target(format = "file")
+```
+
+:::
+
+### Running the pipeline
+
+::: {.our-turn}
+
+**Our Turn:** run `tar_make()`. Then run it again. Then run `tar_make(pedestrian_counts)`.
+
+:::
+
+Use `tar_make()` to run the pipeline:
+
+```{r}
+#| label: make-first
+tar_make()
+```
+
+Everything builds! Each target is `dispatched`, then `completed`.
+
+Now, run it again:
+
+```{r}
+#| label: make-second
+tar_make()
+```
+
+Everything is skipped, because nothing changed. 
+
+How satisfying. You know that it is all up to date.
+
+You don't always need to run everything. Give `tar_make()` the name of a target, and it only checks that target, and the targets it depends on:
+
+```{r}
+#| label: make-one
+tar_make(pedestrian_counts)
+```
+
+`pedestrian_counts_daily` comes after `pedestrian_counts`, so it isn't checked. That's handy when you're working on one part of a pipeline, and the rest takes a while to run.
+
+### What `tar_make()` saves {#sec-gz-store-basics}
+
+::: {.our-turn}
+
+**Our Turn:** look in `_targets/` with `dir_tree()`, then at what {targets} knows with `tar_meta()`.
+
+:::
+
+`tar_make()` saved every target it ran, in a folder called `_targets/`. This is what is called the **store**:
+
+```{r}
+#| label: store-tree
+dir_tree("_targets")
+```
+
+- `objects/` has one file for each target. The `tar_file` target has no object here: the file it points to is its value
+- `meta/meta` is a table of what {targets} knows about each target
+
+#### How `tar_make()` knows what to skip
+
+The metadata has a fingerprint, a hash, of each target's code, of what it depends on, and of its value:
+
+```{r}
+#| label: store-meta
+tar_meta(fields = c(type, command, depend, data))
+```
+
+And the functions also get a fingerprint.
+
+When you run `tar_make()`, it works out the fingerprints, and compares them with the store. A target whose code and dependencies haven't changed is skipped. Everything else runs.
+
+So if you change `daily_counts()`, its fingerprint updates, and every target using it runs again, and everything after those. You'll see this in @sec-gz-graph.
+
+#### `tar_make()` runs a fresh R session
+
+By default, `tar_make()` runs the pipeline in a new R session, not the one you are in when you write it. This is kind of like rendering an rmarkdown or quarto document.
+
+`tar_make()` only knows what `_targets.R` tells it: the packages in `packages.R`, the functions in `R/`, and the targets.
+
+That's why it loads `packages.R` every time. And it's also why all the R objects in your current session will not impact the pipeline.
+
+::: {.callout-warning title="Watch out: did you save?"}
+
+This is a mistake I made somewhat frequently.
+
+`tar_make()` reads your files from disk. 
+
+So, if you've changed a file and not saved it, {targets} doesn't know.
+
+If things aren't working properly, double check you've saved your files.
+
+:::
+
+Do not change anything in `_targets/` yourself.
+
+It's in `.gitignore`, so it doesn't go into git either: anyone can build their own with `tar_make()`. That's what the [targets manual](https://books.ropensci.org/targets/projects.html) recommends, because the store can get large. {targets} also writes its own `.gitignore` inside `_targets/`, which leaves out everything except `_targets/meta/meta`, in case you want to commit that.
+
+## How to read your targets {#sec-gz-store}
+
+::: {.our-turn}
+
+**Our Turn:** restart R. Then get `pedestrian_counts_daily` back with `tar_read()`, then with `tar_load()`.
+
+:::
+
+Let's restart R.
+
+Your environment is empty, or should be.
+
+How do you get your previous target objects out?
+
+* `tar_read()`
+* `tar_load()`
+
+`tar_read()` gets a target's value out of the store, without running anything:
+
+```{r}
+#| label: store-read
+tar_read(pedestrian_counts_daily)
+```
+
+But this is like `read_csv()` - you need to assign the output to something:
+
+```{r}
+#| label: store-read-name
+#| eval: false
+pedestrian_counts_daily <- tar_read(pedestrian_counts_daily)
+```
+
+`tar_load()` does the same thing, puts it in your environment under its own name:
+
+```{r}
+#| label: store-load
+tar_load(pedestrian_counts_daily)
+pedestrian_counts_daily
+```
+
+You can load several targets at once, by name or with the same helpers as `select()`:
+
+```{r}
+#| label: store-load-many
+tar_load(c(pedestrian_counts, pedestrian_counts_daily))
+tar_load(starts_with("pedestrian_counts"))
+```
+
+I mostly use `tar_load()`.
+
+In RStudio, the Addins menu has "Load target at cursor". Bind it to a keyboard shortcut, and loading a target is one keypress.
+
+::: {.callout-note title="Your Turn: load a target with a shortcut"}
+
+1. In `_targets.R`, put your cursor on `pedestrian_counts`.
+2. In the Addins menu, choose "Load target at cursor". `pedestrian_counts` is now in your environment.
+3. Go to Tools > Modify Keyboard Shortcuts, and search for "load target". Click in its Shortcut column, and press the keys you want.
+4. Restart R. Put your cursor on `pedestrian_counts_daily`, and press your shortcut.
+
+:::
+
+## The rest of the pipeline {#sec-gz-rest}
+
+```{r}
+#| label: checkpoint-2
+#| include: false
+update_citywalk("checkpoint-2")
+n_targets <- nrow(tar_manifest())
+```
+
+::: {.callout-note title="Your Turn: the rest of the pipeline"}
+
+Carry on from your own project. If you're behind, start from **checkpoint-1** and copy `_targets.R` from above.
+
+1. In `_targets.R`, add `pedestrian_counts_hourly` as a target. Its function is in `analysis.R`.
+2. Add `gg_daily_box` and `gg_hourly` as targets, the same way.
+3. Run `tar_make()`. Then run it again: everything should be skipped.
+4. Look at the hourly plot with `tar_read(gg_hourly)`.
+5. `_targets.R` now does everything `analysis.R` did. Delete `analysis.R`.
+
+::: {.callout-tip title="Starting code" collapse="true"}
+
+```r
+pedestrian_counts_hourly <- mean_hourly_counts(___) |>
+  tar_target()
+
+gg_hourly <- plot_mean_hourly_counts(___) |> tar_target()
+```
+
+:::
+
+::: {.callout-tip title="Answer" collapse="true"}
+
+Only open this if you have actually had a go.
+
+```{r}
+#| label: targets-checkpoint-2
+#| filename: _targets.R
+#| eval: false
+#| code: !expr project_lines("_targets.R")
+```
+
+```{r}
+#| label: make-checkpoint-2
+tar_make()
+```
+
+That's `r n_targets` targets. This is the `checkpoint-2` branch, where the next session starts.
+
+:::
+
+:::
+
+```{r}
+#| label: plus-trap
+#| include: false
+edit_project(
+  "_targets.R",
+  old = "  gg_hourly <- plot_mean_hourly_counts(pedestrian_counts_hourly) |> tar_target()",
+  new = c(
+    "  gg_hourly <- ggplot(pedestrian_counts_hourly, aes(x = hour, y = mean_count)) +",
+    "    geom_line() |>",
+    "    tar_target()"
+  )
+)
+```
+
+::: {.callout-tip title="Going deeper: why the plots are functions" collapse="true"}
+
+What if a plot goes into `_targets.R` as it is, with `+`?
+
+```{r}
+#| label: plus-trap-code
+#| eval: false
+gg_hourly <- ggplot(pedestrian_counts_hourly, aes(x = hour, y = mean_count)) +
+  geom_line() |>
+  tar_target()
+```
+
+```{r}
+#| label: plus-trap-make
+#| error: true
+tar_make()
+```
+
+Nothing ran at all. But `pedestrian_counts_hourly` is a target, so why can't R find it?
+
+`|>` binds tighter than `+`. `quote()` shows how R reads a line, without running it:
+
+```{r}
+#| label: plus-trap-quote
+quote(
+  ggplot(pedestrian_counts_hourly, aes(x = hour, y = mean_count)) +
+    geom_line() |>
+    tar_target()
+)
+```
+
+The pipe went to `geom_line()`. So R tried to make the plot while it was reading `_targets.R`, before any target existed.
+
+A plot made by a function is all in one function, `plot_mean_hourly_counts()`, so the pipe goes to the whole plot.
+
+:::
+
+```{r}
+#| label: plus-trap-undo
+#| include: false
+update_citywalk("checkpoint-2")
+```
+
+## Summary {.unnumbered}
+
+1. **A pipeline lives in `_targets.R`.** Each step becomes a target, with the same name and `|> tar_target()` on the end, inside `tar_assign()`.
+2. **Data files use `tar_file()`,** with a path relative to the project.
+3. **The store, `_targets/`, keeps every target,** and a fingerprint of how it was made.
+4. **`tar_read()` and `tar_load()` get targets back,** in any R session.

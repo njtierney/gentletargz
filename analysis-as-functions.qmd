@@ -1,0 +1,481 @@
+# Writing the analysis as functions {#sec-gz-functions}
+
+In this chapter we transform our analysis into functions, and discuss the benefits of functions.
+
+::: {.overview}
+
+## Overview {.unnumbered}
+
+**Duration** 25 minutes
+
+**Questions**
+
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+
+- What does my analysis look like, written as functions?
+- What even __is__ a function?
+- How do I write my own functions? 
+- How do I turn my script into a function?
+
+**Objectives**
+
+By the end of this chapter, you can:
+
+- Explain the benefits of writing out your analysis as functions.
+- Name the key parts of a function: name, arguments, body, return.
+- Convert existing scripts into functions
+
+**What you need**
+
+- The `citywalk` project, from @sec-gz-script
+
+:::
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+
+# Each chunk runs in a copy of citywalk, so the code and output here are what
+# you get. use_citywalk() starts a fresh copy, and update_citywalk() makes the
+# changes in one of its step commits
+source("_citywalk.R")
+source("_anatomy.R")
+use_citywalk("checkpoint-1")
+n_analysis <- length(project_lines("analysis.R"))
+n_explore <- length(project_lines("explore.R"))
+```
+
+::: {.catch-up}
+
+**Catch up:** start from the `citywalk` you downloaded in @sec-gz-project:
+
+```r
+usethis::use_course("njtierney/citywalk")
+```
+
+:::
+
+## Expressing your analysis with functions {#sec-gz-final-functions}
+
+Sometimes I think it's useful to start with the finished product - like on a cooking show. Here is where we are aiming to be with `analysis.R`:
+
+```{r}
+#| label: analysis-r-final
+#| filename: analysis.R
+#| eval: false
+#| code: !expr project_lines("analysis.R")
+```
+
+We read the data, tidy it, count it by day and hour, and make two plots. 
+
+The functions tell us what they are doing - and this is what I find so good about them. They express your intentions! It's like art! Kind of.
+
+This is what the functions look like - they are in a single R script `R/functions.R`:
+
+```{r}
+#| label: functions-r-final
+#| filename: R/functions.R
+#| eval: false
+#| code-fold: true
+#| code-summary: "R/functions.R, in full"
+#| code: !expr project_lines("R/functions.R")
+```
+
+Also note that in this repo now, we have three new files:
+
+1. `packages.R`: all the `library()` lines.
+2. `R/functions.R`: all the functions, one for each part of `explore.R`.
+3. `analysis.R`: our analysis, written out as a list of named steps.
+
+You don't need to call them `packages.R` or `functions.R` or `analysis.R` - I think these are decent names, but call them what you like! 
+
+(Also worth noting that your `functions.R` script doesn't need to be one single file...I have been known to write one file per function...!)
+
+OK, but why should we go to all the trouble of writing out functions like this?
+
+- **It's shorter.** `analysis.R` is `r n_analysis` lines. `explore.R` is `r n_explore`.
+- **It is expressive! It says what you mean.** `daily_counts(pedestrian_counts)` tells you what that step is for. 
+- **You write it once, and use it again.** When the data changes, or you want the same plot for one month, you use the same function again. There's no code to copy.
+
+::: {.callout-note title="Your Turn: what does analysis.R do?"}
+
+In pairs, without opening `R/functions.R`:
+
+1. What does each line of `analysis.R` do?
+2. Which section of `explore.R` did each one come from?
+3. What can't you tell from `analysis.R`?
+
+:::
+
+::: {.callout-note title="Your Turn: you and functions"}
+
+In pairs:
+
+1. Have you written a function for your own work? What did it do?
+2. What made you write it? Or, if you haven't, what's stopped you?
+
+:::
+
+::: {.callout-tip title="Going deeper: write the functions you wish you had" collapse="true"}
+
+Here we write the functions first, from `explore.R`, and then use them in `analysis.R`.
+
+You can also go the other way. Write `analysis.R` first, as the steps you wish you could run, using functions that don't exist yet:
+
+```{r}
+#| label: wish-you-had
+#| filename: analysis.R
+#| eval: false
+#| code: !expr grep("<- (tidy|daily|mean|plot)_", project_lines("analysis.R"), value = TRUE)
+```
+
+Then write each function, until `analysis.R` runs. You name each step before you write it, so the name says what the step is for, and each function only has to do what its name says.
+
+I find this handy when I start an analysis from nothing, rather than from a script. We come back to it in @sec-gz-own, where you sketch your own analysis this way. [Outside-in, inside-out](https://fun2debug.njtierney.com/outside-in-inside-out.html), in Introduction to Functions and Debugging, has more on writing functions both ways.
+
+:::
+
+## Anatomy of a function {#sec-gz-what-function}
+
+```{r}
+#| label: start-step
+#| include: false
+use_citywalk("finished^{/^Start packages.R and analysis.R}")
+```
+
+::: {.our-turn}
+
+**Our Turn:** carry on in your `citywalk`, with October added in @sec-gz-october:
+
+* Make `packages.R` from the packages section of `explore.R`
+* Make `analysis.R` with the read section
+* Make an empty `R/functions.R`
+* Run `analysis.R`
+
+:::
+
+OK, so it's one thing to show you the finished  product, but I'd like to build it from the start.
+
+First, `packages.R` is the packages section of `explore.R`. We'd already done the work of putting all the packages together. But it's also worth remembering to put them in alphabetical order.
+
+We put {conflicted} last:
+
+```{r}
+#| label: packages-r
+#| filename: packages.R
+#| eval: false
+#| code: !expr project_lines("packages.R")
+```
+
+Then in `analysis.R`, we load the packages, and the functions, and read the data, the same way `explore.R` did:
+
+```{r}
+#| label: analysis-r-start
+#| filename: analysis.R
+#| eval: false
+#| code: !expr project_lines("analysis.R")
+```
+
+`R/functions.R` starts empty. Run `analysis.R`, and you have the data:
+
+```{r}
+#| label: run-start
+source("analysis.R")
+```
+
+```{r}
+#| label: tidy-counts-step
+#| include: false
+update_citywalk("finished^{/^Write tidy_counts}")
+anatomy_alt <- anatomy_alt_text(project_function("tidy_counts"))
+anatomy_ratio <- anatomy_asp(project_function("tidy_counts"))
+```
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* Write `tidy_counts()` in `R/functions.R`, from the tidy section of `explore.R`
+* As we go, I talk through each part: the name, the arguments, the body, and what it returns
+* Use it in `analysis.R`, and run it
+
+:::
+
+A function is code that encapsulates an idea. Our first one here is the tidy section of `explore.R`:
+
+```{r}
+#| label: explore-tidy
+#| filename: explore.R
+#| eval: false
+#| code: !expr citywalk_section("main", "explore.R", "tidy")
+```
+
+As a function, in `R/functions.R`:
+
+```{r}
+#| label: tidy-counts
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("tidy_counts")
+```
+
+- **The name,** `tidy_counts`, is how you use it later, and says what it does. Functions are verbs, the things they make are nouns.
+- **`function()`** makes the function, and `tidy_counts <-` gives it a name, the same way you'd name a variable.
+- **The arguments,** `pedestrian_counts_raw` and `sensors`, are what the function needs to run, and what can change each time you use it. I find it useful to give them the same names as the objects in `explore.R`, so the code runs as it is, but technically they can be anything. You'll also see them called formals, parameters, or args.
+- **The body** is everything between the braces: the code that runs.
+- **The return value** is whatever the body does last. Here, that's `pedestrian_counts`, on the last line.
+
+The **signature** is the name plus the arguments: `tidy_counts(pedestrian_counts_raw, sensors)`.
+
+```{r}
+#| label: fig-gz-anatomy
+#| echo: false
+#| fig-cap: "The parts of `tidy_counts()`, drawn out. Adapted from [Anatomy of a function](https://fun2debug.njtierney.com/anatomy-of-a-function.html), in Introduction to Functions and Debugging."
+#| fig-alt: !expr anatomy_alt
+#| fig-width: 11
+#| fig-asp: !expr anatomy_ratio
+draw_anatomy(project_function("tidy_counts"))
+```
+
+`sensor_names` and `pedestrian_counts` are intermediate values: names for part-way results. They only exist inside the function. `tidy_counts()` gives back `pedestrian_counts`, and `sensor_names` is gone, so it doesn't clutter your environment.
+
+Use the function in `analysis.R`:
+
+```{r}
+#| label: tidy-counts-call
+#| filename: analysis.R
+#| eval: false
+#| code: !expr grep("tidy_counts(", project_lines("analysis.R"), fixed = TRUE, value = TRUE)
+```
+
+And run it:
+
+```{r}
+#| label: run-tidy-counts
+source("analysis.R")
+pedestrian_counts
+```
+
+::: {.callout-tip title="Going deeper: other words for arguments, and return()" collapse="true"}
+
+`args()` shows you a function's signature:
+
+```{r}
+#| label: args-tidy-counts
+args(tidy_counts)
+```
+
+The `NULL` is not a mistake. `args()` gives you back a function with an empty body, and `NULL` is the body.
+
+`formals()` is R's own word for the arguments, and it hands them back with their defaults. `tidy_counts()` has no defaults, so they're empty:
+
+```{r}
+#| label: formals-tidy-counts
+formals(tidy_counts)
+```
+
+R gives back whatever the body does last, so most functions never need `return()`. The style most R code follows, and the one I follow, is to only use `return()` to leave a function early.
+
+:::
+
+There is __a lot more__ to writing functions, so just know that we are dipping our toes in the water here.
+
+::: {.callout-tip title="Read more: writing functions" collapse="true"}
+
+- [Writing functions](https://r-best-practices.njtierney.com/writing-functions.html), in R Best Practices
+- [Don't re-read yourself](https://fun2debug.njtierney.com/dont-re-read-yourself.html) and [Anatomy of a function](https://fun2debug.njtierney.com/anatomy-of-a-function.html), in Introduction to Functions and Debugging
+
+:::
+
+## One function for each part of the script {#sec-gz-each-part}
+
+```{r}
+#| label: daily-counts-step
+#| include: false
+update_citywalk("finished^{/^Write daily_counts}")
+```
+
+::: {.our-turn}
+
+**Our Turn:**
+
+* Write `daily_counts()` from the daily section of `explore.R`
+* Add it to `analysis.R`
+* Run it
+* The same for `plot_daily_counts_box()`, from the ordered boxplot in the weekdays and weekends section
+
+:::
+
+The daily section becomes `daily_counts()`:
+
+```{r}
+#| label: daily-counts
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("daily_counts")
+```
+
+```{r}
+#| label: daily-counts-call
+#| filename: analysis.R
+#| eval: false
+#| code: !expr grep("daily_counts(", project_lines("analysis.R"), fixed = TRUE, value = TRUE)
+```
+
+```{r}
+#| label: run-daily-counts
+source("analysis.R")
+pedestrian_counts_daily
+```
+
+A function for a pipeline takes data in and gives data back. It doesn't read or write files.
+
+```{r}
+#| label: plot-step
+#| include: false
+update_citywalk("finished^{/^Write plot_daily_counts_box}")
+```
+
+A function can return a plot as well.
+
+The ordered boxplot from the weekdays and weekends section becomes `plot_daily_counts_box()`. 
+
+The code that orders the sensors comes along into the function, so the busiest sensor is at the top:
+
+```{r}
+#| label: plot-daily-counts-box
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("plot_daily_counts_box")
+```
+
+I like to have a bit of a naming convention with my functions, where I can. Plots are a good one here - I like to name my plotting functions start with `plot_`, and then the objects they create start with `gg_`. This way, a plot doesn't have the same name as the function:
+
+```{r}
+#| label: plot-call
+#| filename: analysis.R
+#| eval: false
+#| code: !expr grep("plot_daily_counts_box(", project_lines("analysis.R"), fixed = TRUE, value = TRUE)
+```
+
+```{r}
+#| label: fig-gz-daily-box-oct
+#| fig-cap: "The spread of daily counts at each sensor, September and October."
+#| fig-alt: "Boxplots of daily pedestrian counts in September and October 2026 at nine sensors, one box for weekdays and one for weekends, with the busiest sensor at the top."
+source("analysis.R")
+gg_daily_box
+```
+
+A benefit of this in action - because it's a function, we can use it again!
+
+Here's October on its own, no copy paste!
+
+```{r}
+#| label: fig-gz-daily-box-october-only
+#| fig-cap: "The same function, given only October."
+#| fig-alt: "Boxplots of daily pedestrian counts in October 2026 at nine sensors, one box for weekdays and one for weekends."
+pedestrian_counts_daily |>
+  filter(month(date) == 10) |>
+  plot_daily_counts_box()
+```
+
+## Writing the hourly functions {#sec-gz-hourly-functions}
+
+```{r}
+#| label: your-turn-hourly
+#| include: false
+expected_hourly <- nrow(distinct(pedestrian_counts, sensor, day_type, hour))
+```
+
+::: {.callout-note title="Your Turn: the hourly functions"}
+
+Carry on from your own project. If you're behind, copy the functions above into `R/functions.R`, and the lines that use them into `analysis.R`.
+
+1. In `R/functions.R`, write `mean_hourly_counts()`, from the hourly section of `explore.R`.
+2. Write `plot_mean_hourly_counts()`, from the hourly plot in the same section.
+3. Use them in `analysis.R`, to make `pedestrian_counts_hourly` and `gg_hourly`.
+4. Run `analysis.R`. `pedestrian_counts_hourly` should have `r expected_hourly` rows, and `gg_hourly` should be the hourly plot.
+5. In pairs: what was different about writing code as a function?
+
+::: {.callout-tip title="Starting code" collapse="true"}
+
+```r
+mean_hourly_counts <- function(pedestrian_counts) {
+  pedestrian_counts |>
+    group_by(___, ___, ___) |>
+    summarise(mean_count = ___(count)) |>
+    ungroup()
+}
+
+plot_mean_hourly_counts <- function(___) {
+  ggplot(
+    ___,
+    aes(x = hour, y = mean_count, colour = day_type)
+  ) +
+    geom_line() +
+    facet_wrap(vars(sensor)) +
+    scale_y_continuous(
+      labels = label_number()
+    )
+}
+```
+
+:::
+
+::: {.callout-tip title="Answer" collapse="true"}
+
+Only open this if you have actually had a go.
+
+```{r}
+#| label: checkpoint-1
+#| include: false
+update_citywalk("checkpoint-1")
+```
+
+```{r}
+#| label: mean-hourly-counts
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("mean_hourly_counts")
+```
+
+```{r}
+#| label: plot-mean-hourly-counts
+#| filename: R/functions.R
+#| eval: false
+#| code: !expr project_function("plot_mean_hourly_counts")
+```
+
+`mean_hourly_counts()` is the same shape as `daily_counts()`: group, summarise, ungroup.
+
+```{r}
+#| label: hourly-calls
+#| filename: analysis.R
+#| eval: false
+#| code: !expr grep("hourly", project_lines("analysis.R"), value = TRUE)
+```
+
+```{r}
+#| label: run-analysis-all
+source("analysis.R")
+pedestrian_counts_hourly
+```
+
+```{r}
+#| label: fig-gz-hourly-oct
+#| fig-cap: "The average count in each hour of the day, September and October."
+#| fig-alt: "Nine line plots of the mean pedestrian count by hour of the day, one per sensor, with one line for weekdays and one for weekends."
+gg_hourly
+```
+
+This is the `checkpoint-1` branch.
+
+:::
+
+:::
+
+## Summary {.unnumbered}
+
+1. **An analysis written as functions is concise and descriptive.** `analysis.R` is a list of named steps - we can see the details in `R/functions.R`.
+2. **Functions express your intentions.** Arguments are its dependencies. The body is the code, it gives back the last thing it makes.

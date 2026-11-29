@@ -1,0 +1,324 @@
+# The data and the script {#sec-gz-script}
+
+```{r}
+#| label: setup
+#| include: false
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE)
+
+# Each chunk runs in a fresh copy of a citywalk branch, so the code and output
+# here are what you get. use_citywalk() switches branch.
+source("_citywalk.R")
+dir <- use_citywalk("finished")
+n_sensors <- length(unique(
+  read.csv(file.path(dir, "data-raw/pedestrian-counts-2026-09.csv"))$location_id
+))
+```
+
+This course starts with a bit of a scenario - you are asked:
+
+> When are Melbourne city pedestrians most busy?
+
+And you are sent a directory containing:
+
+* Data
+* An analysis script
+
+The City of Melbourne has sensors around the city that count the people walking past, every hour.
+
+Even cooler, they publish this data for the public! This is in the [Pedestrian Counting System](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-monthly-counts-per-hour/), and the sensor names in [Pedestrian Counting System - Sensor Locations](https://data.melbourne.vic.gov.au/explore/dataset/pedestrian-counting-system-sensor-locations/). Both are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+We use `r n_sensors` sensors in the city centre, from September to November 2026.
+
+Then, more data arrives, and you run it again, but you're no longer sure which of your outputs are current. So you run it all again.
+
+In this chapter we look at where we're going, then at the script and the data we start from.
+
+::: {.overview}
+
+## Overview {.unnumbered}
+
+**Duration** 25 minutes
+
+**Questions**
+
+<!-- These map onto the sections below, in order. If you move a section, move its question. -->
+
+- What's in the `citywalk` project?
+- What's in the data?
+- What happens when more data arrives?
+
+**Objectives**
+
+By the end of this chapter, you can:
+
+- Describe the pedestrian count data
+- Explain why a script makes it hard to know which outputs are current
+
+**What you need**
+
+- The packages from [Setup](setup.qmd)
+- The `citywalk` project, from [github.com/njtierney/citywalk](https://github.com/njtierney/citywalk)
+
+:::
+
+## A complete `{targets}` pipeline {#sec-gz-finished}
+
+```{r}
+#| label: finished-make
+#| include: false
+source("packages.R")
+tar_make()
+
+day_types <- tar_read(pedestrian_counts_daily) |>
+  group_by(sensor, day_type) |>
+  summarise(mean_count = mean(count)) |>
+  ungroup() |>
+  pivot_wider(names_from = day_type, values_from = mean_count)
+busiest <- day_types |> slice_max(weekday + weekend) |> pull(sensor)
+weekend_busier <- day_types |> filter(weekend > weekday)
+weekday_busier <- day_types |>
+  filter(weekday > weekend) |>
+  mutate(times = round(weekday / weekend, 1))
+
+spencer_weekday <- tar_read(pedestrian_counts_hourly) |>
+  filter(str_starts(sensor, "Spencer St"), day_type == "weekday")
+spencer_am <- spencer_weekday |> filter(hour < 12) |> slice_max(mean_count)
+spencer_pm <- spencer_weekday |> filter(hour >= 12) |> slice_max(mean_count)
+```
+
+This is a representation of all of the steps we will produce at the end of the workshop - this is the {targets} pipeline, which we get from a function called `tar_visnetwork()` (which we will talk about later):
+
+```{r}
+#| label: visnetwork
+#| eval: false
+tar_visnetwork()
+```
+
+```{r}
+#| label: visnetwork-draw
+#| echo: false
+quietly(tar_visnetwork())
+```
+
+* Each dot is a **target**: one step of the analysis, with its result saved.
+* Each triangle is a function.
+* The arrows describe the dependencies between them.
+
+::: {.demo}
+
+**Demo:** in a finished copy of `citywalk`, on my laptop:
+
+* Run `tar_visnetwork()`
+* Drag the graph around
+* Point at a target, a function, and an arrow
+
+:::
+
+{targets} keeps track of all of it. Change a step, and it knows which targets need running again.
+
+The pipeline makes plots like these:
+
+```{r}
+#| label: fig-gz-daily-box
+#| fig-cap: "The number of people counted each day at each sensor, September to November 2026. The busiest sensor is at the top."
+#| fig-alt: !expr sprintf("Boxplots of daily pedestrian counts at nine sensors, one box for weekdays and one for weekends, with the sensors ordered from %s, the busiest, at the top. Most sensors are busier at weekends. %s are busier on weekdays.", busiest, knitr::combine_words(weekday_busier$sensor))
+#| code-fold: true
+#| code-summary: "Code"
+tar_read(gg_daily_box)
+```
+
+`r busiest` is the busiest.
+
+`r nrow(weekend_busier)` of the `r nrow(day_types)` sensors are busier at weekends. `r knitr::combine_words(weekday_busier$sensor)` are the other way round, with weekdays `r knitr::combine_words(weekday_busier$times)` times as busy.
+
+```{r}
+#| label: fig-gz-hourly
+#| fig-cap: "The average number of people counted in each hour of the day, on weekdays and on weekends."
+#| fig-alt: !expr sprintf("Nine small line plots, one per sensor, of the mean pedestrian count by hour of the day, with one line for weekdays and one for weekends. %s has sharp weekday peaks at %s and %s, and a flat weekend line. Most others rise through the morning and peak in the afternoon.", spencer_am$sensor, am_pm(spencer_am$hour), am_pm(spencer_pm$hour))
+#| code-fold: true
+#| code-summary: "Code"
+tar_read(gg_hourly)
+```
+
+So **when** is the city busiest? It depends **where**.
+
+Spencer St, by Southern Cross station, has commuters, so this follows two sharp peaks on weekdays, at `r am_pm(spencer_am$hour)`, then at `r am_pm(spencer_pm$hour)`.
+
+Bourke Street Mall peaks in the middle of the afternoon on weekends.
+
+## The `citywalk` project {#sec-gz-project}
+
+```{r}
+#| label: project
+#| include: false
+use_citywalk("main")
+```
+
+`citywalk` is the project we work in.
+
+::: {.our-turn}
+
+**Our Turn:** download `citywalk`:
+
+```r
+usethis::use_course("njtierney/citywalk")
+```
+
+:::
+
+It asks where to put the folder, then downloads the project, unzips it, and opens it in RStudio. It's a small download. This is what's in it:
+
+```{r}
+#| label: dir-tree
+dir_tree()
+```
+
+- `explore.R`: the analysis script.
+- `data-raw/`: the data, and a script that downloaded it.
+- `README.md`: general description of what everything is, how to get the checkpoints
+- `citywalk.Rproj`: open this, and RStudio starts in the project folder
+
+### `explore.R`
+
+This is the script you've been sent. It's in sections, each with a `# ---- name ----` header:
+
+- **packages**: the `library()` lines
+- **read**: September's counts, and the sensor names
+- **look**: `glimpse()`, `vis_dat()`, and a check that every day has 24 hours
+- **tidy**: shorter column names, the sensor names joined on, and each day marked as a weekday or a weekend
+- **daily** and **hourly**: count people per day, average them by hour, and plot both
+- **weekdays and weekends**: boxplots, and a table
+- **save**: the daily counts, as a CSV in `output/`
+
+```{r}
+#| label: explore-r
+#| filename: explore.R
+#| eval: false
+#| code-fold: true
+#| code-summary: "explore.R, in full"
+#| code: !expr citywalk_lines("main", "explore.R")
+```
+
+Let's run it!
+
+::: {.callout-note title="Your Turn: run `explore.R`"}
+
+Open `explore.R`, and run it a section at a time: select the section, then press `Ctrl + Enter` (`Cmd + Enter` on a Mac).
+
+As you go, look at:
+
+1. What is one row of `pedestrian_counts_raw`?
+2. Are there any missing values?
+3. What does each section make?
+
+:::
+
+## What's in the data {#sec-gz-data}
+
+Let's go through what you found.
+
+`explore.R` starts with its packages:
+
+```{r}
+#| label: packages
+#| code: !expr citywalk_section("main", "explore.R", "packages")
+```
+
+Then it reads September:
+
+```{r}
+#| label: read-september
+pedestrian_counts_raw <- read_csv("data-raw/pedestrian-counts-2026-09.csv") |>
+  clean_names()
+
+pedestrian_counts_raw
+```
+
+```{r}
+#| label: september-size
+#| include: false
+n_sensors <- n_distinct(pedestrian_counts_raw$location_id)
+n_days <- n_distinct(pedestrian_counts_raw$sensing_date)
+```
+
+One row is one sensor, for one hour, on one day. The columns we use are:
+
+- `location_id`: sensor ID
+- `sensing_date`: date 
+- `hourday`: the hour of the day, from 0 to 23
+- `pedestriancount`: how many people walked past, in both directions
+
+That's `r comma(nrow(pedestrian_counts_raw))` rows: `r n_sensors` sensors, for `r n_days` days, with 24 hours in each.
+
+We can explore the data with `vis_dat()`, which shows us the general data information, and no missing values:
+
+```{r}
+#| label: fig-gz-vis-dat
+#| fig-cap: "The September counts, one column per variable, coloured by type."
+#| fig-alt: "A vis_dat() plot of pedestrian_counts_raw. Each column is a solid block of one colour for its type, with no grey for missing values."
+vis_dat(pedestrian_counts_raw)
+```
+
+However, there might be implicitly missing data, where say we could be missing rows between the hours of 0900 and 1100.
+
+In `explore.R`, it counts the hours each sensor has on each day, and then counts those again:
+
+```{r}
+#| label: count-hours
+pedestrian_counts_raw |>
+  count(location_id, sensing_date, name = "hours") |>
+  count(hours)
+```
+
+`r n_sensors` sensors, `r n_days` days, and all 24 hours in every one.
+
+## Adding October {#sec-gz-october}
+
+There are more data sets inside `data-raw` - let's add October, and run it again.
+
+::: {.our-turn}
+
+**Our Turn:** change the read section of `explore.R` to read October as well as September, as below.
+
+:::
+
+We can actually use `read_csv()` to read several files at once, and then bind the rows together, so we can do:
+
+```{r}
+#| label: read-october
+pedestrian_counts_raw <- read_csv(c(
+  "data-raw/pedestrian-counts-2026-09.csv",
+  "data-raw/pedestrian-counts-2026-10.csv"
+)) |>
+  clean_names()
+```
+
+Then you run it again, probably from the top.
+
+::: {.callout-note title="Your Turn: which outputs are current?"}
+
+In pairs, and without running anything, think about the following.
+
+If you update the data to add October:
+
+1. Does `output/pedestrian-counts-daily.csv` have September in it, or September and October?
+2. Are the plots in your Plots pane from the same run as the CSV?
+3. How would you find out, without running everything again?
+
+:::
+
+Now, you might not have run into any errors, and the files might look fine. But can you tell which of them are current?
+
+It's cheap to run this script again, sure. But it could be an expensive decision for you if you're wrong, and it can be a bit of an unknown mental load to carry.
+
+We're working with small data here, to make things a bit easier to run. But imagine now then, what would happen if this analysis took a few minutes, or a few hours to run? 
+
+We're going to talk about how we use pipelines to track what depends on what, and also avoid rerunning expensive operations.
+
+## Summary {.unnumbered}
+
+1. **The finished pipeline is a graph.** `tar_visnetwork()` draws it: dots are targets, triangles are functions, and the arrows show what depends on what.
+2. **`citywalk` starts as a script and the data:** `explore.R`, and the monthly counts in `data-raw/`.
+3. **One row is one sensor, for one hour, on one day.** A missing hour is a missing row, not an `NA`, so count the hours.
+4. **`read_csv()` reads several files at once,** so adding October is a small change to the script.
+5. **A script can't tell you which outputs are current.** When more data arrives, you work out what to run again yourself, or run it all again.
